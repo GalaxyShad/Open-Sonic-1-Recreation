@@ -1,8 +1,8 @@
 #ifndef OS1R_SONICRESOURCES_H
 #define OS1R_SONICRESOURCES_H
 
-#include "core/game_enviroment/IStorableResource.h"
-#include "core/game_enviroment/ResourceStore.h"
+#include "engine/core/game_enviroment/IStorableResource.h"
+#include "engine/core/game_enviroment/ResourceStore.h"
 
 struct SonicResources : public IStorableResource {
     struct Textures {

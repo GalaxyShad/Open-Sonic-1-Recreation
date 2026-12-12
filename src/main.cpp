@@ -1,18 +1,18 @@
 
-#include "Game.h"
+#include "sonic/Game.h"
 
 #include "SFML/Audio/InputSoundFile.hpp"
-#include "core/DeprecatedGameEnv.h"
-#include "core/game_enviroment/GameEnvironment.h"
-#include "core/game_enviroment/IStorableResource.h"
-#include "core/game_enviroment/ResourceStore.h"
+#include "engine/core/DeprecatedGameEnv.h"
+#include "engine/core/game_enviroment/GameEnvironment.h"
+#include "engine/core/game_enviroment/IStorableResource.h"
+#include "engine/core/game_enviroment/ResourceStore.h"
 
-#include "core/game_enviroment/artist/ArtistStructs.h"
-#include "sfml_game_environment/SfmlGameEnvironment.h"
+#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/sfml_game_environment/SfmlGameEnvironment.h"
 
 #include "sonic/SonicResources.h"
 
-#include "AudioMappings.h"
+#include "sonic/AudioMappings.h"
 #include <memory>
 #include <utility>
 

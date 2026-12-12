@@ -17,3 +17,5 @@ ninja.exe
 .DS_Store
 cmake-build-debug/
 .idea/
+.vs/
+private/

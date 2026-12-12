@@ -15,13 +15,17 @@
 class LevelLoader {
 public:
     LevelLoader(
-        Screen& screen,
         IInputMgr& input,
-        Audio& audio
-    ) 
-        : m_screen(screen) 
-        , m_audio(audio)
+        Audio& audio,
+        ResourceStore &store,
+        artist_api::Artist &artist,
+        resource_store::TextureLoader &loader
+    )
+        : m_audio(audio)
         , m_input(input)
+        , store_(store)
+        , artist_(artist)
+        , loader_(loader)
     {}
 
     Level* loadFromSonic1(ZoneSonic1 zone, int act);
@@ -29,7 +33,6 @@ public:
     Level* loadFromSonic3K(ZoneSonic3K zone, int act);
 
 private:
-    Screen&     m_screen;
     IInputMgr&  m_input;
     Audio&      m_audio;
 
@@ -43,6 +46,9 @@ private:
 
     std::vector<EntityPlacement> m_entityPlacementList;
 private:
+    artist_api::Artist &artist_;
+    ResourceStore &store_;
+    resource_store::TextureLoader &loader_;
     void reset();
 
     void sonic1LoadTerrain(std::string& sZone, std::string& sZoneAct);

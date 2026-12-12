@@ -11,14 +11,14 @@
 
 class TitleScreenScene : public Scene {
 public:
-    explicit TitleScreenScene(DeprecatedGameEnvironment &de)
-        : titleScreenDeprecated_(de.scr), deprEnv_(de) {}
+    explicit TitleScreenScene(DeprecatedGameEnvironment &de, ResourceStore &store, artist_api::Artist &artist, resource_store::TextureLoader &loader)
+        : titleScreenDeprecated_(artist, loader), deprEnv_(de), store_(store), artist_(artist), loader_(loader) {}
 
     void onStart(const SceneStartContext &ctx) override {
         ctx.entityPool.instantiate(
-            std::make_unique<TitleMenuEntity>(titleScreenDeprecated_));
+            std::make_unique<TitleMenuEntity>(titleScreenDeprecated_,store_,artist_));
 
-        texTitleBg_ = deprEnv_.scr.textureLoader().loadFromFile(
+        texTitleBg_ = loader_.loadFromFile(
             "content/textures/texTitleBg.png");
     }
 
@@ -35,6 +35,9 @@ private:
     TitleScreen titleScreenDeprecated_;
     DeprecatedGameEnvironment &deprEnv_;
     unique_ptr<artist_api::Texture> texTitleBg_;
+    ResourceStore &store_;
+    artist_api::Artist &artist_;
+    resource_store::TextureLoader &loader_;
 };
 
 #endif // OS1R_TITLESCREENSCENE_H

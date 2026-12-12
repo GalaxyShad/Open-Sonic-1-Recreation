@@ -1,5 +1,6 @@
 #include "Game.h"
 #include "core/game_enviroment/EntityContext.h"
+#include "scenes/TitleScreenScene.h"
 
 #define TEX_OBJECTS 0
 #define TEX_GHZ_GIMM 1
@@ -37,14 +38,14 @@ Game::Game(GameEnvironment &env, SfmlArtist &sfmlArtist,
            const LoadResourcesFunction &loadResourcesFun)
     : sceneDirector_(entityPoolEventLoop_.pool(), sceneCtxs_),
       deprAudio_(env.dj(), store_),
-      deprScreen_(sfmlArtist, store_, env.textureLoader()),
+      artist_(sfmlArtist),
       deprEnv_(
-          DeprecatedGameEnvironment{.scr = deprScreen_, .audio = deprAudio_}),
+          DeprecatedGameEnvironment{.audio = deprAudio_}),
       env_(env), entityPoolEventLoop_(entCtxs_) {
     env.init();
 
     store_.loadMapping(loadResourcesFun(store_, env, deprEnv_));
 
-    sceneDirector_.add(std::make_unique<TitleScreenScene>(deprEnv_));
-    sceneDirector_.add(std::make_unique<GameScene>(env, deprEnv_));
+    sceneDirector_.add(std::make_unique<TitleScreenScene>(deprEnv_,store_,artist_,env.textureLoader()));
+    sceneDirector_.add(std::make_unique<GameScene>(env, deprEnv_,store_,artist_,env.textureLoader()));
 }

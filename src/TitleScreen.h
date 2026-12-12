@@ -7,18 +7,12 @@
 #include "core/game_enviroment/artist/ArtistStructs.h"
 #include <memory>
 
-const Frame framesTitleSonic[] = {
-    Frame(257, 0, 72, 88),  Frame(330, 8, 80, 80),  Frame(411, 8, 80, 80),
-    Frame(492, 0, 80, 88),  Frame(257, 97, 72, 88), Frame(330, 89, 88, 96),
-    Frame(419, 89, 88, 96), Frame(508, 89, 88, 96),
-};
-
 class TitleScreen {
 public:
-    TitleScreen(Screen &scr) : scr(scr), cam(scr) {
+    TitleScreen(artist_api::Artist &artist, resource_store::TextureLoader &loader) : artist_(artist), loader_(loader) {
 
         bgTexture_ =
-            scr.textureLoader().loadFromFile("content/textures/texTitle.png");
+            loader_.loadFromFile("content/textures/texTitle.png");
 
         pos = v2f((float)427 / 2,
                   (float)240 / 2);
@@ -42,12 +36,13 @@ public:
         sprBackRing.setOffsetCenter();
 
 
-        scr.artist().drawSprite(sprBackRing, {.x = pos.x, .y = pos.y});
-        scr.artist().drawSprite(sprFrontRing, {.x = pos.x, .y = pos.y});
+        artist_.drawSprite(sprBackRing, {.x = pos.x, .y = pos.y});
+        artist_.drawSprite(sprFrontRing, {.x = pos.x, .y = pos.y});
     }
 
 private:
-    Screen &scr;
+    artist_api::Artist &artist_;
+    resource_store::TextureLoader &loader_;
     Camera cam;
 
     v2f pos;

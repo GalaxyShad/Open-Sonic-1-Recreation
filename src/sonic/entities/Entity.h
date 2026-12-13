@@ -34,8 +34,8 @@ enum Types {
 
 class EntityHitBox {
 public:
-    EntityHitBox(v2f &position, v2i radius, artist_api::Artist &artist)
-        : m_radius(radius), m_position(position), artist_(artist) {}
+    EntityHitBox(v2f &position, v2i radius)
+        : m_radius(radius), m_position(position) {}
 
     v2f position() const { return m_position; }
     v2i radius() const { return m_radius; }
@@ -50,19 +50,18 @@ public:
                 top() < other.bottom() && bottom() > other.top());
     }
 
-    void draw(Camera &cam) {
-        artist_.drawRectangleRadius(
-            {.x = static_cast<float>(m_radius.x),
-             .y = static_cast<float>(m_radius.y)},
-            {.x = m_position.x - cam.getPos().x,
-             .y = m_position.y - cam.getPos().y},
+    static void draw(EntityHitBox& hitbox, Camera &cam, artist_api::Artist &artist) {
+        artist.drawRectangleRadius(
+            {.x = static_cast<float>(hitbox.m_radius.x),
+             .y = static_cast<float>(hitbox.m_radius.y)},
+            {.x = hitbox.m_position.x - cam.getPos().x,
+             .y = hitbox.m_position.y - cam.getPos().y},
             {.borderColor = artist_api::Color::fromARGB(0xAAFF00FF),
              .borderThickness = 1.f,
              .fillColor = artist_api::Color::fromARGB(0)});
     }
 
 private:
-    artist_api::Artist &artist_;
     v2f &m_position;
     v2i m_radius;
 };

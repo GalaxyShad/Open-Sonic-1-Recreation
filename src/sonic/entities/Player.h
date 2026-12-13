@@ -139,7 +139,7 @@ private:
     PlayerAnimations anims_;
     artist_api::Animator animator_;
     ResourceStore &store_;
-    EntityHitBox m_hitbox = EntityHitBox(dv_pos, v2i(8, 16), artist_);
+    EntityHitBox m_hitbox = EntityHitBox(dv_pos, v2i(8, 16));
 
     void moveCam(Camera &cam);
     void terrainCollision(Camera &cam);

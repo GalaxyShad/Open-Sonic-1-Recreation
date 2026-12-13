@@ -49,10 +49,6 @@ void EntityPool::update() {
 void EntityPool::draw() {
     for (auto &it : m_pool) {
         it->draw(m_camera);
-
-        if (it->chitbox().exists()) {
-			it->chitbox().get().draw(m_camera);
-        }
     }
 }
 

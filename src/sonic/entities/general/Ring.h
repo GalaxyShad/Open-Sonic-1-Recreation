@@ -64,7 +64,7 @@ private:
     bool            m_bouncing = false;
     v2f             m_pos;
     v2f             m_spd = v2f(0, 0);
-    EntityHitBox    m_hitbox = EntityHitBox(m_pos, v2i(6, 6), artist_);
+    EntityHitBox    m_hitbox = EntityHitBox(m_pos, v2i(6, 6));
     terrain::Sensor m_gndSensor;
     int             m_liveTimer = 0;
     EntityPool&     m_entities;

@@ -248,55 +248,26 @@ void Player::entitiesCollision(std::list<Entity *> &entities, Camera &cam) {
 
         if (!ent.d_isInCamera(cam))
             continue;
-        // Collsion Sign Post
 
-        if (ent.d_getType() == TYPE_SIGN_POST) {
-            collisionSignPost(static_cast<SignPost &>(ent), entities, cam);
-        }
-
-        // Collsion Spring
-        if (ent.d_getType() == TYPE_SPRING) {
-            collisionSpring(static_cast<Spring &>(ent), entities, cam);
-        }
-
-        if (ent.d_getType() == TYPE_SPIKES) {
-            collisionSpikes(static_cast<Spikes &>(ent), entities, cam);
-        }
-
-        // Collision Enemy
-        if (ent.d_getType() == TYPE_ENEMY) {
-            collisionEnemy(static_cast<Enemy &>(ent), entities, cam);
-        }
-
-        // Monitor
-        if (ent.d_getType() == TYPE_MONITOR) {
-            collisionMonitor(static_cast<Monitor &>(ent), entities, cam);
-        }
-
-        // Collision Layer Switch
-        if (ent.d_getType() == TYPE_LAYER_SWITCH) {
-            collisionLayerSwitch(static_cast<LayerSwitcher &>(ent), entities,
-                                 cam);
-        }
-        // STube
-        if (ent.d_getType() == TYPE_STUBE_CNTRL) {
-            collisionSTube(static_cast<GimGHZ_STube &>(ent), entities, cam);
-        }
-        // GHZ Bridge
-        if (ent.d_getType() == TYPE_BRIDGE) {
-            collisionBridge(static_cast<GimGHZ_Bridge &>(ent), entities, cam);
-        }
-        // GHZ Slope Platform
-        if (ent.d_getType() == TYPE_GHZ_SLP_PLATFORM) {
-            collisionSlope(static_cast<GimGHZ_SlpPlatform &>(ent), entities,
-                           cam);
+        switch (ent.d_getType()) {
+        case TYPE_SIGN_POST:        collisionSignPost(static_cast<SignPost &>(ent), entities, cam);            break;
+        case TYPE_SPRING:           collisionSpring(static_cast<Spring &>(ent), entities, cam);            break;
+        case TYPE_SPIKES:           collisionSpikes(static_cast<Spikes &>(ent), entities, cam);            break;
+        case TYPE_ENEMY:            collisionEnemy(static_cast<Enemy &>(ent), entities, cam);               break;
+        case TYPE_MONITOR:          collisionMonitor(static_cast<Monitor &>(ent), entities, cam);         break;
+        case TYPE_LAYER_SWITCH:     collisionLayerSwitch(static_cast<LayerSwitcher &>(ent), entities,cam);     break;
+        case TYPE_STUBE_CNTRL:      collisionSTube(static_cast<GimGHZ_STube &>(ent), entities, cam);        break;
+        case TYPE_BRIDGE:           collisionBridge(static_cast<GimGHZ_Bridge &>(ent), entities, cam);     break;
+        case TYPE_GHZ_SLP_PLATFORM: collisionSlope(static_cast<GimGHZ_SlpPlatform &>(ent), entities, cam);  break;
         }
 
         // Bullet
         if (ent.d_getType() == TYPE_BULLET) {
-            if (d_collisionMain(*it))
+            if (d_collisionMain(*it)) {
                 getHit(entities);
+            }
         }
+
         // Collision Solid
         if (ent.d_isSolid() && ent.d_isLiving()) {
             if (d_collisionRight(*it) && spd.x > 0.0) {
@@ -319,6 +290,7 @@ void Player::entitiesCollision(std::list<Entity *> &entities, Camera &cam) {
                 gsp = 0.0;
             }
         }
+
         // Platform
         if (ent.d_isPlatform() && ent.d_isLiving()) {
             if (((d_collisionBottomPlatform(*it, 12) &&
@@ -776,6 +748,7 @@ void Player::collisionMonitor(Monitor &monitor, std::list<Entity *> &entities,
         audio.dj().playSound(sndDestroy_);
     }
 }
+
 void Player::collisionLayerSwitch(LayerSwitcher &ls,
                                   std::list<Entity *> &entities, Camera &cam) {
     if (d_collisionMain(ls) && m_collider.isGrounded()) {
@@ -790,6 +763,7 @@ void Player::collisionLayerSwitch(LayerSwitcher &ls,
         }
     }
 }
+
 void Player::collisionSlope(GimGHZ_SlpPlatform &slope,
                             std::list<Entity *> &entities, Camera &cam) {
     if (((d_collisionBottom(slope, 12) && m_collider.isGrounded()) ||

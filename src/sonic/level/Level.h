@@ -30,7 +30,16 @@ enum class GameType {
     SONIC_3K,
 };
 
+struct LevelMeta {
+    std::string zoneName;
+    std::string shortZoneName;
+    int actNumber;
+};
+
 class Level {
+private:
+    LevelMeta meta_;
+
 public:
     Level(
         terrain::Terrain& terrain,
@@ -38,29 +47,25 @@ public:
         GameType gameType,
         IInputMgr& input, 
         Audio& audio,
-        std::string& zoneName,
-        std::string& zoneNameShort,
-        int act,
         v2f playerStartPosition,
         terrain::Store<terrain::Tile>& storeTile,
         std::unique_ptr<artist_api::Texture> texBlocks,
         ResourceStore &store,
         artist_api::Artist &artist,
-        resource_store::TextureLoader &loader
+        resource_store::TextureLoader &loader,
+        LevelMeta meta = {}
     ) 
         : m_terrain(terrain)
         , m_entityPool(cam)
         , m_input(input)
         , m_audio(audio) 
         , m_gameType(gameType)
-        , m_zoneName(zoneName)
-        , m_zoneNameShort(zoneNameShort)
-        , m_act(act)
         , m_playerStartPosition(playerStartPosition)
         , m_terrainDrawer(cam, m_terrain.getChunkStore(), m_terrain.getLayout(), 255, storeTile, std::move(texBlocks), artist, loader)
         , bg(m_terrainDrawer)
         , store_(store)
         , artist_(artist)
+        , meta_(meta)
     {
         EntityCreatorSonic1 ec(m_entityPool, m_terrain, store, artist);
         
@@ -87,9 +92,6 @@ private:
 
     EntityPool  m_entityPool;
     GameType    m_gameType;
-    std::string m_zoneName;
-    std::string m_zoneNameShort;
-    int         m_act;
 
     IInputMgr&  m_input;
     Audio&      m_audio;

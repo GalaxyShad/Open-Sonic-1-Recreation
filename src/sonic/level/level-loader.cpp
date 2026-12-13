@@ -1,5 +1,6 @@
 #include "level-loader.hpp"
 
+#include "sonic/level/Level.h"
 #include "sonic/terrain/terrain-loader.hpp"
 #include "engine/entity/entity-creator.hpp"
 
@@ -30,9 +31,13 @@ Level* LevelLoader::loadFromSonic1(ZoneSonic1 zone, int act) {
     return new Level(
         *m_terrain, m_entityPlacementList, GameType::SONIC_1, 
         m_input, m_audio, 
-        sZone, sZoneShort, act, 
+      
         m_playerStartPosition, *m_storeTiles.get(),
-        std::move(tex), store_, artist_, loader_);
+        std::move(tex), store_, artist_, loader_, LevelMeta {
+            .zoneName = sZone,
+            .shortZoneName = sZoneShort,
+            .actNumber = act,
+        });
 }
 
 
@@ -81,9 +86,13 @@ Level* LevelLoader::loadFromSonic3K(ZoneSonic3K zone, int act) {
     return new Level(
         *m_terrain, m_entityPlacementList, GameType::SONIC_3K, 
         m_input, m_audio, 
-        sZone, sZoneShort, act, 
+     
         m_playerStartPosition, *m_storeTiles.get(),
-        std::move(tex), store_, artist_, loader_);
+        std::move(tex), store_, artist_, loader_, LevelMeta {
+            .zoneName = sZone,
+            .shortZoneName = sZoneShort,
+            .actNumber = act,
+        });
 }
 
 void LevelLoader::reset() {
@@ -156,11 +165,8 @@ void LevelLoader::sonic1LoadStartPosition(std::string& sZoneAct) {
 
     y = (y << 8) | (y >> 8); // Swap the byte order for y
 
-    // 
-    // m_playerStartPosition.x = static_cast<float>(x);
-    // m_playerStartPosition.y = static_cast<float>(y);
-    m_playerStartPosition.x = static_cast<float>(4750);
-    m_playerStartPosition.y = static_cast<float>(750);
+    m_playerStartPosition.x = static_cast<float>(x);
+    m_playerStartPosition.y = static_cast<float>(y);
 }
 
 void LevelLoader::sonic1LoadObjects(std::string &sZoneAct) {

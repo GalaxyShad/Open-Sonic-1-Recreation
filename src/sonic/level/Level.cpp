@@ -16,7 +16,7 @@ void Level::create() {
     }
 
     m_entityPool.create(new TitleCardSonic1(
-        m_zoneName, m_act, 427, m_entityPool, store_, artist_));
+        meta_.zoneName, meta_.actNumber, 427, m_entityPool, store_, artist_));
 
     if (m_gameType == GameType::SONIC_1) {
         createZoneSpecific();
@@ -100,7 +100,7 @@ auto fromMDColor(uint16_t mdcolor) {
 }
 
 void Level::createZoneSpecific() {
-    if (m_zoneNameShort == "GHZ") {
+    if (meta_.shortZoneName == "GHZ") {
         artist_.setBackgroundColor(fromMDColor(0x08E0));
 
         bg.create(0x3C, 3);
@@ -112,30 +112,30 @@ void Level::createZoneSpecific() {
         const int waterDiv = 8;
         for (int i = 0; i < 104 / waterDiv; i++)
             bg.addLayer(152 + i * waterDiv, waterDiv, 0.060 + (float)i / 25.0);
-    } else if (m_zoneNameShort == "LZ") {
+    } else if (meta_.shortZoneName == "LZ") {
         artist_.setBackgroundColor(fromMDColor(0x0000));
         bg.create(0x32, 7);
         bg.addLayer(0, 256, 0.005);
-    } else if (m_zoneNameShort == "MZ") {
+    } else if (meta_.shortZoneName == "MZ") {
         artist_.setBackgroundColor(fromMDColor(0x00a0));
         bg.create(0x36, 2);
         bg.addLayer(0, 256, 0.005);
-    } else if (m_zoneNameShort == "SBZ") {
+    } else if (meta_.shortZoneName == "SBZ") {
         artist_.setBackgroundColor(fromMDColor(0x6400));
         bg.create(0x34, 4);
         bg.addLayer(0, 256, 0.005);
-    } else if (m_zoneNameShort == "SLZ") {
+    } else if (meta_.shortZoneName == "SLZ") {
         artist_.setBackgroundColor(fromMDColor(0x0000));
         bg.create(0x30, 1);
         bg.addLayer(0, 256, 0.005);
-    } else if (m_zoneNameShort == "SYZ") {
+    } else if (meta_.shortZoneName == "SYZ") {
         artist_.setBackgroundColor(fromMDColor(0x6260));
         bg.create(0x3D, 2);
         bg.addLayer(0, 256, 0.005);
     }
 
     // S Tubes
-    if (m_zoneNameShort == "GHZ") {
+    if (meta_.shortZoneName == "GHZ") {
 
         m_audio.dj().playMusic(m_audio.store().get<dj::Music>(
             m_audio.store().map<SonicResources>().music.greenHillZone));
@@ -197,8 +197,8 @@ void Level::update() {
 }
 
 void Level::updateLevelSpecific() {
-    if (m_zoneNameShort == "GHZ") {
-        switch (m_act) {
+    if (meta_.shortZoneName == "GHZ") {
+        switch (meta_.actNumber) {
         case 1:
             cam.setBottomBorder((cam.getPos().x < 0x16D0) ? 1024 : 1280);
             break;

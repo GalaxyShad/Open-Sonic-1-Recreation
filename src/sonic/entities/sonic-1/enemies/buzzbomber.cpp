@@ -1,7 +1,5 @@
-#include "EnemiesGHZ.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
-#include <cmath>
-#include <vector>
+#include "buzzbomber.hpp"
+#include "sonic/entities/sonic-1/enemies/bullet.hpp"
 
 void EnBuzz::init() {
     dv_hitBoxSize = v2f(48, 24);

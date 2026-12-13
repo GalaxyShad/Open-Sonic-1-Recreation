@@ -1,4 +1,6 @@
-#include "EnemiesGHZ.h"
+#include "motobug.hpp"
+
+#define MOTOBUG_SPD 1
 
 void EnMotobug::init() {
     dv_hitBoxSize = v2f(42, 34);

@@ -1,4 +1,5 @@
-#include "EnemiesGHZ.h"
+#include "crabmeat.hpp"
+#include "sonic/entities/sonic-1/enemies/bullet.hpp"
 
 void EnCrab::init() {
     dv_hitBoxSize = v2f(42, 30);

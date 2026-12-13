@@ -1,5 +1,4 @@
-#include "EnemiesGHZ.h"
-#include "engine/core/GameMath.h"
+#include "bullet.hpp"
 
 void Bullet::init() {
     dv_hitBoxSize = v2f(14, 14);

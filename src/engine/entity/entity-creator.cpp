@@ -3,11 +3,13 @@
 
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/artist/ArtistStructs.h"
-#include "sonic/entities/_index.hpp"
 #include "sonic/entities/general/Monitor.h"
 #include "sonic/entities/general/Ring.h"
 #include "sonic/entities/general/Spring.h"
-#include "sonic/entities/sonic-1/enemies/EnemiesGHZ.h"
+#include "sonic/entities/sonic-1/enemies/buzzbomber.hpp"
+#include "sonic/entities/sonic-1/enemies/chopper.hpp"
+#include "sonic/entities/sonic-1/enemies/crabmeat.hpp"
+#include "sonic/entities/sonic-1/enemies/motobug.hpp"
 #include "sonic/entities/sonic-1/ghz/GimmicksGHZ.h"
 #include "sonic/SonicResources.h"
 #include <cstdio>

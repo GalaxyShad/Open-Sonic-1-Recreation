@@ -1,0 +1,15 @@
+CompileFlags:
+  CompilationDatabase: build
+  Add: [-Wall, -Wextra, -Wunused, -Wunused-member-function, -Wunused-private-field, -Wunused-template, -Wshadow]
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
+  ClangTidy:
+    FastCheckFilter: None
+---
+If:
+  PathMatch: build/.*
+Diagnostics:
+  Suppress: "*"
+  ClangTidy:
+    Remove: "*"

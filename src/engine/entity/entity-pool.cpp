@@ -68,10 +68,10 @@ bool EntityPool::isEntityInsideView(Entity &entity) {
     auto &hitbox = entity.chitbox().get();
     auto viewPos = m_camera.getCenterPosition();
 
-    return (hitbox.getLeft()   > viewPos.x - DEACT_DELTA) &&
-           (hitbox.getRight()  < viewPos.x + DEACT_DELTA) &&
-           (hitbox.getTop()    > viewPos.y - DEACT_DELTA) &&
-           (hitbox.getBottom() < viewPos.y + DEACT_DELTA);
+    return (hitbox.left()   > viewPos.x - DEACT_DELTA) &&
+           (hitbox.right()  < viewPos.x + DEACT_DELTA) &&
+           (hitbox.top()    > viewPos.y - DEACT_DELTA) &&
+           (hitbox.bottom() < viewPos.y + DEACT_DELTA);
 }
 
 void EntityPool::legacyUpdate(Entity &entity) {

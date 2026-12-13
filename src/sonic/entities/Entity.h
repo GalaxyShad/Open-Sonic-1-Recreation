@@ -37,17 +37,17 @@ public:
     EntityHitBox(v2f &position, v2i radius, artist_api::Artist &artist)
         : m_radius(radius), m_position(position), artist_(artist) {}
 
-    v2f getPosition() const { return m_position; }
-    v2i getRadius() const { return m_radius; }
+    v2f position() const { return m_position; }
+    v2i radius() const { return m_radius; }
 
-    float getLeft() const { return m_position.x - (float)m_radius.x; }
-    float getTop() const { return m_position.y - (float)m_radius.y; }
-    float getRight() const { return m_position.x + (float)m_radius.x; }
-    float getBottom() const { return m_position.y + (float)m_radius.y; }
+    float left() const { return m_position.x - (float)m_radius.x; }
+    float top() const { return m_position.y - (float)m_radius.y; }
+    float right() const { return m_position.x + (float)m_radius.x; }
+    float bottom() const { return m_position.y + (float)m_radius.y; }
 
     bool isOverlappingWith(const EntityHitBox &other) const {
-        return (getLeft() < other.getRight() && getRight() > other.getLeft() &&
-                getTop() < other.getBottom() && getBottom() > other.getTop());
+        return (left() < other.right() && right() > other.left() &&
+                top() < other.bottom() && bottom() > other.top());
     }
 
     void draw(Camera &cam) {

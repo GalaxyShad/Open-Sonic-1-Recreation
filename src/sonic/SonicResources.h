@@ -172,5 +172,4 @@ struct SonicResources : public IStorableResource {
     } animations;
 };
 
-
 #endif // OS1R_SONICRESOURCES_H

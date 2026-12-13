@@ -23,7 +23,6 @@ void Player::onHitboxCollision(Entity &entity) {
 
 // === public === //
 void Player::init() {
-    dv_type = TYPE_PLAYER;
     dv_hitBoxSize = v2f(20, 40);
     animator_.setSpeed(0);
     standOn = nullptr;

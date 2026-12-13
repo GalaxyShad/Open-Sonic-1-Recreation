@@ -20,7 +20,6 @@ class Monitor : public Entity {
     void init() {
         dv_solid = true;
         dv_platform = true;
-        dv_type = TYPE_MONITOR;
         dv_hitBoxSize = v2f(32, 32);
         animator_.setSpeed(0.0f);
         animatorScreen_.setSpeed(0.1f);
@@ -52,6 +51,8 @@ class Monitor : public Entity {
     artist_api::Animation& getAnimationBroken() { return anims_.animBroken; }
 
     EntityTypeID type() override { return EntityTypeID::MONITOR; }
+
+    uint8_t d_getType() override { return TYPE_MONITOR; }
 
   private:
     artist_api::Artist &artist_;

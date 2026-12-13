@@ -3,7 +3,6 @@
 
 void EnCrab::init() {
     dv_hitBoxSize = v2f(42, 30);
-    dv_type = TYPE_ENEMY;
     animator_.setSpeed(0.2f);
 }
 

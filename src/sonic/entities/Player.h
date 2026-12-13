@@ -122,6 +122,8 @@ public:
     bool isEndLv() { return endLv; }
     bool isDied() { return dead; }
 
+    uint8_t d_getType() override { return TYPE_PLAYER; }
+
 private:
     dj::Sound &sndSpring_;
     dj::Sound &sndDestroy_;

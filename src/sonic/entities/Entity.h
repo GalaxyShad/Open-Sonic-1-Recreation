@@ -155,7 +155,7 @@ public:
     v2f d_getHitBoxSize() { return dv_hitBoxSize; };
     bool d_entMeeting(Entity &ent, v2i meetSize);
     virtual void d_destroy() { dv_living = false; }
-    uint8_t d_getType() { return dv_type; }
+    virtual uint8_t d_getType() { return TYPE_UNKNOWN; }
     bool d_isSolid() { return dv_solid; }
     bool d_isPlatform() { return dv_platform; }
     bool d_isPlatPushUp() { return dv_platPushUp; }
@@ -170,7 +170,6 @@ public:
 
 protected:
     // Deprecated variables
-    uint8_t dv_type = TYPE_UNKNOWN;
     bool dv_solid = false;
     bool dv_platform = false;
     bool dv_platPushUp = true;

@@ -5,7 +5,6 @@
 void GimGHZ_Stone::init() 
 {
     dv_hitBoxSize = v2f(32.0, 32.0);
-    dv_type = TYPE_UNKNOWN;
     dv_solid = true;
     dv_platform = true;
 }
@@ -33,7 +32,6 @@ GimGHZ_BridgeController::GimGHZ_BridgeController(v2f _pos, artist_api::Artist &a
 void GimGHZ_BridgeController::init() 
 {
     dv_hitBoxSize = v2f(16.0, 16.0);
-    dv_type = TYPE_UNKNOWN;
 }
 
 void GimGHZ_BridgeController::d_update() 
@@ -73,7 +71,6 @@ void GimGHZ_BridgeController::d_update()
 void GimGHZ_Bridge::init() 
 {
     dv_hitBoxSize = v2f(16.0, 16.0);
-    dv_type = TYPE_BRIDGE;
     dv_platform = true;
     dv_platPushUp = false;
 }
@@ -89,7 +86,6 @@ void GimGHZ_SlpPlatform::init()
 {
     deathTimer = -1;
     dv_hitBoxSize = v2f(96.0, 84.0);
-    dv_type = TYPE_GHZ_SLP_PLATFORM;
     dv_platPushUp = false;
 }
 
@@ -126,7 +122,6 @@ void GimGHZ_SlpPlatform::d_update() {
 void GimGHZ_Platform::init() 
 {
     dv_hitBoxSize = v2f(64.0, 26.0);
-    dv_type = TYPE_PLATFORM;
     dv_platform = true;
     angle = 0;
 

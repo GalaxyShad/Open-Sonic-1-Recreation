@@ -4,7 +4,6 @@
 void EnBuzz::init() {
     dv_hitBoxSize = v2f(48, 24);
     moveTimer = 192;
-    dv_type = TYPE_ENEMY;
     animator_.setSpeed(0.0f);
     animatorWings_.setSpeed(0.75f);
     animatorTurbo_.setSpeed(0.25f);

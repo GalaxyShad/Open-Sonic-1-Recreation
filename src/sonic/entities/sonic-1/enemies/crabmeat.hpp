@@ -20,6 +20,7 @@ public:
                                                .y = dv_pos.y - cam.getPos().y});
     }
     EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
+    uint8_t d_getType() override { return TYPE_ENEMY; }
 
 private:
     artist_api::Artist &artist_;

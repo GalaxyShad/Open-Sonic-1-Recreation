@@ -2,7 +2,6 @@
 
 void Spring::init()
 {
-	dv_type = TYPE_SPRING;
     dv_solid = true;
 
 	if (rot == R_UP || rot == R_DOWN)

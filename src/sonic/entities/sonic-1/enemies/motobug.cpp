@@ -4,7 +4,6 @@
 
 void EnMotobug::init() {
     dv_hitBoxSize = v2f(42, 34);
-    dv_type = TYPE_ENEMY;
     animator_.setSpeed(0.2f);
 }
 

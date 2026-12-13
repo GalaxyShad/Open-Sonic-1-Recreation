@@ -32,11 +32,12 @@ class Spikes : public Entity
 
         EntityTypeID type() override { return EntityTypeID::SPIKES; }
 
+        uint8_t d_getType() override { return TYPE_SPIKES; }
+
         void init() { 
             
             dv_solid = true; 
             dv_platform = true;
-            dv_type = TYPE_SPIKES; 
             dv_hitBoxSize = v2f(8, 32); 
             animator_.setSpeed(0.f);
         }

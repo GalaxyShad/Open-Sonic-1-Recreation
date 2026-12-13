@@ -24,6 +24,8 @@ class Spring : public Entity
 		bool isRed() { return red; }
 		Rotation getRotation() { return rot; }
 		EntityTypeID type() override { return EntityTypeID::SPRING; }
+
+		uint8_t d_getType() override { return TYPE_SPRING; }
 	private:
 		artist_api::Artist &artist_;
 		artist_api::Animator animator_;

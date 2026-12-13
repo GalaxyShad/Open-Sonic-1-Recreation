@@ -3,7 +3,6 @@
 // Chopper
 void EnChopper::init() {
     dv_hitBoxSize = v2f(26, 34);
-    dv_type = TYPE_ENEMY;
 
     animator_.setSpeed(0.2f);
 }

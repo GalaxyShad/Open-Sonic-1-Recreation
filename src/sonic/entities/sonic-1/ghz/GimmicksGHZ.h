@@ -19,6 +19,7 @@ class GimGHZ_Stone : public Entity
                                                    .y = dv_pos.y - cam.getPos().y});
         }
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
+        uint8_t d_getType() override { return TYPE_UNKNOWN; }
     private:
         artist_api::Artist &artist_;
         artist_api::Sprite spr_;
@@ -42,6 +43,7 @@ class GimGHZ_Bridge : public Entity
         int count = 0;
 
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
+        uint8_t d_getType() override { return TYPE_BRIDGE; }
     private:
         artist_api::Artist &artist_;
         artist_api::Sprite spr_;
@@ -54,6 +56,7 @@ class GimGHZ_BridgeController : public Entity
         void init();
         void d_update();
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
+        uint8_t d_getType() override { return TYPE_UNKNOWN; }
     private:
         artist_api::Artist &artist_;
         artist_api::Sprite &spr_;
@@ -107,6 +110,8 @@ class GimGHZ_Platform : public Entity
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
         enum {DIR_RIGHT, DIR_LEFT, DIR_UP, DIR_DOWN};
+
+        uint8_t d_getType() override { return TYPE_PLATFORM; }
     private:
         artist_api::Artist &artist_;
         artist_api::Sprite spr_;
@@ -136,6 +141,8 @@ class GimGHZ_SlpPlatform : public Entity {
         void d_destroy() { if (deathTimer < 0) deathTimer = 32; } 
         
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
+
+        uint8_t d_getType() override { return TYPE_GHZ_SLP_PLATFORM; }
 
         int getHeight(int x) 
         { 
@@ -175,7 +182,7 @@ class GimGHZ_SlpPlatformPart : public Entity {
     public: 
         GimGHZ_SlpPlatformPart(v2f _pos, artist_api::Artist &artist, artist_api::Sprite &spr, int partIndex, bool _left = false) : 
             Entity(_pos), spr_(spr), partIndex(partIndex), left(_left), artist_(artist) 
-            { timer = (35 - partIndex); dv_type = TYPE_PARTICLE; }
+            { timer = (35 - partIndex); }
         void d_update() { 
             if (timer > 0) timer--; 
             else ysp += 0.2;
@@ -187,6 +194,7 @@ class GimGHZ_SlpPlatformPart : public Entity {
                                                    .y = dv_pos.y - cam.getPos().y}, {.flipHorizontal=left});
         }
 
+        uint8_t d_getType() override { return TYPE_PARTICLE; }
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     private:
         artist_api::Artist &artist_;
@@ -223,7 +231,6 @@ class GimGHZ_STube : public Entity
    public:
         GimGHZ_STube(v2f _pos, uint8_t _mode) : Entity(_pos) { mode = _mode;}
         void init() {
-            dv_type = TYPE_STUBE_CNTRL;
             dv_hitBoxSize = v2f(16, 64);
         }
         void d_update() {}
@@ -232,6 +239,7 @@ class GimGHZ_STube : public Entity
         uint8_t getMode() {return mode; };
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
+        uint8_t d_getType() override { return TYPE_STUBE_CNTRL; }
     private:
         uint8_t mode;
 };
@@ -249,7 +257,6 @@ class SignPost : public Entity
         SignPost(v2f _pos, artist_api::Artist &artist, SignPostAnimations &anims) : Entity(_pos), animator_(anims.animEggman), anims_(anims), animatorStick_(anims.animStick), artist_(artist) {}
         void init() {
             animCount = 0;
-            dv_type = TYPE_SIGN_POST; 
             dv_hitBoxSize = v2f(48, 48);
             animator_.setSpeed(0.0f);
         }
@@ -281,7 +288,7 @@ class SignPost : public Entity
 
         void setAnim(bool spin) { spin_=spin; }
 
-
+        uint8_t d_getType() override { return TYPE_SIGN_POST; }
     private:
         artist_api::Artist &artist_;
         artist_api::Animator animator_;

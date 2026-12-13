@@ -2,7 +2,6 @@
 
 void Bullet::init() {
     dv_hitBoxSize = v2f(14, 14);
-    dv_type = TYPE_BULLET;
     if (mode == 0) {
         xsp = 2 * dir;
         ysp = 2;

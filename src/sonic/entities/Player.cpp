@@ -1,17 +1,23 @@
 #include "Player.h"
+#include "Entity.h"
+#include "Player.h"
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/ResourceStore.h"
 #include "engine/core/game_enviroment/artist/ArtistStructs.h"
 #include "engine/core/game_enviroment/artist/SpriteFont.h"
-#include "Entity.h"
-#include "Player.h"
 #include "general/Sfx.h"
+#include "sonic/entities/general/Enemy.h"
+#include "sonic/entities/general/LayerSwitcher.h"
+#include "sonic/entities/general/Monitor.h"
+#include "sonic/entities/general/Spikes.h"
+#include "sonic/entities/general/Spring.h"
+#include "sonic/entities/sonic-1/ghz/GimmicksGHZ.h"
 #include "sonic/player/player-sensor.hpp"
 
+#include "sonic/SonicResources.h"
 #include "sonic/player/player-state-jump.hpp"
 #include "sonic/player/player-state-machine.hpp"
 #include "sonic/player/player-state-normal.hpp"
-#include "sonic/SonicResources.h"
 
 void Player::onHitboxCollision(Entity &entity) {
     if (entity.type() == EntityTypeID::RING) {
@@ -27,33 +33,40 @@ void Player::init() {
     animator_.setSpeed(0);
     standOn = nullptr;
 
-    PlayerStateNormalAnimations animsStateNormal = {
-        .idle = anims_.idle,
-        .boredStart = anims_.boredStart,
-        .bored = anims_.bored,
-        .walk = anims_.walk,
-        .run = anims_.run,
-        .dash = anims_.dash,
-        .sit = anims_.sit,
-        .push = anims_.push,
-        .lookUp = anims_.lookUp
-    };
-    PlayerStateJumpAnimations animsStateJump =          { anims_.roll };
-    PlayerStateRollAnimations animsStateRoll =          { anims_.roll };
-    PlayerStateSkidAnimations animsStateSkid =          { anims_.skidStart, anims_.skid };
-    PlayerStateSpindashCDAnimations animsStateDash =    { anims_.dash };
-    PlayerStateSpringAnimations animsStateSpring =      { anims_.spring, anims_.fall };
-    PlayerStateHurtAnimations animsStateHurt =          { anims_.hurt };
-    PlayerStateDieAnimations animsStateDie =            { anims_.die };
+    PlayerStateNormalAnimations animsStateNormal = {.idle = anims_.idle,
+                                                    .boredStart =
+                                                        anims_.boredStart,
+                                                    .bored = anims_.bored,
+                                                    .walk = anims_.walk,
+                                                    .run = anims_.run,
+                                                    .dash = anims_.dash,
+                                                    .sit = anims_.sit,
+                                                    .push = anims_.push,
+                                                    .lookUp = anims_.lookUp};
+    PlayerStateJumpAnimations animsStateJump = {anims_.roll};
+    PlayerStateRollAnimations animsStateRoll = {anims_.roll};
+    PlayerStateSkidAnimations animsStateSkid = {anims_.skidStart, anims_.skid};
+    PlayerStateSpindashCDAnimations animsStateDash = {anims_.dash};
+    PlayerStateSpringAnimations animsStateSpring = {anims_.spring, anims_.fall};
+    PlayerStateHurtAnimations animsStateHurt = {anims_.hurt};
+    PlayerStateDieAnimations animsStateDie = {anims_.die};
 
-    m_stateMachine.add(new PlayerStateNormal(m_props, animsStateNormal, animator_, sndSkid_));
-    m_stateMachine.add(new PlayerStateJump(m_props, animsStateJump, animator_, sndJump_, 6.5));
-    m_stateMachine.add(new PlayerStateRoll(m_props, animsStateRoll, animator_, sndRoll_));
-    m_stateMachine.add(new PlayerStateSkid(m_props, animsStateSkid, animator_, sndSkid_));
-    m_stateMachine.add(new PlayerStateSpindashCD(m_props, animsStateDash, animator_, sndRoll_));
-    m_stateMachine.add(new PlayerStateSpring(m_props, animsStateSpring, animator_));
-    m_stateMachine.add(new PlayerStateHurt(m_props, animsStateHurt, animator_, sndRingLoss_));
-    m_stateMachine.add(new PlayerStateDie(m_props, animsStateDie, animator_, sndRingLoss_));
+    m_stateMachine.add(
+        new PlayerStateNormal(m_props, animsStateNormal, animator_, sndSkid_));
+    m_stateMachine.add(
+        new PlayerStateJump(m_props, animsStateJump, animator_, sndJump_, 6.5));
+    m_stateMachine.add(
+        new PlayerStateRoll(m_props, animsStateRoll, animator_, sndRoll_));
+    m_stateMachine.add(
+        new PlayerStateSkid(m_props, animsStateSkid, animator_, sndSkid_));
+    m_stateMachine.add(new PlayerStateSpindashCD(m_props, animsStateDash,
+                                                 animator_, sndRoll_));
+    m_stateMachine.add(
+        new PlayerStateSpring(m_props, animsStateSpring, animator_));
+    m_stateMachine.add(
+        new PlayerStateHurt(m_props, animsStateHurt, animator_, sndRingLoss_));
+    m_stateMachine.add(
+        new PlayerStateDie(m_props, animsStateDie, animator_, sndRingLoss_));
 
     m_collider.onLanding(
         [this](HexAngle hexAngle) { m_stateMachine.pushLanding(); });
@@ -85,12 +98,14 @@ void Player::draw(Camera &cam) {
         animAngle = 0;
 
     if (invicTimer == 0 || (invicTimer > 0 && invicTimer % 8 >= 4) ||
-        m_stateMachine.currentId() == PlayerStateID::HURT){
-            // cam.draw(dv_anim, dv_pos, anim8Angle, animFlip, false);
-            auto &spr = animator_.getCurrentFrame();
-            artist_.drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
-                                                   .y = dv_pos.y - cam.getPos().y}, {.angle = anim8Angle, .flipHorizontal = animFlip});
-        }
+        m_stateMachine.currentId() == PlayerStateID::HURT) {
+        // cam.draw(dv_anim, dv_pos, anim8Angle, animFlip, false);
+        auto &spr = animator_.getCurrentFrame();
+        artist_.drawSprite(
+            spr,
+            {.x = dv_pos.x - cam.getPos().x, .y = dv_pos.y - cam.getPos().y},
+            {.angle = anim8Angle, .flipHorizontal = animFlip});
+    }
 
     char dbInfo[128];
     snprintf(dbInfo, 127,
@@ -107,9 +122,8 @@ void Player::draw(Camera &cam) {
 
     auto fontResourceId = store_.map<SonicResources>().fonts.general;
     auto &font = store_.get<artist_api::SpriteFont>(fontResourceId);
-    
-    artist_.drawText(dbInfo, {.x = 427 - 256.f, .y = 8},
-                          font);
+
+    artist_.drawText(dbInfo, {.x = 427 - 256.f, .y = 8}, font);
 
     m_collider.draw(cam);
 }
@@ -237,240 +251,51 @@ void Player::entitiesCollision(std::list<Entity *> &entities, Camera &cam) {
         // Collsion Sign Post
 
         if (ent.d_getType() == TYPE_SIGN_POST) {
-            v2f entPos = ent.d_getPos();
-
-            if (dv_pos.x >= ent.d_getPos().x && !endLv) {
-                cam.setRightBorder(ent.d_getPos().x +
-                                   (float)cam.getSize().width / 2);
-                cam.setBottomBorder(ent.d_getPos().y +
-                                    (float)cam.getSize().height / 2);
-
-                endLv = true;
-            } else if (endLv) {
-                SignPost *sp = (SignPost *)it;
-                sp->setAnim(true);
-            }
+            collisionSignPost(static_cast<SignPost &>(ent), entities, cam);
         }
+
         // Collsion Spring
         if (ent.d_getType() == TYPE_SPRING) {
-            Spring *spring = (Spring *)it;
-            switch (spring->getRotation()) {
-            case Spring::R_UP:
-                if (!d_collisionBottom(*it, 2))
-                    break;
-
-                m_stateMachine.changeTo(PlayerStateID::SPRING);
-
-                spd.y = -(spring->isRed() ? 16 : 10);
-                spring->doAnim();
-                audio.dj().playSound(sndSpring_);
-                break;
-            case Spring::R_DOWN:
-                if (!d_collisionTop(*it, 2))
-                    break;
-
-                m_stateMachine.changeTo(PlayerStateID::SPRING);
-
-                spd.y = +(spring->isRed() ? 16 : 10);
-                spring->doAnim();
-                audio.dj().playSound(sndSpring_);
-                break;
-            case Spring::R_LEFT:
-                if (!d_collisionRight(*it) || spd.x <= 0)
-                    break;
-                spd.x = -(spring->isRed() ? 16 : 10);
-                gsp = -(spring->isRed() ? 16 : 10);
-                spring->doAnim();
-                audio.dj().playSound(sndSpring_);
-                break;
-            case Spring::R_RIGHT:
-                if (!d_collisionLeft(*it) || spd.x >= 0)
-                    break;
-                spd.x = (spring->isRed() ? 16 : 10);
-                gsp = (spring->isRed() ? 16 : 10);
-                spring->doAnim();
-                audio.dj().playSound(sndSpring_);
-                break;
-            }
+            collisionSpring(static_cast<Spring &>(ent), entities, cam);
         }
 
         if (ent.d_getType() == TYPE_SPIKES) {
-            if (d_collisionBottom(*it, 2)) {
-                getHit(entities);
-            }
+            collisionSpikes(static_cast<Spikes &>(ent), entities, cam);
         }
 
         // Collision Enemy
         if (ent.d_getType() == TYPE_ENEMY) {
-            Enemy *en = (Enemy *)it;
-            if (d_collisionMain(*en)) {
-                if (m_stateMachine.isCurling()) {
-                    if (!m_collider.isGrounded()) {
-                        if (spd.y > 0) {
-                            spd.y *= -1;
-                        } else {
-                            spd.y -= sign(spd.y);
-                        }
-                    }
-                    en->d_destroy();
-
-                    
-                    auto& animExplosion = store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sfx.explosion);
-                    entities.push_back(new SingleAnimationEffect(v2f(en->d_getPos().x, en->d_getPos().y), artist_, animExplosion, m_entityPool));
-
-
-                    enemyCombo++;
-                    switch (enemyCombo) {
-                    case 1:
-                        score += 100;
-                        entities.push_back(new EnemyScore(en->d_getPos(), artist_, anims_.n100, (EnemyScore::Points)(enemyCombo - 1)));
-                        break;
-                    case 2:
-                        score += 200;
-                        entities.push_back(new EnemyScore(en->d_getPos(), artist_, anims_.n200, (EnemyScore::Points)(enemyCombo - 1)));
-                        break;
-                    case 3:
-                        score += 500;
-                        entities.push_back(new EnemyScore(en->d_getPos(), artist_, anims_.n500, (EnemyScore::Points)(enemyCombo - 1)));
-                        break;
-                    default:
-                        score += 1000;
-                        entities.push_back(new EnemyScore(en->d_getPos(), artist_, anims_.n1_000, (EnemyScore::Points)(enemyCombo - 1)));
-                        break;
-                    }
-
-                    audio.dj().playSound(sndDestroy_);
-                } else {
-                    getHit(entities);
-                }
-            }
+            collisionEnemy(static_cast<Enemy &>(ent), entities, cam);
         }
+
         // Monitor
         if (ent.d_getType() == TYPE_MONITOR) {
-            Monitor *m = (Monitor *)it;
-            if (d_collisionMain(*m) && spd.y >= 0 &&
-                m_stateMachine.isCurling()) {
-                if (!m_collider.isGrounded()) {
-                    if (spd.y > 0) {
-                        spd.y *= -1;
-                    } else {
-                        spd.y -= sign(spd.y);
-                    }
-                }
+            collisionMonitor(static_cast<Monitor &>(ent), entities, cam);
+        }
 
-                switch (m->getItem()) {
-                    case Monitor::M_RINGS:
-                        audio.dj().playSound(sndRing_);
-                        rings += 10;
-                        break;
-                    case Monitor::M_SHIELD:
-                        audio.dj().playSound(sndShield_);
-                        break;
-                    case Monitor::M_INVINCIBILITY:
-                        break;
-                    case Monitor::M_SPEED:
-                        break;
-                    case Monitor::M_LIVE:
-                        break;
-                }
-
-                entities.push_back(new BrokenMonitor(m->d_getPos(), artist_, m->getAnimationBroken()));
-
-                auto& animExplosion = store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sfx.explosion);
-                entities.push_back(new SingleAnimationEffect(m->d_getPos(), artist_, animExplosion, m_entityPool));
-
-                entities.push_back(
-                    new MonitorIcon(m->d_getPos(), artist_, m->getAnimationIcon(), m->getItem()));
-
-                m->d_destroy();
-
-                audio.dj().playSound(sndDestroy_);
-            }
+        // Collision Layer Switch
+        if (ent.d_getType() == TYPE_LAYER_SWITCH) {
+            collisionLayerSwitch(static_cast<LayerSwitcher &>(ent), entities,
+                                 cam);
+        }
+        // STube
+        if (ent.d_getType() == TYPE_STUBE_CNTRL) {
+            collisionSTube(static_cast<GimGHZ_STube &>(ent), entities, cam);
+        }
+        // GHZ Bridge
+        if (ent.d_getType() == TYPE_BRIDGE) {
+            collisionBridge(static_cast<GimGHZ_Bridge &>(ent), entities, cam);
+        }
+        // GHZ Slope Platform
+        if (ent.d_getType() == TYPE_GHZ_SLP_PLATFORM) {
+            collisionSlope(static_cast<GimGHZ_SlpPlatform &>(ent), entities,
+                           cam);
         }
 
         // Bullet
         if (ent.d_getType() == TYPE_BULLET) {
             if (d_collisionMain(*it))
                 getHit(entities);
-        }
-        // Collision Layer Switch
-        if (ent.d_getType() == TYPE_LAYER_SWITCH) {
-            LayerSwitcher *ls = (LayerSwitcher *)it;
-            if (d_collisionMain(*ls) && m_collider.isGrounded()) {
-                if (ls->getMode() == 0 && spd.x > 0) {
-                    m_collider.setLayer(terrain::TerrainLayer::NORMAL);
-                } else if (ls->getMode() == 1 && spd.x < 0) {
-                    m_collider.setLayer(terrain::TerrainLayer::ALTERNATE);
-                } else if (ls->getMode() == 2 && spd.x > 0) {
-                    m_collider.setLayer(terrain::TerrainLayer::NORMAL);
-                } else if (ls->getMode() == 2 && spd.x < 0) {
-                    m_collider.setLayer(terrain::TerrainLayer::ALTERNATE);
-                }
-            }
-        }
-        // STube
-        if (ent.d_getType() == TYPE_STUBE_CNTRL) {
-            GimGHZ_STube *_stube = (GimGHZ_STube *)it;
-            if (d_collisionMain(*_stube)) {
-                if (_stube->getMode() == 0) {
-                    if (gsp >= 0 || spd.x >= 0)
-                        sTube = true;
-                    else if (gsp < 0 && spd.x < 0)
-                        sTube = false;
-                } else {
-                    if (gsp >= 0 || spd.x >= 0)
-                        sTube = false;
-                    else if (gsp < 0 && spd.x < 0)
-                        sTube = true;
-                }
-
-                if (m_stateMachine.currentId() != PlayerStateID::ROLL)
-                    audio.dj().playSound(sndRoll_);
-            }
-        }
-        // GHZ Bridge
-        if (ent.d_getType() == TYPE_BRIDGE) {
-            GimGHZ_Bridge *br = (GimGHZ_Bridge *)it;
-            if ((!m_collider.isGrounded() && d_collisionBottom(*it)) ||
-                (m_collider.isGrounded() &&
-                 d_collisionBottomPlatform(*it, 14))) {
-                br->setActive(true);
-                dv_pos.y = ((*br).getY()) - ((*br).d_getHitBoxSize().y / 2) -
-                           (dv_hitBoxSize.y / 2);
-
-                if (!standOnObj) {
-                    standOn = it;
-                    standOnObj = true;
-                    gsp = spd.x;
-                }
-            }
-        }
-        // GHZ Slope Platform
-        if (ent.d_getType() == TYPE_GHZ_SLP_PLATFORM) {
-            GimGHZ_SlpPlatform *slope = (GimGHZ_SlpPlatform *)it;
-            if (((d_collisionBottom(*slope, 12) && m_collider.isGrounded()) ||
-                 (d_collisionBottom(*slope, 1) && !m_collider.isGrounded())) &&
-                spd.y >= 0 && dv_pos.y < slope->d_getPos().y - 30) {
-                int _x = dv_pos.x - (slope->d_getPos().x -
-                                     (slope->d_getHitBoxSize().x / 2));
-                dv_pos.y = slope->d_getPos().y - (slope->getHeight(_x)) - 22 -
-                           dv_hitBoxSize.y / 2;
-                if (!standOnObj) {
-                    standOnObj = true;
-                    standOn = it;
-                    gsp = spd.x;
-                } else {
-                    slope->d_destroy();
-
-                    if (!slope->d_isLiving()) {
-                        standOnObj = false;
-                    }
-                }
-
-                if (!slope->d_isLiving()) {
-                    audio.dj().playSound(sndDestroy_);
-                }
-            }
         }
         // Collision Solid
         if (ent.d_isSolid() && ent.d_isLiving()) {
@@ -791,5 +616,239 @@ void Player::getHit(std::list<Entity *> &entities) {
         audio.dj().playSound(sndRingLoss_);
     } else {
         m_stateMachine.changeTo(PlayerStateID::DIE);
+    }
+}
+void Player::collisionSignPost(SignPost &sp, std::list<Entity *> &entities,
+                               Camera &cam) {
+    v2f entPos = sp.d_getPos();
+
+    if (dv_pos.x >= sp.d_getPos().x && !endLv) {
+        cam.setRightBorder(sp.d_getPos().x + (float)cam.getSize().width / 2);
+        cam.setBottomBorder(sp.d_getPos().y + (float)cam.getSize().height / 2);
+
+        endLv = true;
+    } else if (endLv) {
+        sp.setAnim(true);
+    }
+}
+void Player::collisionSpring(Spring &spring, std::list<Entity *> &entities,
+                             Camera &cam) {
+    switch (spring.getRotation()) {
+    case Spring::R_UP:
+        if (!d_collisionBottom(spring, 2))
+            break;
+
+        m_stateMachine.changeTo(PlayerStateID::SPRING);
+
+        spd.y = -(spring.isRed() ? 16 : 10);
+        spring.doAnim();
+        audio.dj().playSound(sndSpring_);
+        break;
+    case Spring::R_DOWN:
+        if (!d_collisionTop(spring, 2))
+            break;
+
+        m_stateMachine.changeTo(PlayerStateID::SPRING);
+
+        spd.y = +(spring.isRed() ? 16 : 10);
+        spring.doAnim();
+        audio.dj().playSound(sndSpring_);
+        break;
+    case Spring::R_LEFT:
+        if (!d_collisionRight(spring) || spd.x <= 0)
+            break;
+        spd.x = -(spring.isRed() ? 16 : 10);
+        gsp = -(spring.isRed() ? 16 : 10);
+        spring.doAnim();
+        audio.dj().playSound(sndSpring_);
+        break;
+    case Spring::R_RIGHT:
+        if (!d_collisionLeft(spring) || spd.x >= 0)
+            break;
+        spd.x = (spring.isRed() ? 16 : 10);
+        gsp = (spring.isRed() ? 16 : 10);
+        spring.doAnim();
+        audio.dj().playSound(sndSpring_);
+        break;
+    }
+}
+void Player::collisionSpikes(Spikes &spikes, std::list<Entity *> &entities,
+                             Camera &cam) {
+    if (d_collisionBottom(spikes, 2)) {
+        getHit(entities);
+    }
+}
+void Player::collisionEnemy(Enemy &enemy, std::list<Entity *> &entities,
+                            Camera &cam) {
+    if (d_collisionMain(enemy)) {
+        if (m_stateMachine.isCurling()) {
+            if (!m_collider.isGrounded()) {
+                if (spd.y > 0) {
+                    spd.y *= -1;
+                } else {
+                    spd.y -= sign(spd.y);
+                }
+            }
+
+            enemy.d_destroy();
+
+            auto &animExplosion = store_.get<artist_api::Animation>(
+                store_.map<SonicResources>().animations.sfx.explosion);
+            entities.push_back(new SingleAnimationEffect(
+                v2f(enemy.d_getPos().x, enemy.d_getPos().y), artist_,
+                animExplosion, m_entityPool));
+
+            enemyCombo++;
+            switch (enemyCombo) {
+            case 1:
+                score += 100;
+                entities.push_back(
+                    new EnemyScore(enemy.d_getPos(), artist_, anims_.n100,
+                                   (EnemyScore::Points)(enemyCombo - 1)));
+                break;
+            case 2:
+                score += 200;
+                entities.push_back(
+                    new EnemyScore(enemy.d_getPos(), artist_, anims_.n200,
+                                   (EnemyScore::Points)(enemyCombo - 1)));
+                break;
+            case 3:
+                score += 500;
+                entities.push_back(
+                    new EnemyScore(enemy.d_getPos(), artist_, anims_.n500,
+                                   (EnemyScore::Points)(enemyCombo - 1)));
+                break;
+            default:
+                score += 1000;
+                entities.push_back(
+                    new EnemyScore(enemy.d_getPos(), artist_, anims_.n1_000,
+                                   (EnemyScore::Points)(enemyCombo - 1)));
+                break;
+            }
+
+            audio.dj().playSound(sndDestroy_);
+        } else {
+            getHit(entities);
+        }
+    }
+}
+void Player::collisionMonitor(Monitor &monitor, std::list<Entity *> &entities,
+                              Camera &cam) {
+    if (d_collisionMain(monitor) && spd.y >= 0 && m_stateMachine.isCurling()) {
+        if (!m_collider.isGrounded()) {
+            if (spd.y > 0) {
+                spd.y *= -1;
+            } else {
+                spd.y -= sign(spd.y);
+            }
+        }
+
+        switch (monitor.getItem()) {
+        case Monitor::M_RINGS:
+            audio.dj().playSound(sndRing_);
+            rings += 10;
+            break;
+        case Monitor::M_SHIELD:
+            audio.dj().playSound(sndShield_);
+            break;
+        case Monitor::M_INVINCIBILITY:
+            break;
+        case Monitor::M_SPEED:
+            break;
+        case Monitor::M_LIVE:
+            break;
+        }
+
+        entities.push_back(new BrokenMonitor(monitor.d_getPos(), artist_,
+                                             monitor.getAnimationBroken()));
+
+        auto &animExplosion = store_.get<artist_api::Animation>(
+            store_.map<SonicResources>().animations.sfx.explosion);
+        entities.push_back(new SingleAnimationEffect(
+            monitor.d_getPos(), artist_, animExplosion, m_entityPool));
+
+        entities.push_back(new MonitorIcon(monitor.d_getPos(), artist_,
+                                           monitor.getAnimationIcon(),
+                                           monitor.getItem()));
+
+        monitor.d_destroy();
+
+        audio.dj().playSound(sndDestroy_);
+    }
+}
+void Player::collisionLayerSwitch(LayerSwitcher &ls,
+                                  std::list<Entity *> &entities, Camera &cam) {
+    if (d_collisionMain(ls) && m_collider.isGrounded()) {
+        if (ls.getMode() == 0 && spd.x > 0) {
+            m_collider.setLayer(terrain::TerrainLayer::NORMAL);
+        } else if (ls.getMode() == 1 && spd.x < 0) {
+            m_collider.setLayer(terrain::TerrainLayer::ALTERNATE);
+        } else if (ls.getMode() == 2 && spd.x > 0) {
+            m_collider.setLayer(terrain::TerrainLayer::NORMAL);
+        } else if (ls.getMode() == 2 && spd.x < 0) {
+            m_collider.setLayer(terrain::TerrainLayer::ALTERNATE);
+        }
+    }
+}
+void Player::collisionSlope(GimGHZ_SlpPlatform &slope,
+                            std::list<Entity *> &entities, Camera &cam) {
+    if (((d_collisionBottom(slope, 12) && m_collider.isGrounded()) ||
+         (d_collisionBottom(slope, 1) && !m_collider.isGrounded())) &&
+        spd.y >= 0 && dv_pos.y < slope.d_getPos().y - 30) {
+        int _x =
+            dv_pos.x - (slope.d_getPos().x - (slope.d_getHitBoxSize().x / 2));
+        dv_pos.y = slope.d_getPos().y - (slope.getHeight(_x)) - 22 -
+                   dv_hitBoxSize.y / 2;
+        if (!standOnObj) {
+            standOnObj = true;
+            standOn = &slope;
+            gsp = spd.x;
+        } else {
+            slope.d_destroy();
+
+            if (!slope.d_isLiving()) {
+                standOnObj = false;
+            }
+        }
+
+        if (!slope.d_isLiving()) {
+            audio.dj().playSound(sndDestroy_);
+        }
+    }
+}
+
+void Player::collisionBridge(GimGHZ_Bridge &bridge,
+                             std::list<Entity *> &entities, Camera &cam) {
+    if ((!m_collider.isGrounded() && d_collisionBottom(bridge)) ||
+        (m_collider.isGrounded() && d_collisionBottomPlatform(bridge, 14))) {
+        bridge.setActive(true);
+        dv_pos.y = ((bridge).getY()) - ((bridge).d_getHitBoxSize().y / 2) -
+                   (dv_hitBoxSize.y / 2);
+
+        if (!standOnObj) {
+            standOn = &bridge;
+            standOnObj = true;
+            gsp = spd.x;
+        }
+    }
+}
+
+void Player::collisionSTube(GimGHZ_STube &stube, std::list<Entity *> &entities,
+                            Camera &cam) {
+    if (d_collisionMain(stube)) {
+        if (stube.getMode() == 0) {
+            if (gsp >= 0 || spd.x >= 0)
+                sTube = true;
+            else if (gsp < 0 && spd.x < 0)
+                sTube = false;
+        } else {
+            if (gsp >= 0 || spd.x >= 0)
+                sTube = false;
+            else if (gsp < 0 && spd.x < 0)
+                sTube = true;
+        }
+
+        if (m_stateMachine.currentId() != PlayerStateID::ROLL)
+            audio.dj().playSound(sndRoll_);
     }
 }

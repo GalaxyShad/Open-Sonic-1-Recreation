@@ -10,6 +10,11 @@
 #include "engine/core/game_enviroment/artist/ArtistStructs.h"
 #include "Entity.h"
 #include "engine/entity/entity-pool.hpp"
+#include "sonic/entities/general/Enemy.h"
+#include "sonic/entities/general/LayerSwitcher.h"
+#include "sonic/entities/general/Spikes.h"
+#include "sonic/entities/general/Spring.h"
+#include "sonic/entities/sonic-1/ghz/GimmicksGHZ.h"
 #include "sonic/terrain/new-terrain.hpp"
 #include "sonic/player/player-collider.hpp"
 #include "sonic/player/player-state-base.hpp"
@@ -210,4 +215,32 @@ private:
     void movement();
     void animation();
     void getHit(std::list<Entity *> &entities);
+
+private:
+    void collisionSignPost(SignPost &sp, std::list<Entity *> &entities,
+                           Camera &cam);
+
+    void collisionSpring(Spring &spring, std::list<Entity *> &entities,
+                         Camera &cam);
+
+    void collisionSpikes(Spikes &spikes, std::list<Entity *> &entities,
+                         Camera &cam);
+
+    void collisionEnemy(Enemy &enemy, std::list<Entity *> &entities,
+                        Camera &cam);
+
+    void collisionMonitor(Monitor &monitor, std::list<Entity *> &entities,
+                          Camera &cam);
+
+    void collisionLayerSwitch(LayerSwitcher &ls, std::list<Entity *> &entities,
+                              Camera &cam);
+
+    void collisionSTube(GimGHZ_STube &stube, std::list<Entity *> &entities,
+                        Camera &cam);
+
+    void collisionBridge(GimGHZ_Bridge &bridge, std::list<Entity *> &entities,
+                         Camera &cam);
+
+    void collisionSlope(GimGHZ_SlpPlatform &slope,
+                        std::list<Entity *> &entities, Camera &cam);
 };

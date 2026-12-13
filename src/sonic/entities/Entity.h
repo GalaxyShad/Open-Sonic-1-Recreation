@@ -113,7 +113,7 @@ private:
 #define DO_NOTHING_BY_DEFAULT
 class Entity {
 public:
-    Entity() {}
+    Entity() = default;
     Entity(v2f _pos);
 
     // Basic methods
@@ -125,21 +125,9 @@ public:
     virtual EntityTypeID type() = 0;
     virtual const EntityTags &tags() { return EntityTags::Empty(); }
 
-    // Componenets ( Which can be optional by EntityComponent wrapper )
-    virtual EntityComponent<v2f> cradius() {
-        return EntityComponent<v2f>::Empty();
-    }
-    virtual EntityComponent<v2f> cposition() {
-        return EntityComponent<v2f>::Empty();
-    }
-    virtual EntityComponent<v2f> cspeed() {
-        return EntityComponent<v2f>::Empty();
-    }
+
     virtual EntityComponent<EntityHitBox> chitbox() {
         return EntityComponent<EntityHitBox>::Empty();
-    }
-    virtual EntityComponent<EntitySolidBox> csolidbox() {
-        return EntityComponent<EntitySolidBox>::Empty();
     }
 
 #define EXPOSE_TEMPLATE__(classname, methodname, propertyname)                 \
@@ -147,16 +135,8 @@ public:
         return EntityComponent<classname>(propertyname);                       \
     }
 
-#define ENTITY_EXPOSE_RADIUS(propertyname)                                     \
-    EXPOSE_TEMPLATE__(v2f, cradius, propertyname)
-#define ENTITY_EXPOSE_POSITION(propertyname)                                   \
-    EXPOSE_TEMPLATE__(v2f, cposition, propertyname)
-#define ENTITY_EXPOSE_SPEED(propertyname)                                      \
-    EXPOSE_TEMPLATE__(v2f, cspeed propertyname)
 #define ENTITY_EXPOSE_HITBOX(propertyname)                                     \
     EXPOSE_TEMPLATE__(EntityHitBox, chitbox, propertyname)
-#define ENTITY_EXPOSE_SOLIDBOX(propertyname)                                   \
-    EXPOSE_TEMPLATE__(EntitySolidBox, csolidbox, propertyname)
 
     // Events
     virtual void onDestroy() { DO_NOTHING_BY_DEFAULT }

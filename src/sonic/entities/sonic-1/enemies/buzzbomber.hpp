@@ -22,12 +22,7 @@ public:
         : Enemy(_pos), artist_(artist), animator_(anims.animBody), animatorWings_(anims.animWings), animatorTurbo_(anims.animTurbo), animatorFire_(anims.animFire), animationBullet_(animBullet) {}
     void init();
     void d_update();
-    void draw(Camera &cam) override {
-        // auto &spr = animator_.getCurrentFrame();
-        // cam.getScr().artist().drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
-        //                                        .y = dv_pos.y - cam.getPos().y});
-    }
-    void d_draw(Camera &cam);
+    void draw(Camera &cam) override;
     void d_reactingToOthers(std::list<Entity *> &entities);
     EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 

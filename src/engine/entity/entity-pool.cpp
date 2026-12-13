@@ -22,8 +22,6 @@ void EntityPool::update() {
         if (!isEntityInsideView(*it))
             continue;
 
-        it->update();
-
         legacyUpdate(*it);
 
         if (it->chitbox().exists()) {
@@ -52,12 +50,9 @@ void EntityPool::draw() {
     for (auto &it : m_pool) {
         it->draw(m_camera);
 
-        if (it->chitbox().exists())
+        if (it->chitbox().exists()) {
 			it->chitbox().get().draw(m_camera);
-		
-		if (it->d_isInCamera(m_camera)) {
-			it->d_draw(m_camera);
-		}
+        }
     }
 }
 

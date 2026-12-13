@@ -9,9 +9,6 @@ class LayerSwitcher : public Entity
             Entity(_pos) { mode = _mode; dv_hitBoxSize = _hBox;}
         void init() { dv_type = TYPE_LAYER_SWITCH; }
         void d_update() {}
-        void d_draw(Camera& cam) 
-        { 
-        }
         uint8_t getMode() { return mode; };
 
         EntityTypeID type() override { return EntityTypeID::LAYER_SWITCH; }

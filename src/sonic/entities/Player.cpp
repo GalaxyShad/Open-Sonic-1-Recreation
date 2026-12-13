@@ -79,7 +79,7 @@ void Player::d_update() {
     entitiesCollision(entities, cam);
 }
 
-void Player::d_draw(Camera &cam) {
+void Player::draw(Camera &cam) {
 
     // Animation angle
     if (animAngle == 360)

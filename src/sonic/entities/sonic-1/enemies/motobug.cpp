@@ -14,7 +14,7 @@ void EnMotobug::d_update() {
     trnCollision();
 }
 
-void EnMotobug::d_draw(Camera &cam) {
+void EnMotobug::draw(Camera &cam) {
     bool flip = false;
     if (dir == 1)
         flip = true;

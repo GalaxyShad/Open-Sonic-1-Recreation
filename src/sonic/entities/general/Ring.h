@@ -39,7 +39,7 @@ public:
     ENTITY_EXPOSE_HITBOX(m_hitbox)
 
     void init()   override;
-    void update() override;
+    void d_update() override;
     void draw(Camera &cam) override;
 
     EntityTypeID type() override { return EntityTypeID::RING; }

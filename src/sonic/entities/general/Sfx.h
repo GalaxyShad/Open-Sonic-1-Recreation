@@ -11,7 +11,7 @@ public:
         animator_.setSpeed(0.01f);
     }
 
-    void update() override {
+    void d_update() override {
         animator_.tick();
         liveTimer++;
         if (liveTimer >= 8) {

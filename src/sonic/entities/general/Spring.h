@@ -19,7 +19,7 @@ class Spring : public Entity
 			Entity(_pos), animator_(anims.anim), anims_(anims), red(_red), rot(rotation), artist_(artist) {};
         void init();
 		void d_update();
-		void d_draw(Camera& cam);
+		void draw(Camera& cam) override;
 		void doAnim();
 		bool isRed() { return red; }
 		Rotation getRotation() { return rot; }

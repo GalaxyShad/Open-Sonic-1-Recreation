@@ -118,7 +118,7 @@ public:
 
     // Basic methods
     virtual void init() { DO_NOTHING_BY_DEFAULT }
-    virtual void update() { DO_NOTHING_BY_DEFAULT }
+    virtual void d_update() { }
     virtual void draw(Camera &cam) { DO_NOTHING_BY_DEFAULT }
 
     // Required
@@ -146,8 +146,6 @@ public:
     template <typename T> T &castTo() { return *((T *)this); }
 
     // Deprecated
-    virtual void d_update() { }
-    virtual void d_draw(Camera &cam) { }
     virtual void d_reactingToOthers(std::list<Entity *> &entities) { return; }
     void d_setPos(v2f pos) { this->dv_pos = pos; }
     v2f d_getPos() { return dv_pos; }

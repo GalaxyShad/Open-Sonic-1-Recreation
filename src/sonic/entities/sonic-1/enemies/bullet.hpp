@@ -13,7 +13,7 @@ public:
     }
     void init();
     void d_update();
-    void d_draw(Camera &cam);
+    void draw(Camera &cam) override;
     EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
 private:

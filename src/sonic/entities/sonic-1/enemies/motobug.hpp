@@ -10,12 +10,7 @@ public:
         : Enemy(pos), artist_(artist), animExplosion_(animExplosion), animator_(anim), m_sensor(pos, terrain::SensorDirection::DOWN, terrain, artist) {}
     void init();
     void d_update();
-    void draw(Camera &cam) override {
-        // auto &spr = animator_.getCurrentFrame();
-        // cam.getScr().artist().drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
-        //                                        .y = dv_pos.y - cam.getPos().y});
-    }
-    void d_draw(Camera &cam);
+    void draw(Camera &cam) override;
     EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
 private:

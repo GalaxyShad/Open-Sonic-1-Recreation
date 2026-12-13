@@ -19,7 +19,6 @@ public:
         artist_.drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
                                                .y = dv_pos.y - cam.getPos().y});
     }
-    void d_draw(Camera &cam) override {}
     EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
 private:

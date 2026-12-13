@@ -31,7 +31,7 @@ void Ring::init() {
     animator_.setSpeed(0.1f);
 }
 
-void Ring::update() {
+void Ring::d_update() {
     // float frame = 80 + fmod(GameLoopTicker::instance().getTickFloat() / 10, 4);
 
     // m_anim.set(frame, frame, (m_bouncing) ? ((256 - m_liveTimer) / 64) : 0.0);

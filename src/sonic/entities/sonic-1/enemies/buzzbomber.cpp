@@ -77,7 +77,7 @@ void EnBuzz::d_reactingToOthers(std::list<Entity *> &entities) {
     }
 }
 
-void EnBuzz::d_draw(Camera &cam) {
+void EnBuzz::draw(Camera &cam) {
     v2f bPos = dv_pos;
     if(idleTimer>0){
         bPos.x-=5 * (1-2*faceRight);

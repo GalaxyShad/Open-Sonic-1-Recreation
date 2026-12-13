@@ -25,7 +25,7 @@ void Bullet::d_update() {
     animator_.tick();
 }
 
-void Bullet::d_draw(Camera &cam) {
+void Bullet::draw(Camera &cam) {
     bool flip = false;
     if (dir == 1)
         flip = true;

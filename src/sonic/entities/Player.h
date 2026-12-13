@@ -118,7 +118,7 @@ public:
     void tuduring() { printf("Tuduringl\n"); }
     void init() override;
     void d_update() override;
-    void d_draw(Camera &cam) override;
+    void draw(Camera &cam) override;
     bool isEndLv() { return endLv; }
     bool isDied() { return dead; }
 

@@ -53,7 +53,6 @@ class GimGHZ_BridgeController : public Entity
     public: GimGHZ_BridgeController(v2f _pos, artist_api::Artist &artist, artist_api::Sprite &spr, uint8_t count, std::list<Entity*>& ent);
         void init();
         void d_update();
-        void d_draw(Camera& cam) {}
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     private:
         artist_api::Artist &artist_;
@@ -73,8 +72,6 @@ class GimGhz_BridgeColumn : public Entity {
         void draw(Camera &cam) override {
             artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
                                                    .y = dv_pos.y - cam.getPos().y}, {.flipHorizontal=flip});
-        }
-        void d_draw(Camera& cam) {
         }
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     private:
@@ -136,8 +133,6 @@ class GimGHZ_SlpPlatform : public Entity {
             artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
                                                    .y = dv_pos.y - cam.getPos().y}, {.flipHorizontal=isLeft});
         }
-        void d_draw(Camera& cam) {
-        }
         void d_destroy() { if (deathTimer < 0) deathTimer = 32; } 
         
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
@@ -191,14 +186,7 @@ class GimGHZ_SlpPlatformPart : public Entity {
             artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
                                                    .y = dv_pos.y - cam.getPos().y}, {.flipHorizontal=left});
         }
-        void d_draw(Camera& cam) {
-            // cam.draw(
-            //     TEX_GHZ_GIMM, 
-            //     irect(48+(partIndex % 6)*16,
-            //             (partIndex / 6)*16,
-            //             16, 16), 
-            //     dv_pos, v2i(0,0), 0.0, left);
-        }
+
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     private:
         artist_api::Artist &artist_;
@@ -241,12 +229,6 @@ class GimGHZ_STube : public Entity
         void d_update() {}
         void draw(Camera &cam) override {
         }
-        void d_draw(Camera& cam) {
-            // cam.getScr().drawRectangle(
-            //     Vector2f(dv_pos.x - cam.getPos().x - hitBoxSize.x/2, dv_pos.y - cam.getPos().y - hitBoxSize.y/2), 
-            //     Size(hitBoxSize.x, hitBoxSize.y), 
-            // 0x4440+0x4440*mode); 
-         }
         uint8_t getMode() {return mode; };
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 

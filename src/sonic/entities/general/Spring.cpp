@@ -27,7 +27,7 @@ void Spring::d_update()
 
 }
 
-void Spring::d_draw(Camera& cam) {
+void Spring::draw(Camera& cam) {
 	auto &spr = animator_.getCurrentFrame();
 	float angle = 0;
 	switch (rot) {

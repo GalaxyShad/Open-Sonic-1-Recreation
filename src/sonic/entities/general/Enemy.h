@@ -3,6 +3,7 @@
 #include "sonic/entities/Entity.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
 #include "engine/core/game_enviroment/artist/animation.hpp"
+#include "sonic/entities/components/visuals.hpp"
 #include "sonic/entities/components/position.hpp"
 
 class Enemy : public Entity
@@ -20,8 +21,19 @@ class Enemy : public Entity
 class EnemyScore : public Entity {
     public:
         enum Points { P_100, P_200, P_500, P_1000 };
-        EnemyScore(Position& _pos, art::Artist &artist, art::Animation &anim, Points points) : //
-            Entity(_pos), artist_(artist), animator_(anim), points(points) { init(); }//
+        EnemyScore(
+            Position& _pos,
+            Visuals& vis, 
+            art::Artist &artist,
+            art::Animation &anim,
+            Points points
+        )
+            : Entity(_pos)
+            , artist_(artist)
+            , animator_(anim)
+            , points(points)
+            , vis_(vis)
+        { init(); }
 
         void init() {
             dv_pos.y -= 3;
@@ -31,12 +43,6 @@ class EnemyScore : public Entity {
             animator_.setSpeed(0.0f);
         }
 
-        void draw(Camera &cam){
-            auto &spr = animator_.getCurrentFrame();
-            artist_.drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
-                                                   .y = dv_pos.y - cam.getPos().y});
-        }
-
         void d_update() {
             if (tick < 30)  
                 dv_pos.y -= 2;
@@ -44,12 +50,14 @@ class EnemyScore : public Entity {
                 dv_living = false;
 
             tick++;
+            vis_.sprite = animator_.getCurrentFrame();
         }
 
 
     private:
         art::Artist &artist_;
         art::Animator animator_;
+        Visuals& vis_;
         Points points;
         int tick;
 };

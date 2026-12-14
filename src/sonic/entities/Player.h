@@ -15,6 +15,7 @@
 #include "engine/core/game_enviroment/artist/animation.hpp"
 #include "Entity.h"
 #include "engine/entity/entity-pool.hpp"
+#include "sonic/entities/components/position.hpp"
 #include "sonic/entities/general/Enemy.h"
 #include "sonic/entities/general/LayerSwitcher.h"
 #include "sonic/entities/general/Spikes.h"
@@ -103,7 +104,7 @@ struct PlayerAnimations {
 
 class Player : public Entity {
 public:
-    Player(v2f _pos, art::Artist &artist, PlayerAnimations &anims, std::list<Entity *> &entities, EntityPool &entityPool,
+    Player(Position& _pos, art::Artist &artist, PlayerAnimations &anims, std::list<Entity *> &entities, EntityPool &entityPool,
            Camera &cam, terrain::Terrain &_trn, IInputMgr &input, dj::Dj &dj,
            int &rings, int &score, ResourceStore &store)
         : Entity(_pos), anims_(anims), animator_(anims.die), m_entityPool(entityPool), input(input), dj_(dj),

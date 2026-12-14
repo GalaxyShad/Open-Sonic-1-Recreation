@@ -14,7 +14,7 @@ class TitleCardSonic1 : public Entity {
 public:
     TitleCardSonic1(const std::string &zonename, int act, float screenWidth,
                     EntityPool &entityPool, ResourceStore &store, art::Artist &artist)
-        : Entity({0, 0})
+        : Entity(entityPool.nextPos(v2f(0, 0)))
         , m_act(act)
         , m_zonename(zonename)
         , m_entityPool(entityPool)

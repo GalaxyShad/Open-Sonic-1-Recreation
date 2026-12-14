@@ -22,10 +22,10 @@ void EnCrab::d_update() {
         } else {
             animator_.setSpeed(0.0f);
             if (!bulFlag) {
-                entities->push_back(
-                    new Bullet(v2f(dv_pos.x - 18, dv_pos.y - 8), artist_, animationBullet_, 1, -1));
-                entities->push_back(
-                    new Bullet(v2f(dv_pos.x + 18, dv_pos.y - 8), artist_, animationBullet_, 1, 1));
+                m_pool.legacy_rawPool().push_back(
+                    new Bullet(m_pool.nextPos(v2f(dv_pos.x - 18, dv_pos.y - 8)), artist_, animationBullet_, 1, -1));
+                m_pool.legacy_rawPool().push_back(
+                    new Bullet(m_pool.nextPos(v2f(dv_pos.x + 18, dv_pos.y - 8)), artist_, animationBullet_, 1, 1));
                 bulFlag = true;
             }
         }

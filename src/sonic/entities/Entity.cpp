@@ -1,13 +1,6 @@
 #include "Entity.h"
 #include "sonic/entities/components/position.hpp"
 
-Entity::Entity(v2f _pos)
-{
-    dv_pos = _pos;
-    dv_startPos = _pos;
-}
-
-
 bool Entity::d_collisionRight(Entity& ent, uint32_t shiftY)
 {
     if (!dv_living) return false;

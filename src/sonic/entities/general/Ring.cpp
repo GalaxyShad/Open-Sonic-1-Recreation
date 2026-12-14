@@ -15,13 +15,13 @@ Ring* Ring::CreateRow(EntityPool& entityPool, terrain::Terrain &_trn,
     auto ringPos = startPosition;
 
     for (int i = 0; i < count - 1; i++) {
-        entityPool.create(new Ring(ringPos, artist, anims, entityPool, _trn));
+        entityPool.create(new Ring(entityPool.nextPos(ringPos), artist, anims, entityPool, _trn));
 
         ringPos.x += (16 + spaceBetween) * cosa;
         ringPos.y += (16 + spaceBetween) * sina;
 	}
 
-    return new Ring(ringPos, artist, anims, entityPool, _trn);
+    return new Ring(entityPool.nextPos(ringPos), artist, anims, entityPool, _trn);
 }
 
 void Ring::init() {
@@ -40,12 +40,12 @@ void Ring::d_update() {
     if (!m_bouncing)
         return;
 
-    m_pos.x += m_spd.x;
-    m_pos.y += m_spd.y;
+    dv_pos.x += m_spd.x;
+    dv_pos.y += m_spd.y;
     
     m_spd.y += 0.09375;
 
-    m_gndSensor.setPosition(v2f(m_pos.x, m_pos.y + 16));
+    m_gndSensor.setPosition(v2f(dv_pos.x, dv_pos.y + 16));
     if (m_gndSensor.getDistance() <= 0)
         m_spd.y *= -0.75;
 
@@ -54,10 +54,10 @@ void Ring::d_update() {
 }
 
 void Ring::draw(Camera &cam) { 
-    // cam.draw(m_anim, m_pos);
+    // cam.draw(m_anim, dv_pos);
     auto &spr = animator_.getCurrentFrame();
-    artist_.drawSprite(spr, {.x = m_pos.x - cam.getPos().x,
-                             .y = m_pos.y - cam.getPos().y}); 
+    artist_.drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
+                             .y = dv_pos.y - cam.getPos().y}); 
 }
 
 void Ring::onHitboxCollision(Entity &entity) {

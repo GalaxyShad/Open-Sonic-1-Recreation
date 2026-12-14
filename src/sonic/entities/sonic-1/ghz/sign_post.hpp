@@ -16,7 +16,7 @@ struct SignPostAnimations {
 class SignPost : public Entity
 {
    public:
-        SignPost(v2f _pos, art::Artist &artist, SignPostAnimations &anims) : Entity(_pos), animator_(anims.animEggman), anims_(anims), animatorStick_(anims.animStick), artist_(artist) {}
+        SignPost(Position& _pos, art::Artist &artist, SignPostAnimations &anims) : Entity(_pos), animator_(anims.animEggman), anims_(anims), animatorStick_(anims.animStick), artist_(artist) {}
         void init() {
             animCount = 0;
             dv_hitBoxSize = v2f(48, 48);

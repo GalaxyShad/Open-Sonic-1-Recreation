@@ -61,7 +61,7 @@ void Level::create() {
 
     // auto &animStore = st.map<SonicResources>().animations.sonic;
     m_entityPool.create(new Player(
-        m_playerStartPosition, artist_, animsSonic, m_entityPool.legacy_rawPool(), m_entityPool, cam,
+        m_entityPool.nextPos(m_playerStartPosition), artist_, animsSonic, m_entityPool.legacy_rawPool(), m_entityPool, cam,
         m_terrain, m_input, m_dj, rings, score, store_));
 
     // Create camera
@@ -102,7 +102,7 @@ auto fromMDColor(uint16_t mdcolor) {
 }
 
 void Level::createZoneSpecific() {
-    Background bg(m_terrainDrawer);
+    Background bg(m_entityPool.nextPos(v2f(0, 0)), m_terrainDrawer);
 
     if (meta_.shortZoneName == "GHZ") {
         artist_.setBackgroundColor(fromMDColor(0x08E0));
@@ -155,10 +155,10 @@ void Level::createZoneSpecific() {
 
                 if (chunkId == 0x1F)
                     m_entityPool.create(
-                        new GimGHZ_STube(v2f(x + 8 + 8, y + 112), 0));
+                        new GimGHZ_STube(m_entityPool.nextPos(v2f(x + 8 + 8, y + 112)), 0));
                 else if (chunkId == 0x20)
                     m_entityPool.create(
-                        new GimGHZ_STube(v2f(x + 248 - 8, y + 112), 1));
+                        new GimGHZ_STube(m_entityPool.nextPos(v2f(x + 248 - 8, y + 112)), 1));
             }
     }
 
@@ -236,11 +236,11 @@ void Level::createSonic1LayeringObjects() {
             int y = i * layout.getChunksRadiusPixels();
 
             m_entityPool.create(
-                new LayerSwitcher(v2f(x + 128, y + 32), v2f(16, 64), 2));
+                new LayerSwitcher(m_entityPool.nextPos(v2f(x + 128, y + 32)), v2f(16, 64), 2));
             m_entityPool.create(
-                new LayerSwitcher(v2f(x - 8, y + 128), v2f(16, 256), 0));
+                new LayerSwitcher(m_entityPool.nextPos(v2f(x - 8, y + 128)), v2f(16, 256), 0));
             m_entityPool.create(
-                new LayerSwitcher(v2f(x + 264, y + 128), v2f(16, 256), 1));
+                new LayerSwitcher(m_entityPool.nextPos(v2f(x + 264, y + 128)), v2f(16, 256), 1));
         }
     }
 }

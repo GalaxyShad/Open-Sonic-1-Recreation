@@ -9,7 +9,7 @@
 class GimGHZ_Bridge : public Entity
 {   
     public: GimGHZ_Bridge();
-        GimGHZ_Bridge(v2f _pos, art::Artist &artist, art::Sprite &spr) : Entity(_pos), spr_(spr), artist_(artist) {}
+        GimGHZ_Bridge(Position& _pos, art::Artist &artist, art::Sprite &spr) : Entity(_pos), spr_(spr), artist_(artist) {}
         bool isActive() { return active; }
         void setActive(bool _active) { active = _active;}
         void init();

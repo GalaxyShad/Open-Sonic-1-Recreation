@@ -9,7 +9,7 @@
 class GimGHZ_STube : public Entity
 {
    public:
-        GimGHZ_STube(v2f _pos, uint8_t _mode) : Entity(_pos) { mode = _mode;}
+        GimGHZ_STube(Position& _pos, uint8_t _mode) : Entity(_pos) { mode = _mode;}
         void init() {
             dv_hitBoxSize = v2f(16, 64);
         }

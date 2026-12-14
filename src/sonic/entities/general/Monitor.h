@@ -15,7 +15,7 @@ class Monitor : public Entity {
   public:
     enum Item { M_RINGS, M_INVINCIBILITY, M_LIVE, M_SHIELD, M_SPEED };
 
-    Monitor(v2f _pos, art::Artist &artist, MonitorAnimations &anims, Item item) : Entity(_pos), animator_(anims.animMain), animatorScreen_(anims.animIcon),
+    Monitor(Position& _pos, art::Artist &artist, MonitorAnimations &anims, Item item) : Entity(_pos), animator_(anims.animMain), animatorScreen_(anims.animIcon),
                                                   anims_(anims), item(item), artist_(artist) {}
     void init() {
         dv_solid = true;
@@ -65,7 +65,7 @@ class Monitor : public Entity {
 
 class BrokenMonitor : public Entity {
   public:
-    BrokenMonitor(v2f _pos, art::Artist &artist, art::Animation &anim) : Entity(_pos), animator_(anim), artist_(artist) {
+    BrokenMonitor(Position& _pos, art::Artist &artist, art::Animation &anim) : Entity(_pos), animator_(anim), artist_(artist) {
         animator_.setSpeed(0.f);
     }
     void draw(Camera &cam) {
@@ -80,7 +80,7 @@ class BrokenMonitor : public Entity {
 
 class MonitorIcon : public Entity {
   public:
-    MonitorIcon(v2f _pos, art::Artist &artist, art::Animation &anim, Monitor::Item item) : Entity(_pos), animator_(anim), item(item), artist_(artist) {
+    MonitorIcon(Position& _pos, art::Artist &artist, art::Animation &anim, Monitor::Item item) : Entity(_pos), animator_(anim), item(item), artist_(artist) {
         init();
     }
 

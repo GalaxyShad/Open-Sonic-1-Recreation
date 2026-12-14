@@ -6,7 +6,7 @@
 
 class Bullet : public Entity {
 public:
-    Bullet(v2f _pos, art::Artist &artist, art::Animation &anim, uint8_t _mode, int _dir = -1) : Entity(_pos), artist_(artist), animator_(anim) {
+    Bullet(Position& _pos, art::Artist &artist, art::Animation &anim, uint8_t _mode, int _dir = -1) : Entity(_pos), artist_(artist), animator_(anim) {
         mode = _mode;
         dir = _dir;
         init();

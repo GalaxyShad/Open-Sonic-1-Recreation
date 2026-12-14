@@ -1,6 +1,7 @@
 #pragma once
 
 #include "sonic/entities/Entity.h"
+#include "engine/entity/entity-pool.hpp"
 
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
@@ -9,8 +10,8 @@
 
 class GimGHZ_SlpPlatform : public Entity {
     public: 
-        GimGHZ_SlpPlatform(v2f _pos, art::Artist &artist, art::Sprite &spr, std::list<Entity*>& ent, 
-                           bool _left = false) : Entity(_pos), spr_(spr), ent(ent), artist_(artist) { isLeft = _left; }
+        GimGHZ_SlpPlatform(Position& _pos, art::Artist &artist, art::Sprite &spr, EntityPool& pool, 
+                           bool _left = false) : Entity(_pos), spr_(spr), m_pool(pool), artist_(artist) { isLeft = _left; }
         void init();
         void d_update();
         void draw(Camera &cam) override {
@@ -53,5 +54,5 @@ class GimGHZ_SlpPlatform : public Entity {
             25, 25, 25, 25, 26, 26, 26, 26, 27, 27, 27, 27, 28, 28, 28, 28,
             29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29  
         };
-        std::list<Entity*>& ent;
+        EntityPool& m_pool;
 };

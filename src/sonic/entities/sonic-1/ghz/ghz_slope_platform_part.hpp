@@ -8,7 +8,7 @@
 
 class GimGHZ_SlpPlatformPart : public Entity {
     public: 
-        GimGHZ_SlpPlatformPart(v2f _pos, art::Artist &artist, art::Sprite &spr, int partIndex, bool _left = false) : 
+        GimGHZ_SlpPlatformPart(Position& _pos, art::Artist &artist, art::Sprite &spr, int partIndex, bool _left = false) : 
             Entity(_pos), spr_(spr), partIndex(partIndex), left(_left), artist_(artist) 
             { timer = (35 - partIndex); }
         void d_update() { 

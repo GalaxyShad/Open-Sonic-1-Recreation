@@ -1,11 +1,12 @@
 #pragma once
 
 #include "sonic/entities/Entity.h"
+#include "sonic/entities/components/position.hpp"
 
 class LayerSwitcher : public Entity 
 {
     public:
-        LayerSwitcher(v2f _pos, v2f _hBox, uint8_t _mode) : 
+        LayerSwitcher(Position& _pos, v2f _hBox, uint8_t _mode) : 
             Entity(_pos) { mode = _mode; dv_hitBoxSize = _hBox;}
         void d_update() {}
         uint8_t getMode() { return mode; };

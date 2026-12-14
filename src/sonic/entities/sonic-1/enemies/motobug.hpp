@@ -6,8 +6,8 @@
 
 class EnMotobug : public Enemy {
 public:
-    EnMotobug(v2f pos, art::Artist &artist, art::Animation &anim, art::Animation &animExplosion, terrain::Terrain &terrain)
-        : Enemy(pos), artist_(artist), animExplosion_(animExplosion), animator_(anim), m_sensor(pos, terrain::SensorDirection::DOWN, terrain, artist) {}
+    EnMotobug(Position& pos, art::Artist &artist, art::Animation &anim, art::Animation &animExplosion, terrain::Terrain &terrain)
+        : Enemy(pos), artist_(artist), animExplosion_(animExplosion), animator_(anim), m_sensor({pos.x, pos.y}, terrain::SensorDirection::DOWN, terrain, artist) {}
     void init();
     void d_update();
     void draw(Camera &cam) override;

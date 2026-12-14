@@ -8,7 +8,7 @@
 
 class GimGhz_BridgeColumn : public Entity {
     public:
-        GimGhz_BridgeColumn(v2f _pos, art::Artist &artist, art::Sprite &spr, bool flip) : 
+        GimGhz_BridgeColumn(Position& _pos, art::Artist &artist, art::Sprite &spr, bool flip) : 
             Entity(_pos), spr_(spr), flip(flip), artist_(artist) { }
         void init() {}
         void draw(Camera &cam) override {

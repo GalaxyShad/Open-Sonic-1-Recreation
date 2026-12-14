@@ -8,7 +8,7 @@
 
 class GimGHZ_Stone : public Entity
 {
-    public: GimGHZ_Stone(v2f _pos, art::Artist &artist, art::Sprite &spr) : Entity(_pos), spr_(spr), artist_(artist) {}
+    public: GimGHZ_Stone(Position& _pos, art::Artist &artist, art::Sprite &spr) : Entity(_pos), spr_(spr), artist_(artist) {}
         void init();
         void draw(Camera &cam) override {
             artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,

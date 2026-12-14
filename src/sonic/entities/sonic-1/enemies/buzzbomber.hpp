@@ -6,6 +6,7 @@
 #include "sonic/Camera.h"
 #include "sonic/entities/Entity.h"
 #include "sonic/entities/general/Enemy.h"
+#include "engine/entity/entity-pool.hpp"
 
 #define BUZZ_SPD 4
 
@@ -18,14 +19,15 @@ struct EnBuzzAnimations {
 
 class EnBuzz : public Enemy {
 public:
-    EnBuzz(v2f _pos, art::Artist &artist, EnBuzzAnimations &anims, art::Animation &animExplosion, art::Animation &animBullet)
-        : Enemy(_pos), artist_(artist), animator_(anims.animBody), animatorWings_(anims.animWings), animatorTurbo_(anims.animTurbo), animatorFire_(anims.animFire), animationBullet_(animBullet) {}
+    EnBuzz(Position& _pos, art::Artist &artist, EnBuzzAnimations &anims, art::Animation &animExplosion, art::Animation &animBullet, EntityPool &pool)
+        : Enemy(_pos), m_pool(pool), artist_(artist), animator_(anims.animBody), animatorWings_(anims.animWings), animatorTurbo_(anims.animTurbo), animatorFire_(anims.animFire), animationBullet_(animBullet) {}
     void init();
     void d_update();
     void draw(Camera &cam) override;
     void d_reactingToOthers(std::list<Entity *> &entities);
     uint8_t d_getType() override { return TYPE_ENEMY; }
 private:
+    EntityPool &m_pool;
     art::Artist &artist_;
     art::Animator animator_;
     art::Animator animatorWings_;

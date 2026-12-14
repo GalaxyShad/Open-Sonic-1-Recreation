@@ -15,7 +15,7 @@ class Spring : public Entity
 {
     public:
 		enum Rotation {R_UP, R_RIGHT, R_DOWN, R_LEFT};
-		Spring(v2f _pos, art::Artist &artist, SpringAnimations anims, bool _red = false, Rotation rotation = R_UP) : 
+		Spring(Position& _pos, art::Artist &artist, SpringAnimations anims, bool _red = false, Rotation rotation = R_UP) : 
 			Entity(_pos), animator_(anims.anim), anims_(anims), red(_red), rot(rotation), artist_(artist) {};
         void init();
 		void d_update();

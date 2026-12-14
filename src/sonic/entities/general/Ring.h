@@ -20,12 +20,11 @@ struct RingAnimations {
 
 class Ring : public Entity {
 public:
-    Ring(v2f pos, art::Artist &artist, RingAnimations &anims, EntityPool& entities, terrain::Terrain &trn, float xsp = 0, float ysp = 0)
-        : Entity({0, 0})
-        , m_gndSensor(pos, terrain::SensorDirection::DOWN, trn, artist)
+    Ring(Position& pos, art::Artist &artist, RingAnimations &anims, EntityPool& entities, terrain::Terrain &trn, float xsp = 0, float ysp = 0)
+        : Entity(pos)
+        , m_gndSensor({pos.x, pos.y}, terrain::SensorDirection::DOWN, trn, artist)
         , m_entities(entities)
         , m_spd(xsp, ysp)
-        , m_pos(pos)
         , animator_(anims.animIdle)
         , anims_(anims)
         , artist_(artist)
@@ -51,7 +50,7 @@ public:
     bool isBounce() { return m_bouncing; }
 
     void onDestroy() override {
-        m_entities.create(new SingleAnimationEffect({m_pos.x, m_pos.y}, artist_, anims_.animStars, m_entities));
+        m_entities.create(new SingleAnimationEffect(m_entities.nextPos(dv_pos), artist_, anims_.animStars, m_entities));
     }
 
     void onOutOfView() override {
@@ -66,9 +65,8 @@ private:
     art::Animator animator_;
     RingAnimations anims_;
     bool            m_bouncing = false;
-    Position        m_pos;
     v2f             m_spd = v2f(0, 0);
-    EntityHitBox    m_hitbox = EntityHitBox(m_pos, v2i(6, 6));
+    EntityHitBox    m_hitbox = EntityHitBox(dv_pos, v2i(6, 6));
     terrain::Sensor m_gndSensor;
     int             m_liveTimer = 0;
     EntityPool&     m_entities;

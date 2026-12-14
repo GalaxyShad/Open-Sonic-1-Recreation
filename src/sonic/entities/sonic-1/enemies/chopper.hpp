@@ -7,7 +7,7 @@
 
 class EnChopper : public Enemy {
 public:
-    EnChopper(v2f _pos, art::Artist &artist, art::Animation &anim, art::Animation &animExplosion)
+    EnChopper(Position& _pos, art::Artist &artist, art::Animation &anim, art::Animation &animExplosion)
         : Enemy(_pos), artist_(artist), animExplosion_(animExplosion), animator_(anim) {}
     void init();
     void d_update();

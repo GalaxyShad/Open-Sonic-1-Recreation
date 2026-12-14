@@ -676,7 +676,7 @@ void Player::collisionEnemy(Enemy &enemy, std::list<Entity *> &entities,
             auto &animExplosion = store_.get<art::Animation>(
                 store_.map<SonicResources>().animations.sfx.explosion);
             entities.push_back(new SingleAnimationEffect(
-                v2f(enemy.d_getPos().x, enemy.d_getPos().y), artist_,
+                m_entityPool.nextPos(enemy.d_getPos()), artist_,
                 animExplosion, m_entityPool));
 
             enemyCombo++;
@@ -684,25 +684,25 @@ void Player::collisionEnemy(Enemy &enemy, std::list<Entity *> &entities,
             case 1:
                 score += 100;
                 entities.push_back(
-                    new EnemyScore(enemy.d_getPos(), artist_, anims_.n100,
+                    new EnemyScore(m_entityPool.nextPos(enemy.d_getPos()), artist_, anims_.n100,
                                    (EnemyScore::Points)(enemyCombo - 1)));
                 break;
             case 2:
                 score += 200;
                 entities.push_back(
-                    new EnemyScore(enemy.d_getPos(), artist_, anims_.n200,
+                    new EnemyScore(m_entityPool.nextPos(enemy.d_getPos()), artist_, anims_.n200,
                                    (EnemyScore::Points)(enemyCombo - 1)));
                 break;
             case 3:
                 score += 500;
                 entities.push_back(
-                    new EnemyScore(enemy.d_getPos(), artist_, anims_.n500,
+                    new EnemyScore(m_entityPool.nextPos(enemy.d_getPos()), artist_, anims_.n500,
                                    (EnemyScore::Points)(enemyCombo - 1)));
                 break;
             default:
                 score += 1000;
                 entities.push_back(
-                    new EnemyScore(enemy.d_getPos(), artist_, anims_.n1_000,
+                    new EnemyScore(m_entityPool.nextPos(enemy.d_getPos()), artist_, anims_.n1_000,
                                    (EnemyScore::Points)(enemyCombo - 1)));
                 break;
             }
@@ -740,15 +740,15 @@ void Player::collisionMonitor(Monitor &monitor, std::list<Entity *> &entities,
             break;
         }
 
-        entities.push_back(new BrokenMonitor(monitor.d_getPos(), artist_,
+        entities.push_back(new BrokenMonitor(m_entityPool.nextPos(monitor.d_getPos()), artist_,
                                              monitor.getAnimationBroken()));
 
         auto &animExplosion = store_.get<art::Animation>(
             store_.map<SonicResources>().animations.sfx.explosion);
         entities.push_back(new SingleAnimationEffect(
-            monitor.d_getPos(), artist_, animExplosion, m_entityPool));
+            m_entityPool.nextPos(monitor.d_getPos()), artist_, animExplosion, m_entityPool));
 
-        entities.push_back(new MonitorIcon(monitor.d_getPos(), artist_,
+        entities.push_back(new MonitorIcon(m_entityPool.nextPos(monitor.d_getPos()), artist_,
                                            monitor.getAnimationIcon(),
                                            monitor.getItem()));
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "sonic/entities/Entity.h"
+#include "sonic/entities/components/position.hpp"
 #include "sonic/terrain/terrain-drawer.hpp"
 
 #include <vector>
@@ -19,7 +20,7 @@ struct BackgroundLayer {
 
 class Background : public Entity {
 public:
-    Background(terrain::TerrainDrawer& terrainDrawer) : Entity({0, 0}), m_terrainDrawer(terrainDrawer) {}
+    Background(Position& pos, terrain::TerrainDrawer& terrainDrawer) : Entity(pos), m_terrainDrawer(terrainDrawer) {}
 
     void create(uint8_t _from, uint8_t _len);
     void draw(Camera& cam) override;

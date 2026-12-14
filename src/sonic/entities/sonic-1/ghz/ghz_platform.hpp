@@ -9,7 +9,7 @@
 class GimGHZ_Platform : public Entity 
 {
     public: 
-        GimGHZ_Platform(v2f _pos, art::Artist &artist, art::Sprite &spr, int _dir = 0, bool _mooving = false, bool _canFall = false) : Entity(_pos), spr_(spr), artist_(artist)
+        GimGHZ_Platform(Position& _pos, art::Artist &artist, art::Sprite &spr, int _dir = 0, bool _mooving = false, bool _canFall = false) : Entity(_pos), spr_(spr), artist_(artist)
             { dir = _dir; mooving = _mooving; canFall = _canFall; }
         void init();
         void d_update();

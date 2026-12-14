@@ -1,12 +1,12 @@
 #include "ghz_bridge_controller.hpp"
 #include <cmath>
 
-GimGHZ_BridgeController::GimGHZ_BridgeController(v2f _pos, art::Artist &artist, art::Sprite &spr, uint8_t count, std::list<Entity*>& ent) : Entity(_pos), spr_(spr), artist_(artist)
+GimGHZ_BridgeController::GimGHZ_BridgeController(Position& _pos, art::Artist &artist, art::Sprite &spr, uint8_t count, EntityPool& pool) : Entity(_pos), spr_(spr), artist_(artist)
 {
     segmentsCount = count;
     segments = new GimGHZ_Bridge*[count];
 	for(int i = -count / 2; i < count / 2; i++) {
-        GimGHZ_Bridge* segment = new GimGHZ_Bridge(v2f(_pos.x + i * 16, _pos.y),artist,spr_);
+        GimGHZ_Bridge* segment = new GimGHZ_Bridge(pool.nextPos(v2f(_pos.x + i * 16, _pos.y)), artist, spr_);
         
         if (i < 0)
             segment->maxDepression = ((count / 2) + i + 1) * 2;
@@ -17,7 +17,7 @@ GimGHZ_BridgeController::GimGHZ_BridgeController(v2f _pos, art::Artist &artist, 
         segment->number = count / 2 + i;
 
         segments[count / 2 + i] = segment;
-		ent.push_back(segment);
+		pool.legacy_rawPool().push_back(segment);
     }
 }
 

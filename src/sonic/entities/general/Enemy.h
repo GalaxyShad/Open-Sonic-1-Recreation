@@ -3,11 +3,12 @@
 #include "sonic/entities/Entity.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
 #include "engine/core/game_enviroment/artist/animation.hpp"
+#include "sonic/entities/components/position.hpp"
 
 class Enemy : public Entity
 {
     public:
-        Enemy(v2f _pos) : Entity(_pos){}
+        Enemy(Position& _pos) : Entity(_pos){}
         void setAbilityToDying(bool _canDie) { canDie = _canDie; };
         void onOutOfView() override {
             dv_pos = dv_startPos;
@@ -19,7 +20,7 @@ class Enemy : public Entity
 class EnemyScore : public Entity {
     public:
         enum Points { P_100, P_200, P_500, P_1000 };
-        EnemyScore(v2f _pos, art::Artist &artist, art::Animation &anim, Points points) : //
+        EnemyScore(Position& _pos, art::Artist &artist, art::Animation &anim, Points points) : //
             Entity(_pos), artist_(artist), animator_(anim), points(points) { init(); }//
 
         void init() {

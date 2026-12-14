@@ -21,7 +21,7 @@ void GimGHZ_SlpPlatform::d_update() {
                     v2f offset = v2f((i%6)*16, (i/6)*16);
                     art::Sprite part_spr = spr_;
                     part_spr.rect = {48+offset.x,  offset.y,  16, 16};
-                    ent.push_front(new GimGHZ_SlpPlatformPart(v2f(_p.x+offset.x, _p.y+offset.y), artist_, part_spr, i, false));
+                    m_pool.legacy_rawPool().push_front(new GimGHZ_SlpPlatformPart(m_pool.nextPos(v2f(_p.x+offset.x, _p.y+offset.y)), artist_, part_spr, i, false));
                 }
 
             } else {
@@ -30,7 +30,7 @@ void GimGHZ_SlpPlatform::d_update() {
                     v2f offset = v2f((i%6)*16, (i/6)*16);
                     art::Sprite part_spr = spr_;
                     part_spr.rect = {48+offset.x,  offset.y,  16, 16};
-                    ent.push_front(new GimGHZ_SlpPlatformPart(v2f(_p.x-offset.x, _p.y+offset.y), artist_, part_spr, i, true));
+                    m_pool.legacy_rawPool().push_front(new GimGHZ_SlpPlatformPart(m_pool.nextPos(v2f(_p.x-offset.x, _p.y+offset.y)), artist_, part_spr, i, true));
                 }
             }
         }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "sonic/entities/Entity.h"
+#include "engine/entity/entity-pool.hpp"
 #include "engine/core/game_enviroment/artist/Animator.h"
 #include "engine/core/game_enviroment/artist/animation.hpp"
 
@@ -11,8 +12,8 @@ class Spikes : public Entity
 {
     public:
         // enum Dir {DIR_RIGHT, DIR_UP, DIR_LEFT, DIR_DOWN}; 
-        Spikes(v2f _pos, art::Artist &artist, art::Animation &anim) : Entity(_pos), animator_(anim), anim_(anim), artist_(artist) {}
-        Spikes(v2f _pos, art::Artist &artist, art::Animation &anim, uint8_t type, std::list<Entity*>& ent) : Entity(_pos), animator_(anim), anim_(anim), artist_(artist)  {
+        Spikes(Position& _pos, art::Artist &artist, art::Animation &anim) : Entity(_pos), animator_(anim), anim_(anim), artist_(artist) {}
+        Spikes(Position& _pos, art::Artist &artist, art::Animation &anim, uint8_t type, EntityPool& pool) : Entity(_pos), animator_(anim), anim_(anim), artist_(artist)  {
 
             int spacing = 16;
             int count = 3;
@@ -23,8 +24,8 @@ class Spikes : public Entity
                 case 0x50: count = 1; break; // 1 ver
             }
             for(int i = 1; i < count / 3+1; i++) {
-                ent.push_back(new Spikes(v2f(_pos.x + spacing * i, _pos.y), artist_, anim_));
-                ent.push_back(new Spikes(v2f(_pos.x - spacing * i, _pos.y), artist_, anim_));
+                pool.legacy_rawPool().push_back(new Spikes(pool.nextPos(v2f(_pos.x + spacing * i, _pos.y)), artist_, anim_));
+                pool.legacy_rawPool().push_back(new Spikes(pool.nextPos(v2f(_pos.x - spacing * i, _pos.y)), artist_, anim_));
             }
 
             // living = false;

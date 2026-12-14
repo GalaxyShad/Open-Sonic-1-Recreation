@@ -6,9 +6,8 @@
 
 class SingleAnimationEffect : public Entity {
 public:
-    SingleAnimationEffect(v2f pos, art::Artist &artist, art::Animation &anim, EntityPool& pool) 
-        : Entity({0, 0})    
-        , m_pos(pos)
+    SingleAnimationEffect(Position& pos, art::Artist &artist, art::Animation &anim, EntityPool& pool) 
+        : Entity(pos)
         , animator_(anim)
         , m_pool(pool)
         , artist_(artist) {}
@@ -26,14 +25,13 @@ public:
 
     void draw(Camera &cam) override {
         auto &spr = animator_.getCurrentFrame();
-        artist_.drawSprite(spr, {.x = m_pos.x - cam.getPos().x,
-                                 .y = m_pos.y - cam.getPos().y});
+        artist_.drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
+                                 .y = dv_pos.y - cam.getPos().y});
     }
 
 
 private:
     art::Artist &artist_;
-    v2f m_pos;
     int liveTimer = 0;
     art::Animator animator_;
     EntityPool& m_pool;

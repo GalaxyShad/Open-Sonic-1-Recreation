@@ -62,8 +62,8 @@ private:
 class Entity {
 public:
     Entity() = delete;
-    
-    Entity(v2f _pos);
+
+    Entity(Position& _pos) : dv_pos(_pos), dv_startPos(_pos) {};
 
     // Basic methods
     virtual void init() { DO_NOTHING_BY_DEFAULT }
@@ -111,7 +111,7 @@ protected:
     bool dv_platPushUp = true;
     bool dv_living = true;
 
-    Position dv_pos;
+    Position& dv_pos;
     Position dv_startPos;
     v2f dv_hitBoxSize = v2f(16, 16);
 };

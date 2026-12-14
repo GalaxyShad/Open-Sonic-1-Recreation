@@ -9,6 +9,7 @@
 #include "engine/entity/entity-pool.hpp"
 #include "engine/game-loop-ticker.h"
 #include "sonic/entities/components/position.hpp"
+#include "sonic/entities/components/visuals.hpp"
 #include "sonic/terrain/new-terrain.hpp"
 #include "sonic/terrain/terrain-sensor.hpp"
 
@@ -20,7 +21,16 @@ struct RingAnimations {
 
 class Ring : public Entity {
 public:
-    Ring(Position& pos, art::Artist &artist, RingAnimations &anims, EntityPool& entities, terrain::Terrain &trn, float xsp = 0, float ysp = 0)
+    Ring(
+        Position& pos,
+        Visuals& vis, 
+        art::Artist &artist, 
+        RingAnimations &anims, 
+        EntityPool& entities, 
+        terrain::Terrain &trn, 
+        float xsp = 0, 
+        float ysp = 0
+    )
         : Entity(pos)
         , m_gndSensor({pos.x, pos.y}, terrain::SensorDirection::DOWN, trn, artist)
         , m_entities(entities)
@@ -28,6 +38,7 @@ public:
         , animator_(anims.animIdle)
         , anims_(anims)
         , artist_(artist)
+        , vis_(vis)
     {
         m_bouncing  = (xsp != 0 || ysp != 0);
         m_liveTimer = 256;
@@ -43,7 +54,6 @@ public:
 
     void init()   override;
     void d_update() override;
-    void draw(Camera &cam) override;
 
     uint8_t d_getType() override { return TYPE_RING; }
 
@@ -70,5 +80,5 @@ private:
     terrain::Sensor m_gndSensor;
     int             m_liveTimer = 0;
     EntityPool&     m_entities;
-
+    Visuals& vis_;
 };

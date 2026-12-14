@@ -4,6 +4,7 @@
 #include "sonic/entities/Player.h"
 #include "Ring.h"
 #include "engine/entity/entity-pool.hpp"
+#include "sonic/entities/components/visuals.hpp"
 
 Ring* Ring::CreateRow(EntityPool& entityPool, terrain::Terrain &_trn, 
 	v2f startPosition, art::Artist &artist, RingAnimations &anims, int count,
@@ -14,14 +15,20 @@ Ring* Ring::CreateRow(EntityPool& entityPool, terrain::Terrain &_trn,
 
     auto ringPos = startPosition;
 
+    auto nextRing = [&]() {
+        auto [pos, vis] = entityPool.getWorld().archPosVis_.next({ringPos}, {.sprite = anims.animIdle.frames[0]});
+
+        return new Ring(pos, vis, artist, anims, entityPool, _trn);
+    };
+
     for (int i = 0; i < count - 1; i++) {
-        entityPool.create(new Ring(entityPool.nextPos(ringPos), artist, anims, entityPool, _trn));
+        entityPool.create(nextRing());
 
         ringPos.x += (16 + spaceBetween) * cosa;
         ringPos.y += (16 + spaceBetween) * sina;
 	}
 
-    return new Ring(entityPool.nextPos(ringPos), artist, anims, entityPool, _trn);
+    return nextRing();
 }
 
 void Ring::init() {
@@ -51,13 +58,8 @@ void Ring::d_update() {
 
     if (m_liveTimer > 0)
         m_liveTimer--;
-}
 
-void Ring::draw(Camera &cam) { 
-    // cam.draw(m_anim, dv_pos);
-    auto &spr = animator_.getCurrentFrame();
-    artist_.drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
-                             .y = dv_pos.y - cam.getPos().y}); 
+    vis_.sprite = animator_.getCurrentFrame();
 }
 
 void Ring::onHitboxCollision(Entity &entity) {

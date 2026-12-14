@@ -44,7 +44,13 @@ Entity* EntityCreatorSonic1::create(EntityPlacement entPlacement) {
     auto& animIdle = store_.get<art::Animation>(store_.map<SonicResources>().animations.ring.idle);
     auto& animStars = store_.get<art::Animation>(store_.map<SonicResources>().animations.ring.stars);
     RingAnimations anims = {animIdle,animStars};
-    return new Ring(m_entityList.nextPos(v2f(entPlacement.x, entPlacement.y)), artist_, anims, m_entityList, m_terrain);
+
+    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(
+        v2f(entPlacement.x, entPlacement.y), 
+        {.sprite = animIdle.frames[0]}
+    );
+
+    return new Ring(pos, vis, artist_, anims, m_entityList, m_terrain);
 }
 
 Entity* EntityCreatorSonic1::createGeneral(EntityPlacement eplc) {

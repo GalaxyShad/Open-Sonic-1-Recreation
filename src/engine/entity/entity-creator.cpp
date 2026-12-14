@@ -278,7 +278,8 @@ Entity* EntityCreatorSonic1::createOther(EntityPlacement eplc) {
 
         case (ObjectID_S1::S1_GHZ_PURPLE_ROCK):{
             auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.stone);
-            return new GimGHZ_Stone(m_entityList.nextPos(position),artist_,spr);
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+            return new GimGHZ_Stone(pos, vis, artist_, spr);
         }
 
         case (ObjectID_S1::S1_WALL_BARRIER_FROM_GHZ):{

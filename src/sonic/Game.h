@@ -1,6 +1,10 @@
 #pragma once
 
-#include "engine/core/_index.hpp"
+#include "engine/core/Audio.h"
+#include "engine/core/GameMath.h"
+#include "engine/core/Geometry.h"
+#include "engine/core/Screen.h"
+#include "engine/core/game_enviroment/InputMgr.h"
 
 #include "level/Level.h"
 #include "scenes/TitleScreen.h"

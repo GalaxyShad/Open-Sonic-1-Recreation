@@ -10,7 +10,16 @@
 #include "sonic/entities/sonic-1/enemies/chopper.hpp"
 #include "sonic/entities/sonic-1/enemies/crabmeat.hpp"
 #include "sonic/entities/sonic-1/enemies/motobug.hpp"
-#include "sonic/entities/sonic-1/ghz/_index.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_stone.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_bridge.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_bridge_controller.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_bridge_column.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_platform.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_slope_platform.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_slope_platform_part.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_wall.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_stube.hpp"
+#include "sonic/entities/sonic-1/ghz/sign_post.hpp"
 #include "sonic/SonicResources.h"
 #include <cstdio>
 

@@ -1,6 +1,10 @@
 #pragma once
 
-#include "engine/core/_index.hpp"
+#include "engine/core/Audio.h"
+#include "engine/core/GameMath.h"
+#include "engine/core/Geometry.h"
+#include "engine/core/Screen.h"
+#include "engine/core/game_enviroment/InputMgr.h"
 
 #include "sonic/Camera.h"
 
@@ -14,15 +18,26 @@
 #include "sonic/entities/general/LayerSwitcher.h"
 #include "sonic/entities/general/Spikes.h"
 #include "sonic/entities/general/Spring.h"
-#include "sonic/entities/sonic-1/ghz/_index.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_stone.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_bridge.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_bridge_controller.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_bridge_column.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_platform.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_slope_platform.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_slope_platform_part.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_wall.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_stube.hpp"
+#include "sonic/entities/sonic-1/ghz/sign_post.hpp"
 #include "sonic/terrain/new-terrain.hpp"
 #include "sonic/player/player-collider.hpp"
 #include "sonic/player/player-state-base.hpp"
 #include "sonic/player/player-state-normal.hpp"
 #include "sonic/terrain/terrain-sensor.hpp"
 
-#include "general/_index.hpp"
-#include "sonic-1/_index.hpp"
+#include "sonic/entities/general/Monitor.h"
+#include "sonic/entities/general/Ring.h"
+#include "sonic/entities/general/Sfx.h"
+#include "sonic/entities/sonic-1/object-ids-s1.hpp"
 
 #include "sonic/player/player-collider.hpp"
 #include "sonic/player/player-state-base.hpp"

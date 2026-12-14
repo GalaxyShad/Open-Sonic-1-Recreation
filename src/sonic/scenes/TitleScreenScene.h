@@ -11,7 +11,7 @@
 
 class TitleScreenScene : public Scene {
 public:
-    explicit TitleScreenScene(DeprecatedGameEnvironment &de, ResourceStore &store, artist_api::Artist &artist, resource_store::TextureLoader &loader)
+    explicit TitleScreenScene(DeprecatedGameEnvironment &de, ResourceStore &store, art::Artist &artist, resource_store::TextureLoader &loader)
         : titleScreenDeprecated_(artist, loader), deprEnv_(de), store_(store), artist_(artist), loader_(loader) {}
 
     void onStart(const SceneStartContext &ctx) override {
@@ -26,7 +26,7 @@ public:
 
     void onDraw(const SceneDrawContext &ctx) override {
         ctx.artist.drawSprite(
-            artist_api::Sprite{.texture = *texTitleBg_,
+            art::Sprite{.texture = *texTitleBg_,
                                .rect = {.width = 427, .height = 240}},
             {});
     }
@@ -34,9 +34,9 @@ public:
 private:
     TitleScreen titleScreenDeprecated_;
     DeprecatedGameEnvironment &deprEnv_;
-    unique_ptr<artist_api::Texture> texTitleBg_;
+    unique_ptr<art::Texture> texTitleBg_;
     ResourceStore &store_;
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     resource_store::TextureLoader &loader_;
 };
 

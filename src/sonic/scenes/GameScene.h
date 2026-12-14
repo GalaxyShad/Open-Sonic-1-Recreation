@@ -13,7 +13,7 @@ public:
     explicit GameScene(GameEnvironment &env,
                        DeprecatedGameEnvironment &deprEnv,
                        ResourceStore &store,
-                       artist_api::Artist &artist,
+                       art::Artist &artist,
                        resource_store::TextureLoader &loader);
 
 public:
@@ -52,7 +52,7 @@ private:
     GameEnvironment &env_;
     DeprecatedGameEnvironment &deprEnv_;
     LevelLoader levelLoader_;
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     resource_store::TextureLoader &loader_;
 };
 

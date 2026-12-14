@@ -24,37 +24,37 @@ void Level::create() {
 
     // Create player
     PlayerAnimations animsSonic = {
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.idle),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.boredStart),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.bored),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.idle),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.boredStart),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.bored),
 
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.walk),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.walk),
 
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.run),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.run),
 
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.dash),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.dash),
 
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.sit),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.sit),
 
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.roll),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.skidStart),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.skid),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.hurt),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.die),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.push),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.lookUp),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.roll),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.skidStart),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.skid),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.hurt),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.die),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.push),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.lookUp),
 
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.spring),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.sonic.fall),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.spring),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.sonic.fall),
 
         
         
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.killScore.n10),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.killScore.n100),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.killScore.n200),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.killScore.n500),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.killScore.n1_000),
-        store_.get<artist_api::Animation>(store_.map<SonicResources>().animations.killScore.n10_000),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.killScore.n10),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.killScore.n100),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.killScore.n200),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.killScore.n500),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.killScore.n1_000),
+        store_.get<art::Animation>(store_.map<SonicResources>().animations.killScore.n10_000),
     };
 
     // auto &animStore = st.map<SonicResources>().animations.sonic;
@@ -96,7 +96,7 @@ auto fromMDColor(uint16_t mdcolor) {
     uint8_t g = (mdcolor >> 8) & 0b1110;
     uint8_t b = (mdcolor >> 4) & 0b1110;
 
-    return artist_api::Color::fromRGB(r << 4, g << 4, b << 4);
+    return art::Color::fromRGB(r << 4, g << 4, b << 4);
 }
 
 void Level::createZoneSpecific() {
@@ -255,23 +255,23 @@ void Level::draw() {
 
 void Level::drawHud() {
     auto &hudTex =
-        store_.get<artist_api::Texture>(store_.map<SonicResources>().textures.hud);
+        store_.get<art::Texture>(store_.map<SonicResources>().textures.hud);
     auto &artist = artist_;
 
     artist.drawSprite(
-        artist_api::Sprite{
+        art::Sprite{
             .texture = hudTex,
             .rect = {.x = 1, .y = 60, .width = 40, .height = 16},
         },
         {.x = 16, .y = 8});
     artist.drawSprite(
-        artist_api::Sprite{
+        art::Sprite{
             .texture = hudTex,
             .rect = {.x = 42, .y = 60, .width = 32, .height = 16},
         },
         {.x = 16, .y = 24});
     artist.drawSprite(
-        artist_api::Sprite{
+        art::Sprite{
             .texture = hudTex,
             .rect = {.x = 75, .y = 60, .width = 40, .height = 16},
         },
@@ -280,7 +280,7 @@ void Level::drawHud() {
     auto minutes = time / 60;
     auto seconds = time % 60;
 
-    auto &font = store_.get<artist_api::SpriteFont>(
+    auto &font = store_.get<art::SpriteFont>(
         store_.map<SonicResources>().fonts.s1HudDigits);
 
     artist_.drawText(std::format("{:6d}", score), {.x = 64, .y = 8},

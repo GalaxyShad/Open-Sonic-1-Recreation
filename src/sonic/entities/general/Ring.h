@@ -13,13 +13,13 @@
 
 
 struct RingAnimations {
-    artist_api::Animation &animIdle;
-    artist_api::Animation &animStars;
+    art::Animation &animIdle;
+    art::Animation &animStars;
 };
 
 class Ring : public Entity {
 public:
-    Ring(v2f pos, artist_api::Artist &artist, RingAnimations &anims, EntityPool& entities, terrain::Terrain &trn, float xsp = 0, float ysp = 0)
+    Ring(v2f pos, art::Artist &artist, RingAnimations &anims, EntityPool& entities, terrain::Terrain &trn, float xsp = 0, float ysp = 0)
         : m_gndSensor(m_pos, terrain::SensorDirection::DOWN, trn, artist)
         , m_entities(entities)
         , m_spd(xsp, ysp)
@@ -33,7 +33,7 @@ public:
     }
 
     static Ring *CreateRow(EntityPool& entityPool, terrain::Terrain &_trn,
-                           v2f startPosition, artist_api::Artist &artist, RingAnimations &anims, int count
+                           v2f startPosition, art::Artist &artist, RingAnimations &anims, int count
                            , float direction = 0.f, float spaceBetween = 0.f);
 
     ENTITY_EXPOSE_HITBOX(m_hitbox)
@@ -58,8 +58,8 @@ public:
     void onHitboxCollision(Entity &entity) override;
 
 private:
-    artist_api::Artist &artist_;
-    artist_api::Animator animator_;
+    art::Artist &artist_;
+    art::Animator animator_;
     RingAnimations anims_;
     bool            m_bouncing = false;
     v2f             m_pos;

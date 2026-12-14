@@ -29,7 +29,7 @@ enum class PlayerSensorMode {
 
 class PlayerSensor {
 public:
-    PlayerSensor(v2f position, v2i radius, v2i pushRadius, terrain::Terrain& terrain, artist_api::Artist &artist)
+    PlayerSensor(v2f position, v2i radius, v2i pushRadius, terrain::Terrain& terrain, art::Artist &artist)
         : m_position(position)
         , m_radius(radius)
         , m_radiusPush(pushRadius)
@@ -175,13 +175,13 @@ public:
     bool getSensorState(PlayerSensorTag tag)                    { return sensor(tag).isEnabled;  }
 
     void draw(Camera& cam) {
-        artist_api::Color colors[] = {
-            artist_api::Color::fromRGB(0x00FF00),
-            artist_api::Color::fromRGB(0x00FFFF),
-            artist_api::Color::fromRGB(0x0000FF),
-            artist_api::Color::fromRGB(0xFFFF00),
-            artist_api::Color::fromRGB(0xFF00FF),
-            artist_api::Color::fromRGB(0xFF0000),
+        art::Color colors[] = {
+            art::Color::fromRGB(0x00FF00),
+            art::Color::fromRGB(0x00FFFF),
+            art::Color::fromRGB(0x0000FF),
+            art::Color::fromRGB(0xFFFF00),
+            art::Color::fromRGB(0xFF00FF),
+            art::Color::fromRGB(0xFF0000),
         };
 
         for (int i = 0; i < 6; i++) {

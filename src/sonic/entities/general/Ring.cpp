@@ -6,7 +6,7 @@
 #include "engine/entity/entity-pool.hpp"
 
 Ring* Ring::CreateRow(EntityPool& entityPool, terrain::Terrain &_trn, 
-	v2f startPosition, artist_api::Artist &artist, RingAnimations &anims, int count,
+	v2f startPosition, art::Artist &artist, RingAnimations &anims, int count,
     float direction, float spaceBetween
 ){
 	float sina = sin(radians(direction));

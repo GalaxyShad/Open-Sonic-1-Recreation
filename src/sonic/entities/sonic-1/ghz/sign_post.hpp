@@ -7,16 +7,16 @@
 #include "engine/core/game_enviroment/artist/ArtistStructs.h"
 
 struct SignPostAnimations {
-    artist_api::Animation &animEggman;
-    artist_api::Animation &animSpin;
-    artist_api::Animation &animSonic;
-    artist_api::Animation &animStick;
+    art::Animation &animEggman;
+    art::Animation &animSpin;
+    art::Animation &animSonic;
+    art::Animation &animStick;
 };
 
 class SignPost : public Entity
 {
    public:
-        SignPost(v2f _pos, artist_api::Artist &artist, SignPostAnimations &anims) : Entity(_pos), animator_(anims.animEggman), anims_(anims), animatorStick_(anims.animStick), artist_(artist) {}
+        SignPost(v2f _pos, art::Artist &artist, SignPostAnimations &anims) : Entity(_pos), animator_(anims.animEggman), anims_(anims), animatorStick_(anims.animStick), artist_(artist) {}
         void init() {
             animCount = 0;
             dv_hitBoxSize = v2f(48, 48);
@@ -52,9 +52,9 @@ class SignPost : public Entity
 
         uint8_t d_getType() override { return TYPE_SIGN_POST; }
     private:
-        artist_api::Artist &artist_;
-        artist_api::Animator animator_;
-        artist_api::Animator animatorStick_;
+        art::Artist &artist_;
+        art::Animator animator_;
+        art::Animator animatorStick_;
         SignPostAnimations anims_;
         int spin_ = false;
         int animCount = 0;

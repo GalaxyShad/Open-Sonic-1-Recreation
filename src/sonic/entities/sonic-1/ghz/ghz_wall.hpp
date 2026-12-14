@@ -9,7 +9,7 @@
 class GimGHZ_Wall : public Entity
 {
     public: 
-        GimGHZ_Wall(v2f _pos, artist_api::Artist &artist, artist_api::Sprite &spr, bool _ghost=false) : Entity(_pos), spr_(spr), artist_(artist) { dv_solid = !_ghost; }
+        GimGHZ_Wall(v2f _pos, art::Artist &artist, art::Sprite &spr, bool _ghost=false) : Entity(_pos), spr_(spr), artist_(artist) { dv_solid = !_ghost; }
         void init() {
             dv_hitBoxSize = v2f(16, 64);  
             // solid = true;
@@ -22,6 +22,6 @@ class GimGHZ_Wall : public Entity
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
     private:
-        artist_api::Artist &artist_;
-        artist_api::Sprite spr_;
+        art::Artist &artist_;
+        art::Sprite spr_;
 };

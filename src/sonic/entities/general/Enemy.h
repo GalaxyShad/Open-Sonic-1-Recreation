@@ -19,7 +19,7 @@ class Enemy : public Entity
 class EnemyScore : public Entity {
     public:
         enum Points { P_100, P_200, P_500, P_1000 };
-        EnemyScore(v2f _pos, artist_api::Artist &artist, artist_api::Animation &anim, Points points) : //
+        EnemyScore(v2f _pos, art::Artist &artist, art::Animation &anim, Points points) : //
             Entity(_pos), artist_(artist), animator_(anim), points(points) { init(); }//
 
         void init() {
@@ -48,8 +48,8 @@ class EnemyScore : public Entity {
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
     private:
-        artist_api::Artist &artist_;
-        artist_api::Animator animator_;
+        art::Artist &artist_;
+        art::Animator animator_;
         Points points;
         int tick;
 };

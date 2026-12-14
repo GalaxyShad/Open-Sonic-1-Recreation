@@ -8,7 +8,7 @@
 
 class GimGHZ_SlpPlatformPart : public Entity {
     public: 
-        GimGHZ_SlpPlatformPart(v2f _pos, artist_api::Artist &artist, artist_api::Sprite &spr, int partIndex, bool _left = false) : 
+        GimGHZ_SlpPlatformPart(v2f _pos, art::Artist &artist, art::Sprite &spr, int partIndex, bool _left = false) : 
             Entity(_pos), spr_(spr), partIndex(partIndex), left(_left), artist_(artist) 
             { timer = (35 - partIndex); }
         void d_update() { 
@@ -25,8 +25,8 @@ class GimGHZ_SlpPlatformPart : public Entity {
         uint8_t d_getType() override { return TYPE_PARTICLE; }
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     private:
-        artist_api::Artist &artist_;
-        artist_api::Sprite spr_;
+        art::Artist &artist_;
+        art::Sprite spr_;
         int partIndex;
         int timer;
         float ysp = 0;

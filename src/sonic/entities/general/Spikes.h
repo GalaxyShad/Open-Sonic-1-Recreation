@@ -11,8 +11,8 @@ class Spikes : public Entity
 {
     public:
         // enum Dir {DIR_RIGHT, DIR_UP, DIR_LEFT, DIR_DOWN}; 
-        Spikes(v2f _pos, artist_api::Artist &artist, artist_api::Animation &anim) : Entity(_pos), animator_(anim), anim_(anim), artist_(artist) {}
-        Spikes(v2f _pos, artist_api::Artist &artist, artist_api::Animation &anim, uint8_t type, std::list<Entity*>& ent) : Entity(_pos), animator_(anim), anim_(anim), artist_(artist)  {
+        Spikes(v2f _pos, art::Artist &artist, art::Animation &anim) : Entity(_pos), animator_(anim), anim_(anim), artist_(artist) {}
+        Spikes(v2f _pos, art::Artist &artist, art::Animation &anim, uint8_t type, std::list<Entity*>& ent) : Entity(_pos), animator_(anim), anim_(anim), artist_(artist)  {
 
             int spacing = 16;
             int count = 3;
@@ -48,7 +48,7 @@ class Spikes : public Entity
         }
         //void loop() { return; }
     private:
-        artist_api::Artist &artist_;
-        artist_api::Animator animator_;
-        artist_api::Animation &anim_;
+        art::Artist &artist_;
+        art::Animator animator_;
+        art::Animation &anim_;
 };

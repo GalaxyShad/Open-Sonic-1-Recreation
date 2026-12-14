@@ -26,8 +26,6 @@ SonicResources::Fonts loadFonts(ResourceStore &store,
                                 ResourceID hudTextureResource,
                                 DeprecatedGameEnvironment &deprEnv) {
 
-    namespace art = artist_api;
-
     auto &hudTexture = store.get<art::Texture>(hudTextureResource);
 
     auto general = art::SpriteFont::fromSpriteRow(
@@ -118,7 +116,7 @@ SonicResources::Music loadMusic(ResourceStore &store,
 }
 
 SonicResources::Animation makeSpritesAndAnimations(ResourceStore& store, SonicResources::Textures& textures) {
-    using namespace artist_api; 
+    using namespace art; 
 
     SonicResources::Animation anims;
 

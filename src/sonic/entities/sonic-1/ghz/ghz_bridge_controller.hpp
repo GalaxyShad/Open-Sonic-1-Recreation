@@ -9,14 +9,14 @@
 
 class GimGHZ_BridgeController : public Entity
 {
-    public: GimGHZ_BridgeController(v2f _pos, artist_api::Artist &artist, artist_api::Sprite &spr, uint8_t count, std::list<Entity*>& ent);
+    public: GimGHZ_BridgeController(v2f _pos, art::Artist &artist, art::Sprite &spr, uint8_t count, std::list<Entity*>& ent);
         void init();
         void d_update();
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
         uint8_t d_getType() override { return TYPE_UNKNOWN; }
     private:
-        artist_api::Artist &artist_;
-        artist_api::Sprite &spr_;
+        art::Artist &artist_;
+        art::Sprite &spr_;
         GimGHZ_Bridge** segments;
         int segmentsCount;
         int curSegment = 0;

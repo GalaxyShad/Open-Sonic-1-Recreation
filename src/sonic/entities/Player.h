@@ -65,43 +65,43 @@
 using namespace gmath;
 
 struct PlayerAnimations {
-    artist_api::Animation &idle;
-    artist_api::Animation &boredStart;
-    artist_api::Animation &bored;
+    art::Animation &idle;
+    art::Animation &boredStart;
+    art::Animation &bored;
 
-    artist_api::Animation &walk;
-    // artist_api::Animation &walkDiagonal;
-    artist_api::Animation &run;
-    // artist_api::Animation &runDiagonal;
-    artist_api::Animation &dash;
-    // artist_api::Animation &dashDiagonal;
+    art::Animation &walk;
+    // art::Animation &walkDiagonal;
+    art::Animation &run;
+    // art::Animation &runDiagonal;
+    art::Animation &dash;
+    // art::Animation &dashDiagonal;
 
-    artist_api::Animation &sit;
+    art::Animation &sit;
 
-    artist_api::Animation &roll;
-    artist_api::Animation &skidStart;
-    artist_api::Animation &skid;
-    artist_api::Animation &hurt;
-    artist_api::Animation &die;
-    artist_api::Animation &push;
-    artist_api::Animation &lookUp;
+    art::Animation &roll;
+    art::Animation &skidStart;
+    art::Animation &skid;
+    art::Animation &hurt;
+    art::Animation &die;
+    art::Animation &push;
+    art::Animation &lookUp;
 
-    artist_api::Animation &spring;
-    artist_api::Animation &fall;
+    art::Animation &spring;
+    art::Animation &fall;
 
     
 
-    artist_api::Animation &n10;
-    artist_api::Animation &n100;
-    artist_api::Animation &n200;
-    artist_api::Animation &n500;
-    artist_api::Animation &n1_000;
-    artist_api::Animation &n10_000;
+    art::Animation &n10;
+    art::Animation &n100;
+    art::Animation &n200;
+    art::Animation &n500;
+    art::Animation &n1_000;
+    art::Animation &n10_000;
 };
 
 class Player : public Entity {
 public:
-    Player(v2f _pos, artist_api::Artist &artist, PlayerAnimations &anims, std::list<Entity *> &entities, EntityPool &entityPool,
+    Player(v2f _pos, art::Artist &artist, PlayerAnimations &anims, std::list<Entity *> &entities, EntityPool &entityPool,
            Camera &cam, terrain::Terrain &_trn, IInputMgr &input, Audio &audio,
            int &rings, int &score, ResourceStore &store)
         : Entity(_pos), anims_(anims), animator_(anims.die), m_entityPool(entityPool), input(input), audio(audio),
@@ -154,9 +154,9 @@ private:
     dj::Sound &sndJump_;
 
 private:
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     PlayerAnimations anims_;
-    artist_api::Animator animator_;
+    art::Animator animator_;
     ResourceStore &store_;
     EntityHitBox m_hitbox = EntityHitBox(dv_pos, v2i(8, 16));
 

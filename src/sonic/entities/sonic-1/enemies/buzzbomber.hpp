@@ -10,15 +10,15 @@
 #define BUZZ_SPD 4
 
 struct EnBuzzAnimations {
-    artist_api::Animation &animBody;
-    artist_api::Animation &animWings;
-    artist_api::Animation &animTurbo;
-    artist_api::Animation &animFire;
+    art::Animation &animBody;
+    art::Animation &animWings;
+    art::Animation &animTurbo;
+    art::Animation &animFire;
 };
 
 class EnBuzz : public Enemy {
 public:
-    EnBuzz(v2f _pos, artist_api::Artist &artist, EnBuzzAnimations &anims, artist_api::Animation &animExplosion, artist_api::Animation &animBullet)
+    EnBuzz(v2f _pos, art::Artist &artist, EnBuzzAnimations &anims, art::Animation &animExplosion, art::Animation &animBullet)
         : Enemy(_pos), artist_(artist), animator_(anims.animBody), animatorWings_(anims.animWings), animatorTurbo_(anims.animTurbo), animatorFire_(anims.animFire), animationBullet_(animBullet) {}
     void init();
     void d_update();
@@ -27,12 +27,12 @@ public:
     EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     uint8_t d_getType() override { return TYPE_ENEMY; }
 private:
-    artist_api::Artist &artist_;
-    artist_api::Animator animator_;
-    artist_api::Animator animatorWings_;
-    artist_api::Animator animatorTurbo_;
-    artist_api::Animator animatorFire_;
-    artist_api::Animation &animationBullet_;
+    art::Artist &artist_;
+    art::Animator animator_;
+    art::Animator animatorWings_;
+    art::Animator animatorTurbo_;
+    art::Animator animatorFire_;
+    art::Animation &animationBullet_;
 
     float xsp = BUZZ_SPD;
     int moveTimer = 0;

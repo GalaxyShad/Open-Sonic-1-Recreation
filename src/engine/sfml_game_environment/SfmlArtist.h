@@ -9,34 +9,34 @@
 #include <functional>
 #include <optional>
 
-struct SfmlTexture : public artist_api::Texture {
+struct SfmlTexture : public art::Texture {
     explicit SfmlTexture(const sf::Texture &tex) : internal(tex) {}
     sf::Texture internal;
 };
 
-class SfmlArtist : public artist_api::Artist {
+class SfmlArtist : public art::Artist {
 public:
     explicit SfmlArtist(sf::RenderWindow &renderWindow);
 
-    void setBackgroundColor(artist_api::Color color) override {
+    void setBackgroundColor(art::Color color) override {
         bgColor_ = sf::Color(color.rgba());
     }
 
-    void drawTextureRect(const artist_api::Texture &texture,
-                         artist_api::Rect rect, artist_api::Vector2D<float> pos,
-                         artist_api::Artist::TransformProps transform = {
+    void drawTextureRect(const art::Texture &texture,
+                         art::Rect rect, art::Vector2D<float> pos,
+                         art::Artist::TransformProps transform = {
                              .scale = {.x = 1.f, .y = 1.f}}) override;
 
-    void drawSprite(const artist_api::Sprite &sprite,
-                    artist_api::Vector2D<float> pos,
-                    artist_api::Artist::TransformProps transform = {
+    void drawSprite(const art::Sprite &sprite,
+                    art::Vector2D<float> pos,
+                    art::Artist::TransformProps transform = {
                         .scale = {.x = 1.f, .y = 1.f}}) override;
 
-    void drawText(const std::string &text, artist_api::Vector2D<float> pos,
-                  const artist_api::SpriteFont &font, DrawTextProps props = {}) override;
+    void drawText(const std::string &text, art::Vector2D<float> pos,
+                  const art::SpriteFont &font, DrawTextProps props = {}) override;
 
-    void drawRectangleRadius(artist_api::Vector2D<float> radius,
-                             artist_api::Vector2D<float> pos,
+    void drawRectangleRadius(art::Vector2D<float> radius,
+                             art::Vector2D<float> pos,
                              DrawRectangleProps props = {}) override;
 
     void renderClear();
@@ -52,10 +52,10 @@ private:
     std::string::const_iterator procTextRowAndReturnWidth(
         std::string::const_iterator startString,
         std::string::const_iterator endString,
-        const artist_api::SpriteFont &font,
+        const art::SpriteFont &font,
         std::function<void(char letter,
-                           std::optional<artist_api::Sprite> letterSpr,
-                           const artist_api::Vector2D<float> &pos)>
+                           std::optional<art::Sprite> letterSpr,
+                           const art::Vector2D<float> &pos)>
             onLetter);
 };
 

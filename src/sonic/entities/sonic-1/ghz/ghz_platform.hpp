@@ -9,7 +9,7 @@
 class GimGHZ_Platform : public Entity 
 {
     public: 
-        GimGHZ_Platform(v2f _pos, artist_api::Artist &artist, artist_api::Sprite &spr, int _dir = 0, bool _mooving = false, bool _canFall = false) : Entity(_pos), spr_(spr), artist_(artist)
+        GimGHZ_Platform(v2f _pos, art::Artist &artist, art::Sprite &spr, int _dir = 0, bool _mooving = false, bool _canFall = false) : Entity(_pos), spr_(spr), artist_(artist)
             { dir = _dir; mooving = _mooving; canFall = _canFall; }
         void init();
         void d_update();
@@ -35,8 +35,8 @@ class GimGHZ_Platform : public Entity
 
         uint8_t d_getType() override { return TYPE_PLATFORM; }
     private:
-        artist_api::Artist &artist_;
-        artist_api::Sprite spr_;
+        art::Artist &artist_;
+        art::Sprite spr_;
         int dir = 0; // 0 - right 1 - left 2 - up 3 - down
         float angle;
         float xsp = 0;

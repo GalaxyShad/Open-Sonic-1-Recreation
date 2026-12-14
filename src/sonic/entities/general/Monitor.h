@@ -5,17 +5,17 @@
 #include "sonic/entities/Entity.h"
 
 struct MonitorAnimations {
-  artist_api::Animation &animMain;
-  artist_api::Animation &animBroken;
-  artist_api::Animation &animNoise;
-  artist_api::Animation &animIcon;
+  art::Animation &animMain;
+  art::Animation &animBroken;
+  art::Animation &animNoise;
+  art::Animation &animIcon;
 };
 
 class Monitor : public Entity {
   public:
     enum Item { M_RINGS, M_INVINCIBILITY, M_LIVE, M_SHIELD, M_SPEED };
 
-    Monitor(v2f _pos, artist_api::Artist &artist, MonitorAnimations &anims, Item item) : Entity(_pos), animator_(anims.animMain), animatorScreen_(anims.animIcon),
+    Monitor(v2f _pos, art::Artist &artist, MonitorAnimations &anims, Item item) : Entity(_pos), animator_(anims.animMain), animatorScreen_(anims.animIcon),
                                                   anims_(anims), item(item), artist_(artist) {}
     void init() {
         dv_solid = true;
@@ -47,18 +47,18 @@ class Monitor : public Entity {
     }
 
     Item getItem() { return item; }
-    artist_api::Animation& getAnimationIcon() { return anims_.animIcon; }
-    artist_api::Animation& getAnimationBroken() { return anims_.animBroken; }
+    art::Animation& getAnimationIcon() { return anims_.animIcon; }
+    art::Animation& getAnimationBroken() { return anims_.animBroken; }
 
     EntityTypeID type() override { return EntityTypeID::MONITOR; }
 
     uint8_t d_getType() override { return TYPE_MONITOR; }
 
   private:
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     MonitorAnimations anims_;
-    artist_api::Animator animator_;
-    artist_api::Animator animatorScreen_;
+    art::Animator animator_;
+    art::Animator animatorScreen_;
     
     int liveTime=0;
     Item item;
@@ -66,7 +66,7 @@ class Monitor : public Entity {
 
 class BrokenMonitor : public Entity {
   public:
-    BrokenMonitor(v2f _pos, artist_api::Artist &artist, artist_api::Animation &anim) : Entity(_pos), animator_(anim), artist_(artist) {
+    BrokenMonitor(v2f _pos, art::Artist &artist, art::Animation &anim) : Entity(_pos), animator_(anim), artist_(artist) {
         animator_.setSpeed(0.f);
     }
     void draw(Camera &cam) {
@@ -76,13 +76,13 @@ class BrokenMonitor : public Entity {
     }
     EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
   private:
-    artist_api::Artist &artist_;
-    artist_api::Animator animator_;
+    art::Artist &artist_;
+    art::Animator animator_;
 };
 
 class MonitorIcon : public Entity {
   public:
-    MonitorIcon(v2f _pos, artist_api::Artist &artist, artist_api::Animation &anim, Monitor::Item item) : Entity(_pos), animator_(anim), item(item), artist_(artist) {
+    MonitorIcon(v2f _pos, art::Artist &artist, art::Animation &anim, Monitor::Item item) : Entity(_pos), animator_(anim), item(item), artist_(artist) {
         init();
     }
 
@@ -108,8 +108,8 @@ class MonitorIcon : public Entity {
     EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
   private:
-    artist_api::Artist &artist_;
-    artist_api::Animator animator_;
+    art::Artist &artist_;
+    art::Animator animator_;
     Monitor::Item item;
     int tick;
 };

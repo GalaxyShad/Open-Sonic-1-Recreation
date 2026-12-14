@@ -1,7 +1,7 @@
 #include "SpriteFont.h"
 
-artist_api::SpriteFont
-artist_api::SpriteFont::fromSpriteRow(const Sprite &startSprite,
+art::SpriteFont
+art::SpriteFont::fromSpriteRow(const Sprite &startSprite,
                                       const std::string &alphabet,
                                       FromSpriteRowParams params) {
 
@@ -19,7 +19,7 @@ artist_api::SpriteFont::fromSpriteRow(const Sprite &startSprite,
 
     return SpriteFont(res);
 }
-artist_api::SpriteFont::SpriteFont(
+art::SpriteFont::SpriteFont(
     const std::vector<std::pair<char, Sprite>> &x)
     : firstCharSprite(x[0].second) {
 
@@ -27,8 +27,8 @@ artist_api::SpriteFont::SpriteFont(
         symMap_.emplace(i.first, i.second);
     }
 }
-artist_api::SpriteFont artist_api::SpriteFont::fromSpriteRowWidths(
-    const artist_api::Sprite &spr,
+art::SpriteFont art::SpriteFont::fromSpriteRowWidths(
+    const art::Sprite &spr,
     const std::vector<std::pair<char, int>> &alphabet,
     FromSpriteRowParams params) {
 

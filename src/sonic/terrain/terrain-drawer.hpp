@@ -15,7 +15,7 @@ namespace terrain {
 class TerrainDrawer {
 public:
     TerrainDrawer(Camera &camera, Store<Chunk> &storeChunk, Layout &layout, uint8_t textureId,
-                  Store<Tile> &storeTiles, std::unique_ptr<artist_api::Texture> texTiles, artist_api::Artist &artist, resource_store::TextureLoader &loader)
+                  Store<Tile> &storeTiles, std::unique_ptr<art::Texture> texTiles, art::Artist &artist, resource_store::TextureLoader &loader)
         : m_camera(camera), m_layout(layout), m_storeChunk(storeChunk),
           m_textureId(textureId), m_storeTiles(storeTiles), m_tex(std::move(texTiles)), artist_(artist), loader_(loader) {}
 
@@ -37,7 +37,7 @@ public:
 
 private:
     resource_store::TextureLoader &loader_;
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     Camera &m_camera;
     Layout &m_layout;
     Store<Chunk> &m_storeChunk;
@@ -45,9 +45,9 @@ private:
 
     bool m_debugCollisionView = false;
 
-    std::unique_ptr<artist_api::Texture> m_tex;
-    std::unique_ptr<artist_api::Image> m_imgTiles = nullptr;
-    std::unique_ptr<artist_api::Texture> m_texTiles = nullptr;
+    std::unique_ptr<art::Texture> m_tex;
+    std::unique_ptr<art::Image> m_imgTiles = nullptr;
+    std::unique_ptr<art::Texture> m_texTiles = nullptr;
 
     uint8_t m_textureId;
 

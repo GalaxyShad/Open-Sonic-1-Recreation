@@ -6,7 +6,7 @@
 
 class EnMotobug : public Enemy {
 public:
-    EnMotobug(v2f pos, artist_api::Artist &artist, artist_api::Animation &anim, artist_api::Animation &animExplosion, terrain::Terrain &terrain)
+    EnMotobug(v2f pos, art::Artist &artist, art::Animation &anim, art::Animation &animExplosion, terrain::Terrain &terrain)
         : Enemy(pos), artist_(artist), animExplosion_(animExplosion), animator_(anim), m_sensor(pos, terrain::SensorDirection::DOWN, terrain, artist) {}
     void init();
     void d_update();
@@ -14,9 +14,9 @@ public:
     EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     uint8_t d_getType() override { return TYPE_ENEMY; }
 private:
-    artist_api::Artist &artist_;
-    artist_api::Animation &animExplosion_;
-    artist_api::Animator animator_;
+    art::Artist &artist_;
+    art::Animation &animExplosion_;
+    art::Animator animator_;
     terrain::Sensor m_sensor;
 
     void trnCollision();

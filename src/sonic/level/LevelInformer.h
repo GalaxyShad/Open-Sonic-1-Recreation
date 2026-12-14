@@ -14,7 +14,7 @@
 class TitleCardSonic1 : public Entity {
 public:
     TitleCardSonic1(const std::string &zonename, int act, float screenWidth,
-                    EntityPool &entityPool, ResourceStore &store, artist_api::Artist &artist)
+                    EntityPool &entityPool, ResourceStore &store, art::Artist &artist)
         : m_act(act), m_zonename(zonename), m_entityPool(entityPool), store_(store), artist_(artist) {
         m_textActX = screenWidth;
         m_shapeX = screenWidth;
@@ -56,19 +56,19 @@ public:
             m_textBottomX = centerX + 58;
 
 
-        auto& sprAct = store_.get<artist_api::Animation>(
+        auto& sprAct = store_.get<art::Animation>(
             store_.map<SonicResources>().animations.act.act
         ).frames[0];
-        auto& sprActBack = store_.get<artist_api::Animation>(
+        auto& sprActBack = store_.get<art::Animation>(
             store_.map<SonicResources>().animations.act.ellipse
         ).frames[0];
 
         artist_.drawSprite(
             sprActBack,
-            artist_api::Vector2D<float>{.x = m_shapeX, .y = 69});
+            art::Vector2D<float>{.x = m_shapeX, .y = 69});
         artist_.drawSprite(
             sprAct,
-            artist_api::Vector2D<float>{.x = m_textActX, .y = 110});
+            art::Vector2D<float>{.x = m_textActX, .y = 110});
 
         v2f _v2f=v2f(m_textActX + 29, 94);
 
@@ -87,22 +87,22 @@ public:
                 break;
         }
 
-        auto& sprActDigit = store_.get<artist_api::Animation>(actDigitResource).frames[0];
+        auto& sprActDigit = store_.get<art::Animation>(actDigitResource).frames[0];
 
         artist_.drawSprite(
             sprActDigit,
-            artist_api::Vector2D<float>{.x = _v2f.x, .y = _v2f.y});
+            art::Vector2D<float>{.x = _v2f.x, .y = _v2f.y});
 
 
-        auto &font = store_.get<artist_api::SpriteFont>(
+        auto &font = store_.get<art::SpriteFont>(
             store_.map<SonicResources>().fonts.s1TitleCard);
 
         artist_.drawText(
             m_zonename, {.x = m_textTopX, .y = 72}, font,
-            {.horizontalAlign = artist_api::HorizontalAlign::RIGHT});
+            {.horizontalAlign = art::HorizontalAlign::RIGHT});
         artist_.drawText(
             "ZONE", {.x = m_textBottomX, .y = 92}, font,
-            {.horizontalAlign = artist_api::HorizontalAlign::RIGHT});
+            {.horizontalAlign = art::HorizontalAlign::RIGHT});
 
         if (m_tick > 220) {
             m_entityPool.destroy(*this);
@@ -110,7 +110,7 @@ public:
     }
 
 private:
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     ResourceStore &store_;
     EntityPool &m_entityPool;
     const std::string &m_zonename;

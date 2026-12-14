@@ -67,9 +67,9 @@ public:
         Audio& audio,
         v2f playerStartPosition,
         terrain::Store<terrain::Tile>& storeTile,
-        std::unique_ptr<artist_api::Texture> texBlocks,
+        std::unique_ptr<art::Texture> texBlocks,
         ResourceStore &store,
-        artist_api::Artist &artist,
+        art::Artist &artist,
         resource_store::TextureLoader &loader,
         LevelMeta meta = {}
     ) 
@@ -104,7 +104,7 @@ public:
     terrain::TerrainDrawer& getTerrainDrawer() { return m_terrainDrawer; } 
 
 private:
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     ResourceStore &store_;
     terrain::Terrain &m_terrain;
 

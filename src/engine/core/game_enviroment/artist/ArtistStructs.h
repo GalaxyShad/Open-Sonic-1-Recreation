@@ -8,7 +8,7 @@
 using u8 = unsigned char;
 using u32 = unsigned int;
 
-namespace artist_api {
+namespace art {
 
 template <typename T> struct Vector2D {
     T x, y;
@@ -162,6 +162,6 @@ struct Animation {
 };
 
 
-} // namespace artist_api
+} // namespace art
 
 #endif // OS1R_ARTISTSTRUCTS_H

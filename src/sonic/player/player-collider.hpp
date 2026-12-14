@@ -9,7 +9,7 @@
 
 class PlayerCollider {
 public:
-    PlayerCollider(v2f& playerPosition, v2f& playerSpeed, float& playerGsp, terrain::Terrain& terrain, artist_api::Artist &artist) 
+    PlayerCollider(v2f& playerPosition, v2f& playerSpeed, float& playerGsp, terrain::Terrain& terrain, art::Artist &artist) 
         : m_playerPosition(playerPosition)
         , m_playerSpeed(playerSpeed)
         , m_playerGroundSpeed(playerGsp)

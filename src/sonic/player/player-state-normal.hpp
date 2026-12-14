@@ -6,20 +6,20 @@
 #include "player-state-machine.hpp"
 
 struct PlayerStateNormalAnimations {
-    artist_api::Animation &idle;
-    artist_api::Animation &boredStart;
-    artist_api::Animation &bored;
-    artist_api::Animation &walk;
-    artist_api::Animation &run;
-    artist_api::Animation &dash;
-    artist_api::Animation &sit;
-    artist_api::Animation &push;
-    artist_api::Animation &lookUp;
+    art::Animation &idle;
+    art::Animation &boredStart;
+    art::Animation &bored;
+    art::Animation &walk;
+    art::Animation &run;
+    art::Animation &dash;
+    art::Animation &sit;
+    art::Animation &push;
+    art::Animation &lookUp;
 };
 
 class PlayerStateNormal : public PlayerStateBase {
 public:
-    PlayerStateNormal(PlayerStateProps &player, PlayerStateNormalAnimations &anims, artist_api::Animator &animator, dj::Sound &sndSkid)
+    PlayerStateNormal(PlayerStateProps &player, PlayerStateNormalAnimations &anims, art::Animator &animator, dj::Sound &sndSkid)
         : m_player(player), anims_(anims), animator_(animator), sndSkid_(sndSkid) {}
 
     void onInit() override {}
@@ -58,7 +58,7 @@ public:
 private:
     PlayerStateProps &m_player;
     PlayerStateNormalAnimations anims_;
-    artist_api::Animator &animator_;
+    art::Animator &animator_;
     dj::Sound& sndSkid_;
     int m_idleTimer;
 

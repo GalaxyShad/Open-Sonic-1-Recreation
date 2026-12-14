@@ -20,7 +20,7 @@ struct GameEnvironment {
 
     virtual void exitGame() = 0;
 
-    virtual artist_api::Artist& artist() = 0;
+    virtual art::Artist& artist() = 0;
     virtual dj::Dj& dj() = 0;
     virtual IInputMgr& input() = 0;
 

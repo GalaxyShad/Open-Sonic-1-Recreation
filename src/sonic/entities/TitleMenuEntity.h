@@ -111,7 +111,7 @@ private:
 
 class MenuEntity : public entity_v3::Entity {
 public:
-    MenuEntity(std::vector<std::unique_ptr<MenuElement>> elementList, ResourceStore &store, artist_api::Artist &artist)
+    MenuEntity(std::vector<std::unique_ptr<MenuElement>> elementList, ResourceStore &store, art::Artist &artist)
         : elementList_(std::move(elementList)), store_(store), artist_(artist) {}
 
     entity_v3::EntityID type() override { return 0; }
@@ -154,13 +154,13 @@ public:
         for (auto &el : elementList_) {
             auto &str = el->displayName();
 
-            auto &font = store_.get<artist_api::SpriteFont>(
+            auto &font = store_.get<art::SpriteFont>(
                 store_.map<SonicResources>().fonts.general);
 
 
             ctx.artist.drawText(
                 str, {.x = pos.x, .y = pos.y}, font,
-                {.horizontalAlign = artist_api::HorizontalAlign::CENTER});
+                {.horizontalAlign = art::HorizontalAlign::CENTER});
 
             pos.y += 14.f;
         }
@@ -172,7 +172,7 @@ public:
     }
 
 private:
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     ResourceStore &store_;
     std::vector<std::unique_ptr<MenuElement>> elementList_;
     int cursor_ = 0;
@@ -180,7 +180,7 @@ private:
 
 class TitlePressStartEntity : public entity_v3::Entity {
 public:
-    explicit TitlePressStartEntity(artist_api::Texture& texTitle, artist_api::Artist &artist)
+    explicit TitlePressStartEntity(art::Texture& texTitle, art::Artist &artist)
             : texTitle_(texTitle), artist_(artist) {}
 
     entity_v3::EntityID type() override { return 2; }
@@ -201,7 +201,7 @@ public:
                     .y = 158.0,
                     .width = 144.0,
                     .height = 8.0}},
-        artist_api::Vector2D<float>{.x = 427.0 / 2, .y = 240.0 / 2});
+        art::Vector2D<float>{.x = 427.0 / 2, .y = 240.0 / 2});
     }
 
     bool hasTag(entity_v3::TagID tag) override { return entity_v3::NO_TAGS; }
@@ -210,14 +210,14 @@ public:
     }
 
 private:
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     int tick_ = 0;
-    artist_api::Texture& texTitle_;
+    art::Texture& texTitle_;
 };
 
 class TitleMenuEntity : public entity_v3::Entity {
 public:
-    explicit TitleMenuEntity(TitleScreen &titleScreen, ResourceStore &store, artist_api::Artist &artist)
+    explicit TitleMenuEntity(TitleScreen &titleScreen, ResourceStore &store, art::Artist &artist)
         : titleScreen_(titleScreen), mainMenu_(mainMenuConstruct(),store,artist) {}
 
     void onUpdate(const entity_v3::UpdateContext &ctx) override {

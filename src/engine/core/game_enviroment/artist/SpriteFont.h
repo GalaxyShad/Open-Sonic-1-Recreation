@@ -7,7 +7,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace artist_api {
+namespace art {
 
 class SpriteFont : public IStorableResource {
 public:
@@ -50,6 +50,6 @@ private:
     Sprite firstCharSprite;
 };
 
-} // namespace artist_api
+} // namespace art
 
 #endif // OS1R_SPRITEFONT_H

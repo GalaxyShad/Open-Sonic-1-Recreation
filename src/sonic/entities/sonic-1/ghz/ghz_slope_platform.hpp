@@ -9,7 +9,7 @@
 
 class GimGHZ_SlpPlatform : public Entity {
     public: 
-        GimGHZ_SlpPlatform(v2f _pos, artist_api::Artist &artist, artist_api::Sprite &spr, std::list<Entity*>& ent, 
+        GimGHZ_SlpPlatform(v2f _pos, art::Artist &artist, art::Sprite &spr, std::list<Entity*>& ent, 
                            bool _left = false) : Entity(_pos), spr_(spr), ent(ent), artist_(artist) { isLeft = _left; }
         void init();
         void d_update();
@@ -42,8 +42,8 @@ class GimGHZ_SlpPlatform : public Entity {
             }
         }
     private:
-        artist_api::Artist &artist_;
-        artist_api::Sprite &spr_;
+        art::Artist &artist_;
+        art::Sprite &spr_;
         int deathTimer;
         bool isLeft;
         int heights[96] = { 

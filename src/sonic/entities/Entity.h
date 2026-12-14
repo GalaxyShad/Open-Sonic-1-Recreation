@@ -51,15 +51,15 @@ public:
                 top() < other.bottom() && bottom() > other.top());
     }
 
-    static void draw(EntityHitBox& hitbox, Camera &cam, artist_api::Artist &artist) {
+    static void draw(EntityHitBox& hitbox, Camera &cam, art::Artist &artist) {
         artist.drawRectangleRadius(
             {.x = static_cast<float>(hitbox.m_radius.x),
              .y = static_cast<float>(hitbox.m_radius.y)},
             {.x = hitbox.m_position.x - cam.getPos().x,
              .y = hitbox.m_position.y - cam.getPos().y},
-            {.borderColor = artist_api::Color::fromARGB(0xAAFF00FF),
+            {.borderColor = art::Color::fromARGB(0xAAFF00FF),
              .borderThickness = 1.f,
-             .fillColor = artist_api::Color::fromARGB(0)});
+             .fillColor = art::Color::fromARGB(0)});
     }
 
 private:

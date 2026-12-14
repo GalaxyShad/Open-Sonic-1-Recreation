@@ -8,7 +8,7 @@
 
 class EnCrab : public Enemy {
 public:
-    EnCrab(v2f pos, artist_api::Artist &artist, artist_api::Animation &anim, artist_api::Animation &animExplosion, artist_api::Animation &animBullet, std::list<Entity *> &_entities, terrain::Terrain &terrain)
+    EnCrab(v2f pos, art::Artist &artist, art::Animation &anim, art::Animation &animExplosion, art::Animation &animBullet, std::list<Entity *> &_entities, terrain::Terrain &terrain)
         : Enemy(pos), artist_(artist), animExplosion_(animExplosion), animator_(anim), m_sensor(pos, terrain::SensorDirection::DOWN, terrain, artist), animationBullet_(animBullet) {
         entities = &_entities;
     }
@@ -23,10 +23,10 @@ public:
     uint8_t d_getType() override { return TYPE_ENEMY; }
 
 private:
-    artist_api::Artist &artist_;
-    artist_api::Animation &animExplosion_;
-    artist_api::Animator animator_;
-    artist_api::Animation &animationBullet_;
+    art::Artist &artist_;
+    art::Animation &animExplosion_;
+    art::Animator animator_;
+    art::Animation &animationBullet_;
 
     void trnCollision();
     float xsp = CRAB_SPD;

@@ -6,9 +6,9 @@
 
 class SfmlTextureLoader : public resource_store::TextureLoader {
 public:
-    std::unique_ptr<artist_api::Texture>
+    std::unique_ptr<art::Texture>
     loadFromFile(const std::string &path) override;
-    std::unique_ptr<artist_api::Texture>
+    std::unique_ptr<art::Texture>
     loadFromPixelBuffer(const std::vector<uint8_t> &pixelBuffer,
                         size_t width) override;
 };

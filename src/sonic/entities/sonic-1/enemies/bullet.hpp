@@ -6,7 +6,7 @@
 
 class Bullet : public Entity {
 public:
-    Bullet(v2f _pos, artist_api::Artist &artist, artist_api::Animation &anim, uint8_t _mode, int _dir = -1) : Entity(_pos), artist_(artist), animator_(anim) {
+    Bullet(v2f _pos, art::Artist &artist, art::Animation &anim, uint8_t _mode, int _dir = -1) : Entity(_pos), artist_(artist), animator_(anim) {
         mode = _mode;
         dir = _dir;
         init();
@@ -18,8 +18,8 @@ public:
     uint8_t d_getType() override { return TYPE_BULLET; }
 
 private:
-    artist_api::Artist &artist_;
-    artist_api::Animator animator_;
+    art::Artist &artist_;
+    art::Animator animator_;
     
     float ysp = 0;
     float xsp = 0;

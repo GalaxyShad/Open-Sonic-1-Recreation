@@ -9,7 +9,7 @@
 class GimGHZ_Bridge : public Entity
 {   
     public: GimGHZ_Bridge();
-        GimGHZ_Bridge(v2f _pos, artist_api::Artist &artist, artist_api::Sprite &spr) : Entity(_pos), spr_(spr), artist_(artist) {}
+        GimGHZ_Bridge(v2f _pos, art::Artist &artist, art::Sprite &spr) : Entity(_pos), spr_(spr), artist_(artist) {}
         bool isActive() { return active; }
         void setActive(bool _active) { active = _active;}
         void init();
@@ -26,7 +26,7 @@ class GimGHZ_Bridge : public Entity
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
         uint8_t d_getType() override { return TYPE_BRIDGE; }
     private:
-        artist_api::Artist &artist_;
-        artist_api::Sprite spr_;
+        art::Artist &artist_;
+        art::Sprite spr_;
         bool active = false;
 };

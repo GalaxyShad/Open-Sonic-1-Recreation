@@ -1,7 +1,7 @@
 #include "ghz_bridge_controller.hpp"
 #include <cmath>
 
-GimGHZ_BridgeController::GimGHZ_BridgeController(v2f _pos, artist_api::Artist &artist, artist_api::Sprite &spr, uint8_t count, std::list<Entity*>& ent) : Entity(_pos), spr_(spr), artist_(artist)
+GimGHZ_BridgeController::GimGHZ_BridgeController(v2f _pos, art::Artist &artist, art::Sprite &spr, uint8_t count, std::list<Entity*>& ent) : Entity(_pos), spr_(spr), artist_(artist)
 {
     segmentsCount = count;
     segments = new GimGHZ_Bridge*[count];

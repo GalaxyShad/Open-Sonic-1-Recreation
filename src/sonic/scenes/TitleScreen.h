@@ -9,7 +9,7 @@
 
 class TitleScreen {
 public:
-    TitleScreen(artist_api::Artist &artist, resource_store::TextureLoader &loader) : artist_(artist), loader_(loader) {
+    TitleScreen(art::Artist &artist, resource_store::TextureLoader &loader) : artist_(artist), loader_(loader) {
 
         bgTexture_ =
             loader_.loadFromFile("content/textures/texTitle.png");
@@ -27,11 +27,11 @@ public:
             yAnimShift = -48;
         }
 
-        artist_api::Sprite sprBackRing = {.texture = *bgTexture_,
+        art::Sprite sprBackRing = {.texture = *bgTexture_,
                                     .rect = {.width = 256, .height = 82}};
         sprBackRing.setOffsetCenter();
 
-        artist_api::Sprite sprFrontRing = {.texture = *bgTexture_,
+        art::Sprite sprFrontRing = {.texture = *bgTexture_,
                                     .rect = {.y = 83, .width = 256, .height = 82}};
         sprBackRing.setOffsetCenter();
 
@@ -41,7 +41,7 @@ public:
     }
 
 private:
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     resource_store::TextureLoader &loader_;
     Camera cam;
 
@@ -50,7 +50,7 @@ private:
     float currentFrame_ = 0;
     float frameSpeed_ = 0.125f;
 
-    std::unique_ptr<artist_api::Texture> bgTexture_;
+    std::unique_ptr<art::Texture> bgTexture_;
 
     float yAnimShift;
 };

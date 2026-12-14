@@ -9,8 +9,8 @@
 namespace resource_store {
 
 struct TextureLoader {
-    virtual std::unique_ptr<artist_api::Texture> loadFromFile(const std::string &path) = 0;
-    virtual std::unique_ptr<artist_api::Texture> loadFromPixelBuffer(const std::vector<uint8_t>& pixelBuffer, size_t width) = 0;
+    virtual std::unique_ptr<art::Texture> loadFromFile(const std::string &path) = 0;
+    virtual std::unique_ptr<art::Texture> loadFromPixelBuffer(const std::vector<uint8_t>& pixelBuffer, size_t width) = 0;
 
     virtual ~TextureLoader() = default;
 };

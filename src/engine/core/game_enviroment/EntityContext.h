@@ -11,7 +11,7 @@ namespace entity_v3 {
 class InitContext {};
 
 struct DrawContext final {
-    artist_api::Artist &artist;
+    art::Artist &artist;
 };
 
 struct UpdateContext final {

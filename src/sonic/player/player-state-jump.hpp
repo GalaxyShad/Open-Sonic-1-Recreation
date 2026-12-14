@@ -8,11 +8,11 @@
 #include "player-state-machine.hpp"
 
 struct PlayerStateJumpAnimations {
-    artist_api::Animation &roll;
+    art::Animation &roll;
 };
 class PlayerStateJump : public PlayerStateBase {
 public:
-    PlayerStateJump(PlayerStateProps &player, PlayerStateJumpAnimations &anims, artist_api::Animator &animator, dj::Sound &sndJump_, float jumpHeight)
+    PlayerStateJump(PlayerStateProps &player, PlayerStateJumpAnimations &anims, art::Animator &animator, dj::Sound &sndJump_, float jumpHeight)
         : m_player(player), anims_(anims), animator_(animator), sndJump_(sndJump_), m_jumpHeight(jumpHeight) {}
 
     void onInit() override {
@@ -41,17 +41,17 @@ public:
 private:
     PlayerStateProps &m_player;
     PlayerStateJumpAnimations anims_;
-    artist_api::Animator &animator_;
+    art::Animator &animator_;
     dj::Sound &sndJump_;
     float m_jumpHeight;
 };
 
 struct PlayerStateDieAnimations {
-    artist_api::Animation &die;
+    art::Animation &die;
 };
 class PlayerStateDie : public PlayerStateBase {
 public:
-    PlayerStateDie(PlayerStateProps &player, PlayerStateDieAnimations &anims, artist_api::Animator &animator, dj::Sound &sndHurt)
+    PlayerStateDie(PlayerStateProps &player, PlayerStateDieAnimations &anims, art::Animator &animator, dj::Sound &sndHurt)
         : m_player(player), anims_(anims), animator_(animator), sndHurt_(sndHurt) {}
 
     void onInit() override {
@@ -74,17 +74,17 @@ public:
 private:
     PlayerStateProps &m_player;
     PlayerStateDieAnimations anims_;
-    artist_api::Animator &animator_;
+    art::Animator &animator_;
     dj::Sound &sndHurt_;
 };
 
 struct PlayerStateSkidAnimations {
-    artist_api::Animation &skidStart;
-    artist_api::Animation &skid;
+    art::Animation &skidStart;
+    art::Animation &skid;
 };
 class PlayerStateSkid : public PlayerStateBase {
 public:
-    PlayerStateSkid(PlayerStateProps &player, PlayerStateSkidAnimations &anims, artist_api::Animator &animator, dj::Sound &sndSkid) : m_player(player), anims_(anims), animator_(animator), sndSkid_(sndSkid) {}
+    PlayerStateSkid(PlayerStateProps &player, PlayerStateSkidAnimations &anims, art::Animator &animator, dj::Sound &sndSkid) : m_player(player), anims_(anims), animator_(animator), sndSkid_(sndSkid) {}
 
     void onInit() override {
         m_player.audio.dj().playSound(sndSkid_);
@@ -113,16 +113,16 @@ public:
 private:
     PlayerStateProps &m_player;
     PlayerStateSkidAnimations anims_;
-    artist_api::Animator &animator_;
+    art::Animator &animator_;
     dj::Sound &sndSkid_;
 };
 
 struct PlayerStateSpindashCDAnimations {
-    artist_api::Animation &dash;
+    art::Animation &dash;
 };
 class PlayerStateSpindashCD : public PlayerStateBase {
 public:
-    PlayerStateSpindashCD(PlayerStateProps &player, PlayerStateSpindashCDAnimations &anims, artist_api::Animator &animator, dj::Sound& sndRoll) : m_player(player), anims_(anims), animator_(animator), sndRoll_(sndRoll) {}
+    PlayerStateSpindashCD(PlayerStateProps &player, PlayerStateSpindashCDAnimations &anims, art::Animator &animator, dj::Sound& sndRoll) : m_player(player), anims_(anims), animator_(animator), sndRoll_(sndRoll) {}
 
     void onInit() override {
         m_timer = 45;
@@ -156,18 +156,18 @@ public:
 private:
     PlayerStateProps &m_player;
     PlayerStateSpindashCDAnimations anims_;
-    artist_api::Animator &animator_;
+    art::Animator &animator_;
     dj::Sound &sndRoll_;
 
     int m_timer;
 };
 
 struct PlayerStateRollAnimations {
-    artist_api::Animation &roll;
+    art::Animation &roll;
 };
 class PlayerStateRoll : public PlayerStateBase {
 public:
-    PlayerStateRoll(PlayerStateProps &player, PlayerStateRollAnimations &anims, artist_api::Animator &animator, dj::Sound &sndRoll) : m_player(player), anims_(anims), animator_(animator), sndRoll_(sndRoll) {}
+    PlayerStateRoll(PlayerStateProps &player, PlayerStateRollAnimations &anims, art::Animator &animator, dj::Sound &sndRoll) : m_player(player), anims_(anims), animator_(animator), sndRoll_(sndRoll) {}
 
     void onInit() override {
         m_player.audio.dj().playSound(sndRoll_);
@@ -189,16 +189,16 @@ public:
 private:
     PlayerStateProps &m_player;
     PlayerStateRollAnimations anims_;
-    artist_api::Animator &animator_;
+    art::Animator &animator_;
     dj::Sound &sndRoll_;
 };
 
 struct PlayerStateHurtAnimations {
-    artist_api::Animation &hurt;
+    art::Animation &hurt;
 };
 class PlayerStateHurt : public PlayerStateBase {
 public:
-    PlayerStateHurt(PlayerStateProps &player, PlayerStateHurtAnimations &anims, artist_api::Animator &animator, dj::Sound &sndHurt) : m_player(player), anims_(anims), animator_(animator), sndHurt_(sndHurt) {}
+    PlayerStateHurt(PlayerStateProps &player, PlayerStateHurtAnimations &anims, art::Animator &animator, dj::Sound &sndHurt) : m_player(player), anims_(anims), animator_(animator), sndHurt_(sndHurt) {}
 
     void onInit() override {
         animator_.changeTo(anims_.hurt);
@@ -221,17 +221,17 @@ public:
 private:
     PlayerStateProps &m_player;
     PlayerStateHurtAnimations anims_;
-    artist_api::Animator &animator_;
+    art::Animator &animator_;
     dj::Sound &sndHurt_;
 };
 
 struct PlayerStateSpringAnimations {
-    artist_api::Animation &spring;
-    artist_api::Animation &fall;
+    art::Animation &spring;
+    art::Animation &fall;
 };
 class PlayerStateSpring : public PlayerStateBase {
 public:
-    PlayerStateSpring(PlayerStateProps &player, PlayerStateSpringAnimations &anims, artist_api::Animator &animator) : m_player(player), anims_(anims), animator_(animator) {}
+    PlayerStateSpring(PlayerStateProps &player, PlayerStateSpringAnimations &anims, art::Animator &animator) : m_player(player), anims_(anims), animator_(animator) {}
 
     void onLanding() override {
         m_player.stateMachine.changeTo(PlayerStateID::NORMAL);
@@ -254,5 +254,5 @@ public:
 private:
     PlayerStateProps &m_player;
     PlayerStateSpringAnimations anims_;
-    artist_api::Animator &animator_;
+    art::Animator &animator_;
 };

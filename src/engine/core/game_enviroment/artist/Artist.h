@@ -5,7 +5,7 @@
 #include "SpriteFont.h"
 #include <optional>
 
-namespace artist_api {
+namespace art {
 
 enum class HorizontalAlign { LEFT, CENTER, RIGHT };
 enum class VerticalAlign { TOP, CENTER, BOTTOM };
@@ -51,6 +51,6 @@ struct Artist {
     virtual ~Artist() = default;
 };
 
-} // namespace artist_api
+} // namespace art
 
 #endif // OS1R_ARTIST_H

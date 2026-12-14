@@ -33,7 +33,7 @@ struct SensorResult {
 //https://info.sonicretro.org/SPG:Solid_Tiles#Sensors
 class Sensor {
 public:
-    Sensor(v2f position, SensorDirection direction, Terrain& terrain, artist_api::Artist &artist)
+    Sensor(v2f position, SensorDirection direction, Terrain& terrain, art::Artist &artist)
         : m_terrain(terrain) 
         , m_position(position)
         , m_direction(direction)
@@ -68,7 +68,7 @@ public:
         return scan().distance;
     }
 
-    void draw(Camera& cam, artist_api::Color color = artist_api::Color::WHITE()) {
+    void draw(Camera& cam, art::Color color = art::Color::WHITE()) {
         float poscamx = m_position.x - cam.getPos().x;
         float poscamy = m_position.y - cam.getPos().y;
 
@@ -81,22 +81,22 @@ public:
 
         switch (m_direction) {
             case SensorDirection::DOWN:
-                drawDot(poscamx, poscamy + distance, artist_api::Color::WHITE(), cam);
+                drawDot(poscamx, poscamy + distance, art::Color::WHITE(), cam);
                 break;
             case SensorDirection::UP:
-                drawDot(poscamx, poscamy - distance, artist_api::Color::WHITE(), cam);
+                drawDot(poscamx, poscamy - distance, art::Color::WHITE(), cam);
                 break;
             case SensorDirection::LEFT:
-                drawDot(poscamx - distance, poscamy, artist_api::Color::WHITE(), cam);
+                drawDot(poscamx - distance, poscamy, art::Color::WHITE(), cam);
                 break;
             case SensorDirection::RIGHT:
-                drawDot(poscamx + distance, poscamy, artist_api::Color::WHITE(), cam);
+                drawDot(poscamx + distance, poscamy, art::Color::WHITE(), cam);
                 break;
         }
     }
 
 private:
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     SensorDirection m_direction;
     v2f        m_position;
     Terrain&        m_terrain;
@@ -202,13 +202,13 @@ private:
         );
     }
 
-    void drawDot(float x, float y, artist_api::Color color, Camera& cam) {
+    void drawDot(float x, float y, art::Color color, Camera& cam) {
         artist_.drawRectangleRadius({.x = 0.5f, .y = 0.5f}, {
             .x = x, .y = y
         }, {
             .fillColor = color,
             .borderThickness = 0.25f,
-            .borderColor = artist_api::Color::fromARGB(0xAA'00'00'00)
+            .borderColor = art::Color::fromARGB(0xAA'00'00'00)
         });
     }
 };

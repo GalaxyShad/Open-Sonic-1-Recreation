@@ -8,7 +8,7 @@
 
 class GimGHZ_Stone : public Entity
 {
-    public: GimGHZ_Stone(v2f _pos, artist_api::Artist &artist, artist_api::Sprite &spr) : Entity(_pos), spr_(spr), artist_(artist) {}
+    public: GimGHZ_Stone(v2f _pos, art::Artist &artist, art::Sprite &spr) : Entity(_pos), spr_(spr), artist_(artist) {}
         void init();
         void draw(Camera &cam) override {
             artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
@@ -17,6 +17,6 @@ class GimGHZ_Stone : public Entity
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
         uint8_t d_getType() override { return TYPE_UNKNOWN; }
     private:
-        artist_api::Artist &artist_;
-        artist_api::Sprite spr_;
+        art::Artist &artist_;
+        art::Sprite spr_;
 };

@@ -130,7 +130,7 @@ void Player::draw(Camera &cam) {
              m_stateMachine.currentId(), m_collider.isGrounded(), debug);
 
     auto fontResourceId = store_.map<SonicResources>().fonts.general;
-    auto &font = store_.get<artist_api::SpriteFont>(fontResourceId);
+    auto &font = store_.get<art::SpriteFont>(fontResourceId);
 
     artist_.drawText(dbInfo, {.x = 427 - 256.f, .y = 8}, font);
 
@@ -673,7 +673,7 @@ void Player::collisionEnemy(Enemy &enemy, std::list<Entity *> &entities,
 
             enemy.d_destroy();
 
-            auto &animExplosion = store_.get<artist_api::Animation>(
+            auto &animExplosion = store_.get<art::Animation>(
                 store_.map<SonicResources>().animations.sfx.explosion);
             entities.push_back(new SingleAnimationEffect(
                 v2f(enemy.d_getPos().x, enemy.d_getPos().y), artist_,
@@ -743,7 +743,7 @@ void Player::collisionMonitor(Monitor &monitor, std::list<Entity *> &entities,
         entities.push_back(new BrokenMonitor(monitor.d_getPos(), artist_,
                                              monitor.getAnimationBroken()));
 
-        auto &animExplosion = store_.get<artist_api::Animation>(
+        auto &animExplosion = store_.get<art::Animation>(
             store_.map<SonicResources>().animations.sfx.explosion);
         entities.push_back(new SingleAnimationEffect(
             monitor.d_getPos(), artist_, animExplosion, m_entityPool));

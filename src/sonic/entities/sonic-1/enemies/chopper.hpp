@@ -7,7 +7,7 @@
 
 class EnChopper : public Enemy {
 public:
-    EnChopper(v2f _pos, artist_api::Artist &artist, artist_api::Animation &anim, artist_api::Animation &animExplosion)
+    EnChopper(v2f _pos, art::Artist &artist, art::Animation &anim, art::Animation &animExplosion)
         : Enemy(_pos), artist_(artist), animExplosion_(animExplosion), animator_(anim) {}
     void init();
     void d_update();
@@ -21,9 +21,9 @@ public:
 
     uint8_t d_getType() override { return TYPE_ENEMY; }
 private:
-    artist_api::Artist &artist_;
-    artist_api::Animation &animExplosion_;
-    artist_api::Animator animator_;
+    art::Artist &artist_;
+    art::Animation &animExplosion_;
+    art::Animator animator_;
     float ysp = 0;
 };
 

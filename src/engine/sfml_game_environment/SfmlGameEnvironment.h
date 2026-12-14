@@ -28,7 +28,7 @@ public:
 
     inline void exitGame() override { renderWindow_.close(); }
 
-    artist_api::Artist &artist() override { return artist_; }
+    art::Artist &artist() override { return artist_; }
     dj::Dj &dj() override { return dj_; }
 
     IInputMgr &input() override { return input_; }

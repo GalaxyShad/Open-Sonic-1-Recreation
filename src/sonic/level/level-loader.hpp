@@ -18,7 +18,7 @@ public:
         IInputMgr& input,
         Audio& audio,
         ResourceStore &store,
-        artist_api::Artist &artist,
+        art::Artist &artist,
         resource_store::TextureLoader &loader
     )
         : m_audio(audio)
@@ -46,7 +46,7 @@ private:
 
     std::vector<EntityPlacement> m_entityPlacementList;
 private:
-    artist_api::Artist &artist_;
+    art::Artist &artist_;
     ResourceStore &store_;
     resource_store::TextureLoader &loader_;
     void reset();

@@ -10,8 +10,8 @@ void terrain::TerrainDrawer::initDebugCollisionView() {
     if (m_imgTiles != nullptr)
         return;
 
-    m_imgTiles = std::unique_ptr<artist_api::Image>(
-        new artist_api::Image({.x = TERRAIN_TILE_SIZE,
+    m_imgTiles = std::unique_ptr<art::Image>(
+        new art::Image({.x = TERRAIN_TILE_SIZE,
                                .y = TERRAIN_TILE_SIZE * m_storeTiles.count()}));
 
     for (int i = 0; i < m_storeTiles.count(); i++) {
@@ -26,7 +26,7 @@ void terrain::TerrainDrawer::initDebugCollisionView() {
             for (int k = 0; k < abs(height); k++) {
                 int y = (height > 0) ? (tileBot - k) : (tileTop + k);
 
-                m_imgTiles->setPixel(j, y, artist_api::Color::WHITE());
+                m_imgTiles->setPixel(j, y, art::Color::WHITE());
             }
         }
     }
@@ -73,24 +73,24 @@ void TerrainDrawer::drawChunk(const Chunk &chunk, float x, float y) const {
         for (int j = 0; j < chunk.getRadius(); j++) {
             auto block = chunk.getBlock(j, i);
 
-            artist_api::Rect rect = {
+            art::Rect rect = {
                 .x = 0,
                 .y = static_cast<float>(block.blockId * TERRAIN_TILE_SIZE),
                 .width = TERRAIN_TILE_SIZE,
                 .height = TERRAIN_TILE_SIZE
             };
 
-            artist_api::Vector2D<float> pos = {
+            art::Vector2D<float> pos = {
                 .x = x + j * TERRAIN_TILE_SIZE - m_camera.getPos().x,
                 .y = y + i * TERRAIN_TILE_SIZE - m_camera.getPos().y
             };
 
-            artist_api::Vector2D<float> offset = {
+            art::Vector2D<float> offset = {
                 static_cast<float>(16 * block.xFlip), 
                 static_cast<float>(16 * block.yFlip)
             };
 
-            artist_.drawSprite(artist_api::Sprite {
+            artist_.drawSprite(art::Sprite {
                 .texture = *m_tex,
                 .rect = rect,
                 .offset = offset
@@ -116,21 +116,21 @@ void terrain::TerrainDrawer::drawChunkBlockDebug(terrain::ChunkBlock &block,
     float sprWidth = block.xFlip ? -TERRAIN_TILE_SIZE : TERRAIN_TILE_SIZE;
     float sprHeight = block.yFlip ? -TERRAIN_TILE_SIZE : TERRAIN_TILE_SIZE;
 
-    artist_api::Sprite spr = {
+    art::Sprite spr = {
         .texture = *m_texTiles,
         .rect = {
             .x = sprLeft, .y = sprTop, .width = sprWidth, .height = sprHeight}};
 
-    artist_api::Vector2D<float> pos = {
+    art::Vector2D<float> pos = {
         .x = x + j * TERRAIN_TILE_SIZE - m_camera.getPos().x,
         .y = y + i * TERRAIN_TILE_SIZE - m_camera.getPos().y};
 
-    artist_api::Color color =
+    art::Color color =
         (block.solidityNormalLayer == BlockSolidity::ONLY_TOP)
-            ? artist_api::Color::fromRGB(0x055CBC)
+            ? art::Color::fromRGB(0x055CBC)
         : (block.solidityNormalLayer == BlockSolidity::ONLY_LEFT_BOTTOM_RIGHT)
-            ? artist_api::Color::fromRGB(0x01CC86)
-            : artist_api::Color::fromRGB(0xD1CDCC);
+            ? art::Color::fromRGB(0x01CC86)
+            : art::Color::fromRGB(0xD1CDCC);
 
     color.alpha = ((i + j) % 2) ? 0xF0 : 0xD0;
 

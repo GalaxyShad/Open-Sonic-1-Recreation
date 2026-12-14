@@ -8,7 +8,7 @@
 
 class GimGhz_BridgeColumn : public Entity {
     public:
-        GimGhz_BridgeColumn(v2f _pos, artist_api::Artist &artist, artist_api::Sprite &spr, bool flip) : 
+        GimGhz_BridgeColumn(v2f _pos, art::Artist &artist, art::Sprite &spr, bool flip) : 
             Entity(_pos), spr_(spr), flip(flip), artist_(artist) { }
         void init() {}
         void draw(Camera &cam) override {
@@ -17,7 +17,7 @@ class GimGhz_BridgeColumn : public Entity {
         }
         EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     private:
-        artist_api::Artist &artist_;
-        artist_api::Sprite spr_;
+        art::Artist &artist_;
+        art::Sprite spr_;
         bool flip = false;
 };

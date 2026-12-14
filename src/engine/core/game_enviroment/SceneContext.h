@@ -16,7 +16,7 @@ struct SceneUpdateContext {
 };
 
 struct SceneDrawContext {
-    artist_api::Artist& artist;
+    art::Artist& artist;
 };
 
 struct SceneExitContext {

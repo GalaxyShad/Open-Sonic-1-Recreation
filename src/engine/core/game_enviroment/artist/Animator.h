@@ -3,7 +3,7 @@
 
 #include "ArtistStructs.h"
 
-namespace artist_api {
+namespace art {
 
 class Animator {
 private:
@@ -50,6 +50,6 @@ public:
     }
 };
 
-}; // namespace artist_api
+}; // namespace art
 
 #endif // __CLIONPROJECTS_OPEN_SONIC_1_RECREATION_SRC_CORE_GAME_ENVIROMENT_ARTIST_ANIMATOR_H_

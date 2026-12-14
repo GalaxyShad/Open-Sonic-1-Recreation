@@ -68,12 +68,16 @@ void EnBuzz::d_reactingToOthers(std::list<Entity *> &entities) {
     else
         animatorFire_.setCurrentFrame(1.0f);
     if (fired && idleTimer == 24) {
-        if (!faceRight)
+        if (!faceRight){
+            auto [pos, vis] = m_pool.getWorld().archPosVis_.next(v2f(dv_pos.x - 17, dv_pos.y + 23), {.sprite = animationBullet_.frames[0]});
             entities.push_back(
-                new Bullet(m_pool.nextPos(v2f(dv_pos.x - 17, dv_pos.y + 23)), artist_, animationBullet_, 0, -1));
-        else
+                new Bullet(pos, vis, artist_, animationBullet_, 0, -1));
+        }
+        else{
+            auto [pos, vis] = m_pool.getWorld().archPosVis_.next(v2f(dv_pos.x + 17, dv_pos.y + 23), {.sprite = animationBullet_.frames[0]});
             entities.push_back(
-                new Bullet(m_pool.nextPos(v2f(dv_pos.x + 17, dv_pos.y + 23)), artist_, animationBullet_, 0, 1));
+                new Bullet(pos, vis, artist_, animationBullet_, 0, 1));
+        }
     }
 }
 

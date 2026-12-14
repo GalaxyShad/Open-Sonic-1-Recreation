@@ -3,7 +3,7 @@
 #include "sonic/Camera.h"
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/ResourceStore.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/animation.hpp"
 #include "engine/core/game_enviroment/artist/SpriteFont.h"
 #include "sonic/entities/Entity.h"
 #include "engine/entity/entity-pool.hpp"

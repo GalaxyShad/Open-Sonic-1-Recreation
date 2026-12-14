@@ -2,7 +2,7 @@
 
 #include "sonic/AudioMappings.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/animation.hpp"
 #include "player-sensor.hpp"
 #include "player-state-base.hpp"
 #include "player-state-machine.hpp"

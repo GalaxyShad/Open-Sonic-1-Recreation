@@ -1,5 +1,6 @@
 #include "terrain-drawer.hpp"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/image.hpp"
+#include "engine/core/game_enviroment/artist/sprite.hpp"
 #include "new-terrain.hpp"
 #include <memory>
 

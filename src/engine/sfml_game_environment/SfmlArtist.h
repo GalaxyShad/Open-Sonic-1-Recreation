@@ -5,7 +5,8 @@
 #include "engine/core/game_enviroment/artist/Artist.h"
 
 #include "SFML/Graphics.hpp"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/color.hpp"
+#include "engine/core/game_enviroment/artist/sprite.hpp"
 #include <functional>
 #include <optional>
 

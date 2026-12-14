@@ -1,7 +1,7 @@
 #pragma once
 
 #include "engine/core/game_enviroment/artist/Artist.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/color.hpp"
 #include <list>
 #include <vector>
 

@@ -2,6 +2,7 @@
 
 #include "sonic/AudioMappings.h"
 #include "sonic/SonicResources.h"
+#include "engine/core/game_enviroment/artist/animation.hpp"
 
 SonicResources::Textures loadTextures(ResourceStore &store,
                                       GameEnvironment &env) {

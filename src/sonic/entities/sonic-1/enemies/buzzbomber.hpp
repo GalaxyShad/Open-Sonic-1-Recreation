@@ -2,7 +2,7 @@
 #define SONIC_ENTITIES_SONIC_1_ENEMIES_BUZZBOMBER_HPP_
 
 #include "engine/core/game_enviroment/artist/Artist.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/animation.hpp"
 #include "sonic/Camera.h"
 #include "sonic/entities/Entity.h"
 #include "sonic/entities/general/Enemy.h"

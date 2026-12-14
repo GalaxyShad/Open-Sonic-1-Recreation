@@ -4,7 +4,7 @@
 
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/sprite.hpp"
 #include "ghz_bridge.hpp"
 
 class GimGHZ_BridgeController : public Entity

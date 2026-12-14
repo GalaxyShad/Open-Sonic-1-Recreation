@@ -1,7 +1,7 @@
 #pragma once
 
 #include "engine/core/Geometry.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/color.hpp"
 #include "sonic/terrain/new-terrain.hpp"
 #include "sonic/terrain/terrain-sensor.hpp"
 

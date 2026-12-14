@@ -4,7 +4,7 @@
 #include <memory>
 #include <vector>
 
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/texture.hpp"
 #include "sonic/entities/Entity.h"
 #include "engine/entity/entity-creator.hpp"
 #include "engine/entity/entity-placement.hpp"

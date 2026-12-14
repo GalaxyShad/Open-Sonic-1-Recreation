@@ -5,7 +5,8 @@
 
 #include "sonic/scenes/TitleScreen.h"
 #include "engine/core/game_enviroment/GameEnvironment.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/texture.hpp"
+#include "engine/core/game_enviroment/artist/vector2d.hpp"
 #include "engine/core/game_enviroment/artist/SpriteFont.h"
 #include "sonic/SonicResources.h"
 

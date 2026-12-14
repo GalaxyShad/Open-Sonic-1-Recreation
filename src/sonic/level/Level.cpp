@@ -2,7 +2,8 @@
 
 #include "LevelInformer.h"
 #include "engine/core/game_enviroment/ResourceStore.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/animation.hpp"
+#include "engine/core/game_enviroment/artist/color.hpp"
 #include "engine/core/game_enviroment/artist/SpriteFont.h"
 #include "engine/entity/entity-creator.hpp"
 #include "engine/game-loop-ticker.h"

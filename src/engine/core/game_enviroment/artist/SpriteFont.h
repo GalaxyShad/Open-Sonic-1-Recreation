@@ -1,7 +1,7 @@
 #ifndef OS1R_SPRITEFONT_H
 #define OS1R_SPRITEFONT_H
 
-#include "ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/sprite.hpp"
 
 #include <format>
 #include <unordered_map>

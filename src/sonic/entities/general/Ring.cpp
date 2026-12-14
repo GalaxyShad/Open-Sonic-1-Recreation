@@ -1,6 +1,6 @@
 #include "Ring.h"
 #include "engine/core/GameMath.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+
 #include "sonic/entities/Player.h"
 #include "Ring.h"
 #include "engine/entity/entity-pool.hpp"

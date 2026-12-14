@@ -1,7 +1,7 @@
 #pragma once
 #include "sonic/entities/Entity.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/animation.hpp"
 
 #define SPRING_ANIM_TIMER 15
 

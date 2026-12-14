@@ -4,7 +4,7 @@
 
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/sprite.hpp"
 
 class GimGHZ_SlpPlatformPart : public Entity {
     public: 

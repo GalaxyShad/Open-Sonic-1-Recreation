@@ -2,7 +2,7 @@
 #include "sonic/entities/Entity.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
 #include "engine/core/game_enviroment/artist/Artist.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/animation.hpp"
 #include "sonic/entities/Entity.h"
 #include "sonic/entities/Player.h"
 #include "Sfx.h"

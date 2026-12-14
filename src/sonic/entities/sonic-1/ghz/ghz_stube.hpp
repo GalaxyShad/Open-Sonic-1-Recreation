@@ -4,7 +4,7 @@
 
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+
 
 class GimGHZ_STube : public Entity
 {

@@ -1,7 +1,8 @@
 #ifndef OS1R_ARTIST_H
 #define OS1R_ARTIST_H
 
-#include "ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/color.hpp"
+#include "engine/core/game_enviroment/artist/sprite.hpp"
 #include "SpriteFont.h"
 #include <optional>
 

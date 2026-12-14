@@ -1,7 +1,7 @@
 #ifndef __CLIONPROJECTS_OPEN_SONIC_1_RECREATION_SRC_CORE_GAME_ENVIROMENT_ARTIST_ANIMATOR_H_
 #define __CLIONPROJECTS_OPEN_SONIC_1_RECREATION_SRC_CORE_GAME_ENVIROMENT_ARTIST_ANIMATOR_H_
 
-#include "ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/animation.hpp"
 
 namespace art {
 

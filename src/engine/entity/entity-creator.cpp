@@ -2,7 +2,7 @@
 #include "print"
 
 #include "engine/core/Geometry.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/animation.hpp"
 #include "sonic/entities/general/Monitor.h"
 #include "sonic/entities/general/Ring.h"
 #include "sonic/entities/general/Spring.h"

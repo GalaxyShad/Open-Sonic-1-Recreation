@@ -12,7 +12,7 @@
 #include "Entity.h"
 
 #include "engine/core/game_enviroment/artist/Animator.h"
-#include "engine/core/game_enviroment/artist/ArtistStructs.h"
+#include "engine/core/game_enviroment/artist/animation.hpp"
 #include "Entity.h"
 #include "engine/entity/entity-pool.hpp"
 #include "sonic/entities/general/Enemy.h"

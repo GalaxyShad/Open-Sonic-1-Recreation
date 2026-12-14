@@ -50,6 +50,8 @@ void EnCrab::d_update() {
     m_tick++;
 
     trnCollision();
+
+    vis_.sprite = animator_.getCurrentFrame();
 }
 
 void EnCrab::trnCollision() {

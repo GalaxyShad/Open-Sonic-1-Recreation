@@ -188,7 +188,8 @@ Entity* EntityCreatorSonic1::createEnemies(EntityPlacement eplc) {
         case (ObjectID_S1::S1_CRABMEAT): {
             auto& anim = store_.get<art::Animation>(store_.map<SonicResources>().animations.enemies.crabmeat);
             auto& animBullet = store_.get<art::Animation>(store_.map<SonicResources>().animations.bulletRed);
-            return new EnCrab(m_entityList.nextPos(position), artist_, anim, animExplosion, animBullet, m_entityList, m_terrain);
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = anim.frames[0]});
+            return new EnCrab(pos, vis, artist_, anim, animExplosion, animBullet, m_entityList, m_terrain);
         }
         
         case (ObjectID_S1::S1_BUZZ_BOMBER):  {

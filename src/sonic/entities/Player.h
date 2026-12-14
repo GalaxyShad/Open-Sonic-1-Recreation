@@ -130,7 +130,9 @@ public:
 
               {};
 
-    ENTITY_EXPOSE_HITBOX(m_hitbox)
+    EntityComponent<EntityHitBox> chitbox() override {
+        return {m_hitbox};
+    }
 
     void onHitboxCollision(Entity &entity) override;
 

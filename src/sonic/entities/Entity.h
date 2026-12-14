@@ -101,15 +101,7 @@ public:
     virtual EntityComponent<EntityHitBox> chitbox() {
         return EntityComponent<EntityHitBox>::Empty();
     }
-
-#define EXPOSE_TEMPLATE__(classname, methodname, propertyname)                 \
-    EntityComponent<classname> methodname() override {                         \
-        return EntityComponent<classname>(propertyname);                       \
-    }
-
-#define ENTITY_EXPOSE_HITBOX(propertyname)                                     \
-    EXPOSE_TEMPLATE__(EntityHitBox, chitbox, propertyname)
-
+    
     // Events
     virtual void onDestroy() { DO_NOTHING_BY_DEFAULT }
     virtual void onOutOfView() { DO_NOTHING_BY_DEFAULT }

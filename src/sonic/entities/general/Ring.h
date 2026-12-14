@@ -36,7 +36,9 @@ public:
                            v2f startPosition, art::Artist &artist, RingAnimations &anims, int count
                            , float direction = 0.f, float spaceBetween = 0.f);
 
-    ENTITY_EXPOSE_HITBOX(m_hitbox)
+    EntityComponent<EntityHitBox> chitbox() override {
+        return {m_hitbox};
+    }
 
     void init()   override;
     void d_update() override;

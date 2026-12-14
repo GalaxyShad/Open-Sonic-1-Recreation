@@ -129,8 +129,13 @@ Entity* EntityCreatorSonic1::createGeneral(EntityPlacement eplc) {
                 (flagHorizontal) 
                     ? (eplc.flipHorizontal) ? Spring::R_LEFT : Spring::R_RIGHT
                     : (eplc.flipVertical)   ? Spring::R_DOWN : Spring::R_UP;
+            
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(
+                position, 
+                {.sprite = animExpand.frames[0]}
+            );
 
-            return new Spring(m_entityList.nextPos(position), artist_, anims, !flagYellow, rotation);
+            return new Spring(pos, vis, artist_, anims, !flagYellow, rotation);
         }
 
         case (ObjectID_S1::S1_SPIKES): {

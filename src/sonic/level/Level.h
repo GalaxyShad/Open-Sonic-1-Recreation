@@ -4,6 +4,7 @@
 #include <memory>
 #include <vector>
 
+#include "engine/core/game_enviroment/artist/TextureLoader.h"
 #include "engine/core/game_enviroment/artist/texture.hpp"
 #include "sonic/entities/Entity.h"
 #include "engine/entity/entity-creator.hpp"
@@ -33,7 +34,7 @@
 #include "sonic/entities/Player.h"
 
 #include "sonic/Camera.h"
-#include "sonic/Bg.h"
+#include "sonic/terrain/terrain-drawer.hpp"
 #include "LevelInformer.h"
 
 #include "sonic/player/player-sensor.hpp"

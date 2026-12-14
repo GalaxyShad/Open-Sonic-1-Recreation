@@ -1,10 +1,10 @@
 #pragma once
 
+#include "sonic/entities/Entity.h"
+#include "sonic/terrain/terrain-drawer.hpp"
+
 #include <vector>
 
-#include "Camera.h"
-#include "sonic/entities/Entity.h"
-#include "terrain/terrain-drawer.hpp"
 
 struct BgLayer {
     int start;

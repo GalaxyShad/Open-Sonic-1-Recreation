@@ -1,9 +1,9 @@
 #ifndef TITLESCREEN_H
 #define TITLESCREEN_H
 
-#include "sonic/Bg.h"
 #include "sonic/Camera.h"
 #include "engine/core/game_enviroment/InputMgr.h"
+#include "engine/core/game_enviroment/artist/TextureLoader.h"
 #include "engine/core/game_enviroment/artist/sprite.hpp"
 #include <memory>
 

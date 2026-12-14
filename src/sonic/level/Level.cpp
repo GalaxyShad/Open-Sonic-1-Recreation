@@ -7,8 +7,8 @@
 #include "engine/core/game_enviroment/artist/SpriteFont.h"
 #include "engine/entity/entity-creator.hpp"
 #include "engine/game-loop-ticker.h"
-#include "sonic/Bg.h"
 #include "sonic/SonicResources.h"
+#include "sonic/entities/Bg.h"
 #include <format>
 #include <cstdio>
 

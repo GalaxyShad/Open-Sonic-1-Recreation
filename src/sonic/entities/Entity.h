@@ -2,6 +2,7 @@
 
 #include "engine/core/game_enviroment/artist/Artist.h"
 #include "engine/core/game_enviroment/artist/color.hpp"
+#include "sonic/entities/components/position.hpp"
 #include <list>
 #include <optional>
 #include <vector>
@@ -34,10 +35,10 @@ enum Types {
 
 class EntityHitBox {
 public:
-    EntityHitBox(v2f &position, v2i radius)
+    EntityHitBox(Position &position, v2i radius)
         : m_radius(radius), m_position(position) {}
 
-    v2f position() const { return m_position; }
+    v2f position() const { return {m_position.x, m_position.y}; }
     v2i radius() const { return m_radius; }
 
     float left() const { return m_position.x - (float)m_radius.x; }
@@ -51,7 +52,7 @@ public:
     }
 
 private:
-    v2f &m_position;
+    Position &m_position;
     v2i m_radius;
 };
 
@@ -81,10 +82,10 @@ public:
 
     // Deprecated
     virtual void d_reactingToOthers(std::list<Entity *> &entities) { return; }
-    void d_setPos(v2f pos) { this->dv_pos = pos; }
-    v2f d_getPos() { return dv_pos; }
+    void d_setPos(Position pos) { this->dv_pos = pos; }
+    v2f d_getPos() { return {dv_pos.x, dv_pos.y}; }
     void d_goToStartPos() { dv_pos = dv_startPos; }
-    v2f d_getStartPos() { return dv_startPos; }
+    v2f d_getStartPos() { return {dv_startPos.x, dv_startPos.y }; }
     void d_setHitBoxSize(v2f _size) { dv_hitBoxSize = _size; };
     v2f d_getHitBoxSize() { return dv_hitBoxSize; };
     bool d_entMeeting(Entity &ent, v2i meetSize);
@@ -108,8 +109,9 @@ protected:
     bool dv_platform = false;
     bool dv_platPushUp = true;
     bool dv_living = true;
-    v2f dv_pos;
-    v2f dv_startPos;
+
+    Position dv_pos;
+    Position dv_startPos;
     v2f dv_hitBoxSize = v2f(16, 16);
 };
 #undef NOTHING

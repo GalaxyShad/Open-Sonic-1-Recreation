@@ -8,6 +8,7 @@
 #include "Sfx.h"
 #include "engine/entity/entity-pool.hpp"
 #include "engine/game-loop-ticker.h"
+#include "sonic/entities/components/position.hpp"
 #include "sonic/terrain/new-terrain.hpp"
 #include "sonic/terrain/terrain-sensor.hpp"
 
@@ -20,7 +21,7 @@ struct RingAnimations {
 class Ring : public Entity {
 public:
     Ring(v2f pos, art::Artist &artist, RingAnimations &anims, EntityPool& entities, terrain::Terrain &trn, float xsp = 0, float ysp = 0)
-        : m_gndSensor(m_pos, terrain::SensorDirection::DOWN, trn, artist)
+        : m_gndSensor(pos, terrain::SensorDirection::DOWN, trn, artist)
         , m_entities(entities)
         , m_spd(xsp, ysp)
         , m_pos(pos)
@@ -49,7 +50,7 @@ public:
     bool isBounce() { return m_bouncing; }
 
     void onDestroy() override {
-        m_entities.create(new SingleAnimationEffect(m_pos, artist_, anims_.animStars, m_entities));
+        m_entities.create(new SingleAnimationEffect({m_pos.x, m_pos.y}, artist_, anims_.animStars, m_entities));
     }
 
     void onOutOfView() override {
@@ -64,7 +65,7 @@ private:
     art::Animator animator_;
     RingAnimations anims_;
     bool            m_bouncing = false;
-    v2f             m_pos;
+    Position        m_pos;
     v2f             m_spd = v2f(0, 0);
     EntityHitBox    m_hitbox = EntityHitBox(m_pos, v2i(6, 6));
     terrain::Sensor m_gndSensor;

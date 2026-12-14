@@ -4,6 +4,7 @@
 #include "engine/core/game_enviroment/InputMgr.h"
 #include "player-collider.hpp"
 #include "player-state-base.hpp"
+#include "sonic/entities/components/position.hpp"
 #include <assert.h>
 #include <cstddef>
 #include <functional>
@@ -21,7 +22,7 @@ enum class PlayerStateID {
 };
 
 struct PlayerStateProps {
-    v2f&  pos;
+    Position&  pos;
     v2f&  spd; 
     float& gsp;
     IInputMgr& input;

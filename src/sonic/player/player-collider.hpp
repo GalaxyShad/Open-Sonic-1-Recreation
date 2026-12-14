@@ -2,6 +2,7 @@
 #define PLAYER_COLLIDER_HPP
 
 #include "engine/core/GameMath.h"
+#include "sonic/entities/components/position.hpp"
 #include "sonic/terrain/new-terrain.hpp"
 #include "player-sensor.hpp"
 #include "sonic/terrain/terrain-sensor.hpp"
@@ -9,22 +10,22 @@
 
 class PlayerCollider {
 public:
-    PlayerCollider(v2f& playerPosition, v2f& playerSpeed, float& playerGsp, terrain::Terrain& terrain, art::Artist &artist) 
+    PlayerCollider(Position& playerPosition, v2f& playerSpeed, float& playerGsp, terrain::Terrain& terrain, art::Artist &artist) 
         : m_playerPosition(playerPosition)
         , m_playerSpeed(playerSpeed)
         , m_playerGroundSpeed(playerGsp)
-        , m_sensor(playerPosition, v2i(9, 20), v2i(10, 0), terrain, artist)
+        , m_sensor({playerPosition.x, playerPosition.y}, v2i(9, 20), v2i(10, 0), terrain, artist)
     {}
 
     void update() {
         if (m_grounded) groundedSensorActivation();
         else            airboneSensorActivation();
 
-        m_sensor.setPosition(m_playerPosition);
+        m_sensor.setPosition({m_playerPosition.x, m_playerPosition.y});
 
         collideWalls();
 
-        m_sensor.setPosition(m_playerPosition);
+        m_sensor.setPosition({m_playerPosition.x, m_playerPosition.y});
 
         if (m_grounded) collideGround();
         else            collideGroundAirbone();
@@ -73,7 +74,7 @@ public:
     }
 
 private: 
-    v2f&  m_playerPosition;
+    Position&  m_playerPosition;
     v2f&  m_playerSpeed;
     float& m_playerGroundSpeed;
 

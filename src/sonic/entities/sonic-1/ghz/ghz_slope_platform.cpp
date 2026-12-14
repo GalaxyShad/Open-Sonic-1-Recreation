@@ -13,7 +13,7 @@ void GimGHZ_SlpPlatform::d_update() {
             deathTimer--;
         } else {
             dv_living = false;
-            v2f _p = dv_pos;
+            v2f _p = d_getPos();
 
             if (!isLeft) {
                 // _p.x -= 48; _p.y -= 56;

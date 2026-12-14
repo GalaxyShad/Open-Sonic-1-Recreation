@@ -1,4 +1,5 @@
 #include "buzzbomber.hpp"
+#include "sonic/entities/components/position.hpp"
 #include "sonic/entities/sonic-1/enemies/bullet.hpp"
 
 void EnBuzz::init() {
@@ -77,20 +78,20 @@ void EnBuzz::d_reactingToOthers(std::list<Entity *> &entities) {
 }
 
 void EnBuzz::draw(Camera &cam) {
-    v2f bPos = dv_pos;
+    Position bPos = dv_pos;
     if(idleTimer>0){
         bPos.x-=5 * (1-2*faceRight);
         bPos.y+=7;
     }
-    v2f wPos;
+    Position wPos;
     if (int(animator_.getCurrentFrameIndex()) == 118){
         wPos = v2f(dv_pos.x + 2 * (1-2*faceRight), dv_pos.y - 12);
     }
     else{
         wPos = v2f(dv_pos.x - 4 * (1-2*faceRight), dv_pos.y - 9);
     }
-    v2f tPos = v2f(dv_pos.x + 16 * (1-2*faceRight), dv_pos.y+6);
-    v2f fPos = v2f(dv_pos.x - 22 * (1-2*faceRight),  dv_pos.y+29);
+    Position tPos = v2f(dv_pos.x + 16 * (1-2*faceRight), dv_pos.y+6);
+    Position fPos = v2f(dv_pos.x - 22 * (1-2*faceRight),  dv_pos.y+29);
     
     
 

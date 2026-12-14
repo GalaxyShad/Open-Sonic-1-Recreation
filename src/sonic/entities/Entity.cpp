@@ -1,4 +1,5 @@
 #include "Entity.h"
+#include "sonic/entities/components/position.hpp"
 
 Entity::Entity(v2f _pos)
 {

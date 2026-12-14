@@ -1,6 +1,8 @@
 #pragma once
 
-#include "engine/core/Audio.h"
+#include "engine/core/game_enviroment/ResourceStore.h"
+#include "engine/core/game_enviroment/dj/Dj.h"
+#include "sonic/SonicResources.h"
 #include "engine/core/GameMath.h"
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/InputMgr.h"
@@ -102,29 +104,29 @@ struct PlayerAnimations {
 class Player : public Entity {
 public:
     Player(v2f _pos, art::Artist &artist, PlayerAnimations &anims, std::list<Entity *> &entities, EntityPool &entityPool,
-           Camera &cam, terrain::Terrain &_trn, IInputMgr &input, Audio &audio,
+           Camera &cam, terrain::Terrain &_trn, IInputMgr &input, dj::Dj &dj,
            int &rings, int &score, ResourceStore &store)
-        : Entity(_pos), anims_(anims), animator_(anims.die), m_entityPool(entityPool), input(input), audio(audio),
+        : Entity(_pos), anims_(anims), animator_(anims.die), m_entityPool(entityPool), input(input), dj_(dj),
           rings(rings), score(score), m_collider(dv_pos, spd, gsp, _trn, artist),
           m_stateMachine(m_props), cam(cam), entities(entities), store_(store), artist_(artist),
 
-          sndSpring_(audio.store().get<dj::Sound>(
-              audio.store().map<SonicResources>().sounds.spring)),
-          sndDestroy_(audio.store().get<dj::Sound>(
-              audio.store().map<SonicResources>().sounds.breaking)),
-          sndRing_(audio.store().get<dj::Sound>(
-              audio.store().map<SonicResources>().sounds.ring)),
-          sndShield_(audio.store().get<dj::Sound>(
-              audio.store().map<SonicResources>().sounds.player.shield)),
-          sndRoll_(audio.store().get<dj::Sound>(
-              audio.store().map<SonicResources>().sounds.player.roll)),
-          sndSkid_(audio.store().get<dj::Sound>(
-              audio.store().map<SonicResources>().sounds.player.skid)),
-          sndJump_(audio.store().get<dj::Sound>(
-              audio.store().map<SonicResources>().sounds.player.jump)),
+          sndSpring_(store.get<dj::Sound>(
+              store.map<SonicResources>().sounds.spring)),
+          sndDestroy_(store.get<dj::Sound>(
+              store.map<SonicResources>().sounds.breaking)),
+          sndRing_(store.get<dj::Sound>(
+              store.map<SonicResources>().sounds.ring)),
+          sndShield_(store.get<dj::Sound>(
+              store.map<SonicResources>().sounds.player.shield)),
+          sndRoll_(store.get<dj::Sound>(
+              store.map<SonicResources>().sounds.player.roll)),
+          sndSkid_(store.get<dj::Sound>(
+              store.map<SonicResources>().sounds.player.skid)),
+          sndJump_(store.get<dj::Sound>(
+              store.map<SonicResources>().sounds.player.jump)),
 
-          sndRingLoss_(audio.store().get<dj::Sound>(
-              audio.store().map<SonicResources>().sounds.ringLoss))
+          sndRingLoss_(store.get<dj::Sound>(
+              store.map<SonicResources>().sounds.ringLoss))
 
               {};
 
@@ -172,7 +174,7 @@ private:
 
     Camera &cam;
     IInputMgr &input;
-    Audio &audio;
+    dj::Dj &dj_;
 
     v2f spd = v2f(0.f, 0.f);
 
@@ -222,7 +224,7 @@ private:
     bool isDebugPressed = false;
 
     PlayerStateProps m_props{dv_pos, spd,     gsp,        input,
-                             audio, m_collider, m_stateMachine};
+dj_, m_collider, m_stateMachine};
 
     // === functions === //
     void gameplay();

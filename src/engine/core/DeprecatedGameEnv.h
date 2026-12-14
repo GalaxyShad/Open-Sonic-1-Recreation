@@ -1,10 +1,10 @@
 #ifndef OS1R_DEPRECATEDGAMEENV_H
 #define OS1R_DEPRECATEDGAMEENV_H
 
-#include "Audio.h"
+#include "game_enviroment/dj/Dj.h"
 
 struct DeprecatedGameEnvironment {
-    Audio& audio;
+    dj::Dj& dj_;
 };
 
 #endif // OS1R_DEPRECATEDGAMEENV_H

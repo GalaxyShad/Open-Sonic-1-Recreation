@@ -31,7 +31,7 @@
 void Player::onHitboxCollision(Entity &entity) {
     if (entity.type() == EntityTypeID::RING) {
         rings++;
-        audio.dj().playSound(sndRing_);
+        dj_.playSound(sndRing_);
         m_entityPool.destroy(entity);
     }
 }
@@ -594,7 +594,7 @@ void Player::getHit(std::list<Entity *> &entities) {
         }
         rings = 0;
 
-        audio.dj().playSound(sndRingLoss_);
+        dj_.playSound(sndRingLoss_);
     } else {
         m_stateMachine.changeTo(PlayerStateID::DIE);
     }
@@ -623,7 +623,7 @@ void Player::collisionSpring(Spring &spring, std::list<Entity *> &entities,
 
         spd.y = -(spring.isRed() ? 16 : 10);
         spring.doAnim();
-        audio.dj().playSound(sndSpring_);
+        dj_.playSound(sndSpring_);
         break;
     case Spring::R_DOWN:
         if (!d_collisionTop(spring, 2))
@@ -633,7 +633,7 @@ void Player::collisionSpring(Spring &spring, std::list<Entity *> &entities,
 
         spd.y = +(spring.isRed() ? 16 : 10);
         spring.doAnim();
-        audio.dj().playSound(sndSpring_);
+        dj_.playSound(sndSpring_);
         break;
     case Spring::R_LEFT:
         if (!d_collisionRight(spring) || spd.x <= 0)
@@ -641,7 +641,7 @@ void Player::collisionSpring(Spring &spring, std::list<Entity *> &entities,
         spd.x = -(spring.isRed() ? 16 : 10);
         gsp = -(spring.isRed() ? 16 : 10);
         spring.doAnim();
-        audio.dj().playSound(sndSpring_);
+        dj_.playSound(sndSpring_);
         break;
     case Spring::R_RIGHT:
         if (!d_collisionLeft(spring) || spd.x >= 0)
@@ -649,7 +649,7 @@ void Player::collisionSpring(Spring &spring, std::list<Entity *> &entities,
         spd.x = (spring.isRed() ? 16 : 10);
         gsp = (spring.isRed() ? 16 : 10);
         spring.doAnim();
-        audio.dj().playSound(sndSpring_);
+        dj_.playSound(sndSpring_);
         break;
     }
 }
@@ -707,7 +707,7 @@ void Player::collisionEnemy(Enemy &enemy, std::list<Entity *> &entities,
                 break;
             }
 
-            audio.dj().playSound(sndDestroy_);
+            dj_.playSound(sndDestroy_);
         } else {
             getHit(entities);
         }
@@ -726,11 +726,11 @@ void Player::collisionMonitor(Monitor &monitor, std::list<Entity *> &entities,
 
         switch (monitor.getItem()) {
         case Monitor::M_RINGS:
-            audio.dj().playSound(sndRing_);
+            dj_.playSound(sndRing_);
             rings += 10;
             break;
         case Monitor::M_SHIELD:
-            audio.dj().playSound(sndShield_);
+            dj_.playSound(sndShield_);
             break;
         case Monitor::M_INVINCIBILITY:
             break;
@@ -754,7 +754,7 @@ void Player::collisionMonitor(Monitor &monitor, std::list<Entity *> &entities,
 
         monitor.d_destroy();
 
-        audio.dj().playSound(sndDestroy_);
+        dj_.playSound(sndDestroy_);
     }
 }
 
@@ -795,7 +795,7 @@ void Player::collisionSlope(GimGHZ_SlpPlatform &slope,
         }
 
         if (!slope.d_isLiving()) {
-            audio.dj().playSound(sndDestroy_);
+            dj_.playSound(sndDestroy_);
         }
     }
 }
@@ -832,6 +832,6 @@ void Player::collisionSTube(GimGHZ_STube &stube, std::list<Entity *> &entities,
         }
 
         if (m_stateMachine.currentId() != PlayerStateID::ROLL)
-            audio.dj().playSound(sndRoll_);
+            dj_.playSound(sndRoll_);
     }
 }

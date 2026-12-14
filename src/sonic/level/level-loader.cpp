@@ -30,7 +30,7 @@ Level* LevelLoader::loadFromSonic1(ZoneSonic1 zone, int act) {
 
     return new Level(
         *m_terrain, m_entityPlacementList, GameType::SONIC_1, 
-        m_input, m_audio, 
+        m_input, m_dj, 
       
         m_playerStartPosition, *m_storeTiles.get(),
         std::move(tex), store_, artist_, loader_, LevelMeta {
@@ -85,7 +85,7 @@ Level* LevelLoader::loadFromSonic3K(ZoneSonic3K zone, int act) {
 
     return new Level(
         *m_terrain, m_entityPlacementList, GameType::SONIC_3K, 
-        m_input, m_audio, 
+        m_input, m_dj, 
      
         m_playerStartPosition, *m_storeTiles.get(),
         std::move(tex), store_, artist_, loader_, LevelMeta {

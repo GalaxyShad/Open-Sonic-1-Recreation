@@ -1,7 +1,6 @@
 #pragma once
 
 #include "sonic/Camera.h"
-#include "engine/core/Audio.h"
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/ResourceStore.h"
 #include "engine/core/game_enviroment/artist/ArtistStructs.h"

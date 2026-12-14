@@ -23,7 +23,7 @@ public:
         m_player.spd.x -= m_jumpHeight * -HexAngle::sin(angle);
         m_player.spd.y -= m_jumpHeight * HexAngle::cos(angle);
 
-        m_player.audio.dj().playSound(sndJump_);
+        m_player.dj_.playSound(sndJump_);
     }
 
     void onUpdate() override {
@@ -59,7 +59,7 @@ public:
         m_player.spd.y = -7;
 
         m_player.colliderTerrain.forceToAir();
-        m_player.audio.dj().playSound(sndHurt_);
+        m_player.dj_.playSound(sndHurt_);
     }
 
     void onUpdate() override {
@@ -87,7 +87,7 @@ public:
     PlayerStateSkid(PlayerStateProps &player, PlayerStateSkidAnimations &anims, art::Animator &animator, dj::Sound &sndSkid) : m_player(player), anims_(anims), animator_(animator), sndSkid_(sndSkid) {}
 
     void onInit() override {
-        m_player.audio.dj().playSound(sndSkid_);
+        m_player.dj_.playSound(sndSkid_);
     }
 
     void onUpdate() override {
@@ -127,7 +127,7 @@ public:
     void onInit() override {
         m_timer = 45;
         m_player.pos.y += 5;
-        m_player.audio.dj().playSound(sndRoll_);
+        m_player.dj_.playSound(sndRoll_);
     }
 
     void onUpdate() override {
@@ -170,7 +170,7 @@ public:
     PlayerStateRoll(PlayerStateProps &player, PlayerStateRollAnimations &anims, art::Animator &animator, dj::Sound &sndRoll) : m_player(player), anims_(anims), animator_(animator), sndRoll_(sndRoll) {}
 
     void onInit() override {
-        m_player.audio.dj().playSound(sndRoll_);
+        m_player.dj_.playSound(sndRoll_);
     }
 
     void onUpdate() override {
@@ -204,7 +204,7 @@ public:
         animator_.changeTo(anims_.hurt);
         animator_.setSpeed(0);
 
-        m_player.audio.dj().playSound(sndHurt_);
+        m_player.dj_.playSound(sndHurt_);
 
         m_player.spd.y = -4;
         m_player.spd.x = 2 * -gmath::sign(m_player.spd.x);

@@ -1,5 +1,8 @@
 #include "resource_loader.hpp"
 
+#include "sonic/AudioMappings.h"
+#include "sonic/SonicResources.h"
+
 SonicResources::Textures loadTextures(ResourceStore &store,
                                       GameEnvironment &env,
                                       DeprecatedGameEnvironment &deprEnv) {

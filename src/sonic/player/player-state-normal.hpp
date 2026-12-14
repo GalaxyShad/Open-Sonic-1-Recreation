@@ -39,9 +39,8 @@ public:
                 m_player.gsp < 0 && m_player.input.isKeyRight()) {
                 m_player.stateMachine.changeTo(PlayerStateID::SKID);
 
-                auto &store = m_player.audio.store();
 
-                m_player.audio.dj().playSound(sndSkid_);
+                m_player.dj_.playSound(sndSkid_);
             }
         }
 

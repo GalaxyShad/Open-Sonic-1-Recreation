@@ -1,6 +1,5 @@
 #pragma once
 
-#include "engine/core/Audio.h"
 #include "engine/core/GameMath.h"
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/InputMgr.h"
@@ -46,7 +45,6 @@ private:
 private:
     GameEnvironment &env_;
 
-    Audio deprAudio_;
     DeprecatedGameEnvironment deprEnv_;
 
     entity_v3::EntityPoolEventLoop entityPoolEventLoop_;

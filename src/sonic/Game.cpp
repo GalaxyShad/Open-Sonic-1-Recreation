@@ -37,10 +37,8 @@ int Game::RunGameWithSfmlBackend(const LoadResourcesFunction &loadResFun) {
 Game::Game(GameEnvironment &env, SfmlArtist &sfmlArtist,
            const LoadResourcesFunction &loadResourcesFun)
     : sceneDirector_(entityPoolEventLoop_.pool(), sceneCtxs_),
-      deprAudio_(env.dj(), store_),
       artist_(sfmlArtist),
-      deprEnv_(
-          DeprecatedGameEnvironment{.audio = deprAudio_}),
+      deprEnv_(DeprecatedGameEnvironment{.dj_ = env.dj()}),
       env_(env), entityPoolEventLoop_(entCtxs_) {
     env.init();
 

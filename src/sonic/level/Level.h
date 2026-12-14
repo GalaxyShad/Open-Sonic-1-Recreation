@@ -64,7 +64,7 @@ public:
         std::vector<EntityPlacement>& entities,
         GameType gameType,
         IInputMgr& input, 
-        Audio& audio,
+        dj::Dj& dj,
         v2f playerStartPosition,
         terrain::Store<terrain::Tile>& storeTile,
         std::unique_ptr<art::Texture> texBlocks,
@@ -76,7 +76,7 @@ public:
         : m_terrain(terrain)
         , m_entityPool(cam)
         , m_input(input)
-        , m_audio(audio) 
+        , m_dj(dj) 
         , m_gameType(gameType)
         , m_playerStartPosition(playerStartPosition)
         , m_terrainDrawer(cam, m_terrain.getChunkStore(), m_terrain.getLayout(), 255, storeTile, std::move(texBlocks), artist, loader)
@@ -112,7 +112,7 @@ private:
     GameType    m_gameType;
 
     IInputMgr&  m_input;
-    Audio&      m_audio;
+    dj::Dj&     m_dj;
 
     v2f m_playerStartPosition;
 

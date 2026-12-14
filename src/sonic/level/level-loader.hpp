@@ -16,12 +16,12 @@ class LevelLoader {
 public:
     LevelLoader(
         IInputMgr& input,
-        Audio& audio,
+        dj::Dj& dj,
         ResourceStore &store,
         art::Artist &artist,
         resource_store::TextureLoader &loader
     )
-        : m_audio(audio)
+        : m_dj(dj)
         , m_input(input)
         , store_(store)
         , artist_(artist)
@@ -34,7 +34,7 @@ public:
 
 private:
     IInputMgr&  m_input;
-    Audio&      m_audio;
+    dj::Dj&     m_dj;
 
     terrain::Terrain*                               m_terrain       = nullptr;
     std::unique_ptr<terrain::Store<terrain::Tile>>  m_storeTiles;

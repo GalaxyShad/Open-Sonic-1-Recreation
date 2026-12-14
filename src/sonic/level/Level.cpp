@@ -60,7 +60,7 @@ void Level::create() {
     // auto &animStore = st.map<SonicResources>().animations.sonic;
     m_entityPool.create(new Player(
         m_playerStartPosition, artist_, animsSonic, m_entityPool.legacy_rawPool(), m_entityPool, cam,
-        m_terrain, m_input, m_audio, rings, score, store_));
+        m_terrain, m_input, m_dj, rings, score, store_));
 
     // Create camera
     auto screenSize = Size(427, 240);
@@ -137,8 +137,8 @@ void Level::createZoneSpecific() {
     // S Tubes
     if (meta_.shortZoneName == "GHZ") {
 
-        m_audio.dj().playMusic(m_audio.store().get<dj::Music>(
-            m_audio.store().map<SonicResources>().music.greenHillZone));
+        m_dj.playMusic(store_.get<dj::Music>(
+            store_.map<SonicResources>().music.greenHillZone));
 
         auto &layout = m_terrain.getLayout();
 

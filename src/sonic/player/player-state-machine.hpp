@@ -25,7 +25,7 @@ struct PlayerStateProps {
     v2f&  spd; 
     float& gsp;
     IInputMgr& input;
-    Audio& audio;
+    dj::Dj& dj_;
 
     PlayerCollider& colliderTerrain;
     class PlayerStateMachine& stateMachine;

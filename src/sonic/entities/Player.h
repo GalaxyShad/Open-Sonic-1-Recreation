@@ -14,7 +14,7 @@
 #include "sonic/entities/general/LayerSwitcher.h"
 #include "sonic/entities/general/Spikes.h"
 #include "sonic/entities/general/Spring.h"
-#include "sonic/entities/sonic-1/ghz/GimmicksGHZ.h"
+#include "sonic/entities/sonic-1/ghz/_index.hpp"
 #include "sonic/terrain/new-terrain.hpp"
 #include "sonic/player/player-collider.hpp"
 #include "sonic/player/player-state-base.hpp"

@@ -10,7 +10,7 @@
 #include "sonic/entities/sonic-1/enemies/chopper.hpp"
 #include "sonic/entities/sonic-1/enemies/crabmeat.hpp"
 #include "sonic/entities/sonic-1/enemies/motobug.hpp"
-#include "sonic/entities/sonic-1/ghz/GimmicksGHZ.h"
+#include "sonic/entities/sonic-1/ghz/_index.hpp"
 #include "sonic/SonicResources.h"
 #include <cstdio>
 

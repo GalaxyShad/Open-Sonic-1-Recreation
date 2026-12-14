@@ -5,17 +5,27 @@
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
 #include "engine/core/game_enviroment/artist/sprite.hpp"
+#include "sonic/entities/components/visuals.hpp"
 
 class GimGHZ_Bridge : public Entity
 {   
     public: GimGHZ_Bridge();
-        GimGHZ_Bridge(Position& _pos, art::Artist &artist, art::Sprite &spr) : Entity(_pos), spr_(spr), artist_(artist) {}
+        GimGHZ_Bridge(
+            Position& _pos,
+            Visuals& vis, 
+            art::Artist &artist,
+            art::Sprite &spr
+        )
+            : Entity(_pos)
+            , spr_(spr)
+            , artist_(artist)
+            , vis_(vis)
+        {}
         bool isActive() { return active; }
         void setActive(bool _active) { active = _active;}
         void init();
-        void draw(Camera &cam) override {
-            artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
-                                                   .y = dv_pos.y - cam.getPos().y});
+        void d_update(){
+            vis_.sprite = spr_;
         }
         float getY();
 
@@ -30,4 +40,5 @@ class GimGHZ_Bridge : public Entity
         art::Artist &artist_;
         art::Sprite spr_;
         bool active = false;
+        Visuals& vis_;
 };

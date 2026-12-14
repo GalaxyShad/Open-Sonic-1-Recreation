@@ -6,7 +6,8 @@ GimGHZ_BridgeController::GimGHZ_BridgeController(Position& _pos, art::Artist &ar
     segmentsCount = count;
     segments = new GimGHZ_Bridge*[count];
 	for(int i = -count / 2; i < count / 2; i++) {
-        GimGHZ_Bridge* segment = new GimGHZ_Bridge(pool.nextPos(v2f(_pos.x + i * 16, _pos.y)), artist, spr_);
+        auto [pos, vis] = pool.getWorld().archPosVis_.next(v2f(_pos.x + i * 16, _pos.y), {.sprite = spr_});
+        GimGHZ_Bridge* segment = new GimGHZ_Bridge(pos, vis, artist, spr_);
         
         if (i < 0)
             segment->maxDepression = ((count / 2) + i + 1) * 2;

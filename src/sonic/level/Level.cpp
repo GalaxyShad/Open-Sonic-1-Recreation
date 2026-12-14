@@ -8,7 +8,7 @@
 #include "engine/entity/entity-creator.hpp"
 #include "engine/game-loop-ticker.h"
 #include "sonic/SonicResources.h"
-#include "sonic/entities/Bg.h"
+#include "sonic/entities/background.hpp"
 #include <format>
 #include <cstdio>
 
@@ -102,7 +102,7 @@ auto fromMDColor(uint16_t mdcolor) {
 }
 
 void Level::createZoneSpecific() {
-    Bg bg(m_terrainDrawer);
+    Background bg(m_terrainDrawer);
 
     if (meta_.shortZoneName == "GHZ") {
         artist_.setBackgroundColor(fromMDColor(0x08E0));
@@ -162,7 +162,7 @@ void Level::createZoneSpecific() {
             }
     }
 
-    m_entityPool.create(new Bg(bg));
+    m_entityPool.create(new Background(bg));
 }
 
 void Level::update() {

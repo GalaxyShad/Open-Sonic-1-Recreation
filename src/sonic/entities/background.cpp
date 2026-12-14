@@ -1,29 +1,29 @@
-#include "Bg.h"
+#include "background.hpp"
 
-void Bg::create(uint8_t _from, uint8_t _len) { 
+void Background::create(uint8_t _from, uint8_t _len) { 
     chunkFrom = _from+1; 
     chunkLen = _len; 
     chunkCur = chunkFrom;
 };
 
-void Bg::draw(Camera& cam) {
+void Background::draw(Camera& cam) {
     tick++;
     for (int i = 0; i < layers.size(); i++)
         drawLayer(i, cam);
 }
 
-void Bg::addLayer(int start, int end, float scrollRatio, float spd) {
+void Background::addLayer(int start, int end, float scrollRatio, float spd) {
     if (start < 0 || end < 0)
         return;
 
-    layers.push_back(BgLayer(start, end, scrollRatio, spd));
+    layers.push_back(BackgroundLayer(start, end, scrollRatio, spd));
 }
 
-void Bg::drawLayer(int layerInd, Camera& cam) {
+void Background::drawLayer(int layerInd, Camera& cam) {
     if (layerInd < 0)
         return;
 
-    BgLayer& layer = layers[layerInd];
+    BackgroundLayer& layer = layers[layerInd];
 
     float cx = cam.getPos().x;
     float cy = cam.getPos().y;

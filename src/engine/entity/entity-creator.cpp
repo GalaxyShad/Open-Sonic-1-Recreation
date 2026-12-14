@@ -264,7 +264,8 @@ Entity* EntityCreatorSonic1::createOther(EntityPlacement eplc) {
 
         case (ObjectID_S1::S1_ZONE_SCENERY_OBJECT):{
             auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.bridgeColumn);
-            return new GimGhz_BridgeColumn(m_entityList.nextPos(position), artist_, spr, (bool)eplc.flipHorizontal);
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+            return new GimGhz_BridgeColumn(pos, vis, artist_, spr, (bool)eplc.flipHorizontal);
         }
 
         case (ObjectID_S1::S1_GHZ_PURPLE_ROCK):{

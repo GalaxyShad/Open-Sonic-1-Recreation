@@ -8,15 +8,27 @@
 
 class GimGhz_BridgeColumn : public Entity {
     public:
-        GimGhz_BridgeColumn(Position& _pos, art::Artist &artist, art::Sprite &spr, bool flip) : 
-            Entity(_pos), spr_(spr), flip(flip), artist_(artist) { }
+        GimGhz_BridgeColumn(
+            Position& _pos,
+            Visuals& vis, 
+            art::Artist &artist,
+            art::Sprite &spr,
+            bool flip
+        )
+            : Entity(_pos)
+            , spr_(spr)
+            , flip(flip)
+            , artist_(artist)
+            , vis_(vis)
+        {}
         void init() {}
-        void draw(Camera &cam) override {
-            artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
-                                                   .y = dv_pos.y - cam.getPos().y}, {.flipHorizontal=flip});
+        void d_update(){
+            vis_.sprite = spr_;
+            vis_.flip.x = flip;
         }
     private:
         art::Artist &artist_;
         art::Sprite spr_;
         bool flip = false;
+        Visuals& vis_;
 };

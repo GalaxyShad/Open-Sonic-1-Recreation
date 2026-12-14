@@ -4,25 +4,32 @@
 #include "engine/core/game_enviroment/artist/Artist.h"
 #include "sonic/entities/Entity.h"
 #include "sonic/entities/general/Enemy.h"
+#include "sonic/entities/components/visuals.hpp"
 
 class EnChopper : public Enemy {
 public:
-    EnChopper(Position& _pos, art::Artist &artist, art::Animation &anim, art::Animation &animExplosion)
-        : Enemy(_pos), artist_(artist), animExplosion_(animExplosion), animator_(anim) {}
+    EnChopper(
+        Position& _pos,
+        Visuals& vis, 
+        art::Artist &artist,
+        art::Animation &anim,
+        art::Animation &animExplosion
+    )
+        : Enemy(_pos)
+        , artist_(artist)
+        , animExplosion_(animExplosion)
+        , animator_(anim)
+        , vis_(vis)
+    {}
     void init();
     void d_update();
-    void draw(Camera &cam) override {
-        auto &spr = animator_.getCurrentFrame();
-        artist_.drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
-                                               .y = dv_pos.y - cam.getPos().y});
-    }
-
 
     uint8_t d_getType() override { return TYPE_ENEMY; }
 private:
     art::Artist &artist_;
     art::Animation &animExplosion_;
     art::Animator animator_;
+    Visuals& vis_;
     float ysp = 0;
 };
 

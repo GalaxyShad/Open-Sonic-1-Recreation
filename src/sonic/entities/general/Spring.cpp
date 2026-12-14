@@ -2,8 +2,6 @@
 
 void Spring::init()
 {
-    dv_solid = true;
-
 	if (rot == R_UP || rot == R_DOWN)
 		dv_hitBoxSize = v2f(28, 16);
 	else {

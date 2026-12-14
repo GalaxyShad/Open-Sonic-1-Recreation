@@ -20,7 +20,10 @@ class GimGHZ_Wall : public Entity
                                                     .y = dv_pos.y - cam.getPos().y});
         }
 
+        bool d_isSolid() override { return dv_solid; }
+
     private:
         art::Artist &artist_;
         art::Sprite spr_;
+        bool dv_solid;
 };

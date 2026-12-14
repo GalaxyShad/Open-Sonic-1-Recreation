@@ -25,6 +25,8 @@ class Spring : public Entity
 		Rotation getRotation() { return rot; }
 
 		uint8_t d_getType() override { return TYPE_SPRING; }
+
+		bool d_isSolid() override { return true; }
 	private:
 		art::Artist &artist_;
 		art::Animator animator_;

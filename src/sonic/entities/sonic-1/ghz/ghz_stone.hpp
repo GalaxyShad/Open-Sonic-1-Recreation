@@ -15,6 +15,8 @@ class GimGHZ_Stone : public Entity
                                                    .y = dv_pos.y - cam.getPos().y});
         }
         uint8_t d_getType() override { return TYPE_UNKNOWN; }
+
+        bool d_isSolid() override { return true; }
     private:
         art::Artist &artist_;
         art::Sprite spr_;

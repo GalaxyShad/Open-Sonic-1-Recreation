@@ -287,15 +287,18 @@ Entity* EntityCreatorSonic1::createOther(EntityPlacement eplc) {
             switch (eplc.additionalArgs & 0x0F) {
                 case 0x0:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.wallLeftWithShadow);
-                    return new GimGHZ_Wall(m_entityList.nextPos(position), artist_, spr, eplc.additionalArgs & 0xF0);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Wall(pos, vis, artist_, spr, eplc.additionalArgs & 0xF0);
                 }
                 case 0x1:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.wallLeft);
-                    return new GimGHZ_Wall(m_entityList.nextPos(position), artist_, spr, eplc.additionalArgs & 0xF0);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Wall(pos, vis, artist_, spr, eplc.additionalArgs & 0xF0);
                 }
                 case 0x2:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.wallRight);
-                    return new GimGHZ_Wall(m_entityList.nextPos(position), artist_, spr, eplc.additionalArgs & 0xF0);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Wall(pos, vis, artist_, spr, eplc.additionalArgs & 0xF0);
                 }
             }
         }

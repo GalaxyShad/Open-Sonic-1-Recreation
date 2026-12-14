@@ -141,7 +141,8 @@ Entity* EntityCreatorSonic1::createGeneral(EntityPlacement eplc) {
         case (ObjectID_S1::S1_SPIKES): {
             // if ((eplc.additionalArgs & 0b00010000) == 0)
             auto& anim = store_.get<art::Animation>(store_.map<SonicResources>().animations.spikes);
-            return new Spikes(m_entityList.nextPos(position), artist_, anim, eplc.additionalArgs, m_entityList);
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = anim.frames[0]});
+            return new Spikes(pos, vis, artist_, anim, eplc.additionalArgs, m_entityList);
         }
 
         // case (ObjectID_S1::S1_EGG_PRISON):{

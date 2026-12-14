@@ -3,11 +3,25 @@
 
 #include "sonic/entities/general/Enemy.h"
 #include "sonic/terrain/terrain-sensor.hpp"
+#include "sonic/entities/components/visuals.hpp"
 
 class EnMotobug : public Enemy {
 public:
-    EnMotobug(Position& pos, art::Artist &artist, art::Animation &anim, art::Animation &animExplosion, terrain::Terrain &terrain)
-        : Enemy(pos), artist_(artist), animExplosion_(animExplosion), animator_(anim), m_sensor({pos.x, pos.y}, terrain::SensorDirection::DOWN, terrain, artist) {}
+    EnMotobug(
+        Position& pos,
+        Visuals& vis, 
+        art::Artist &artist,
+        art::Animation &anim,
+        art::Animation &animExplosion,
+        terrain::Terrain &terrain
+    )
+        : Enemy(pos)
+        , artist_(artist)
+        , animExplosion_(animExplosion)
+        , animator_(anim)
+        , m_sensor({pos.x, pos.y}, terrain::SensorDirection::DOWN, terrain, artist)
+        , vis_(vis)
+    {}
     void init();
     void d_update();
     void draw(Camera &cam) override;
@@ -17,6 +31,7 @@ private:
     art::Animation &animExplosion_;
     art::Animator animator_;
     terrain::Sensor m_sensor;
+    Visuals& vis_;
 
     void trnCollision();
     int dir = -1;

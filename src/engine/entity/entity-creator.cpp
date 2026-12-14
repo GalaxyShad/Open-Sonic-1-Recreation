@@ -176,7 +176,8 @@ Entity* EntityCreatorSonic1::createEnemies(EntityPlacement eplc) {
     switch ((ObjectID_S1)eplc.objectId) {
         case (ObjectID_S1::S1_MOTOBUG_ENEMY): {
             auto& anim = store_.get<art::Animation>(store_.map<SonicResources>().animations.enemies.motobug);
-            return new EnMotobug(m_entityList.nextPos(position), artist_, anim, animExplosion, m_terrain);
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = anim.frames[0]});
+            return new EnMotobug(pos, vis, artist_, anim, animExplosion, m_terrain);
         }
 
         case (ObjectID_S1::S1_CHOPPER): {

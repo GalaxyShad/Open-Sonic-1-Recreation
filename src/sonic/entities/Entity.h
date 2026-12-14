@@ -86,28 +86,6 @@ private:
     T *m_component;
 };
 
-class EntitySolidBox {}; // TODO
-
-static const int ENTITY_TAG_COUNT = 2;
-
-enum class EntityTag { ENEMY, HARMFUL };
-
-class EntityTags {
-public:
-    EntityTags &add(EntityTag tag) {
-        m_tags[(int)tag] = true;
-        return *this;
-    }
-    bool has(EntityTag tag) const { return m_tags[(int)tag]; }
-
-    static const EntityTags &Empty() {
-        static EntityTags tags;
-        return tags;
-    }
-
-private:
-    bool m_tags[ENTITY_TAG_COUNT] = {false};
-};
 
 #define DO_NOTHING_BY_DEFAULT
 class Entity {
@@ -119,10 +97,6 @@ public:
     virtual void init() { DO_NOTHING_BY_DEFAULT }
     virtual void d_update() { }
     virtual void draw(Camera &cam) { DO_NOTHING_BY_DEFAULT }
-
-    // Required
-    virtual const EntityTags &tags() { return EntityTags::Empty(); }
-
 
     virtual EntityComponent<EntityHitBox> chitbox() {
         return EntityComponent<EntityHitBox>::Empty();

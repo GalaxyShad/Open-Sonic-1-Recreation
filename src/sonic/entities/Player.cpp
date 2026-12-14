@@ -6,6 +6,7 @@
 #include "engine/core/game_enviroment/artist/animation.hpp"
 #include "engine/core/game_enviroment/artist/SpriteFont.h"
 #include "general/Sfx.h"
+#include "sonic/entities/components/visuals.hpp"
 #include "sonic/entities/general/Enemy.h"
 #include "sonic/entities/general/LayerSwitcher.h"
 #include "sonic/entities/general/Monitor.h"
@@ -110,10 +111,10 @@ void Player::draw(Camera &cam) {
         m_stateMachine.currentId() == PlayerStateID::HURT) {
         // cam.draw(dv_anim, dv_pos, anim8Angle, animFlip, false);
         auto &spr = animator_.getCurrentFrame();
-        artist_.drawSprite(
-            spr,
-            {.x = dv_pos.x - cam.getPos().x, .y = dv_pos.y - cam.getPos().y},
-            {.angle = anim8Angle, .flipHorizontal = animFlip});
+
+        visuals_.sprite = spr;
+        visuals_.flip.x = animFlip;
+        visuals_.rotation = Rotation::fromDegrees(anim8Angle);
     }
 
     char dbInfo[128];

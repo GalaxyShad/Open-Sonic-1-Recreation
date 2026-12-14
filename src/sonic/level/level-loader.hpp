@@ -45,6 +45,8 @@ private:
     v2f m_playerStartPosition;
 
     std::vector<EntityPlacement> m_entityPlacementList;
+
+    World world_;
 private:
     art::Artist &artist_;
     ResourceStore &store_;

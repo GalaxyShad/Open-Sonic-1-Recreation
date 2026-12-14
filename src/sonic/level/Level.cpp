@@ -5,10 +5,12 @@
 #include "engine/core/game_enviroment/artist/animation.hpp"
 #include "engine/core/game_enviroment/artist/color.hpp"
 #include "engine/core/game_enviroment/artist/SpriteFont.h"
+#include "engine/core/game_enviroment/artist/vector2d.hpp"
 #include "engine/entity/entity-creator.hpp"
 #include "engine/game-loop-ticker.h"
 #include "sonic/SonicResources.h"
 #include "sonic/entities/background.hpp"
+#include "sonic/entities/components/visuals.hpp"
 #include <format>
 #include <cstdio>
 
@@ -60,9 +62,15 @@ void Level::create() {
     };
 
     // auto &animStore = st.map<SonicResources>().animations.sonic;
+
+    auto [p, v] = m_entityPool
+        .getWorld()
+        .archPosVis_
+        .next(m_playerStartPosition, Visuals { animsSonic.bored.frames[0] });
+
     m_entityPool.create(new Player(
-        m_entityPool.nextPos(m_playerStartPosition), artist_, animsSonic, m_entityPool.legacy_rawPool(), m_entityPool, cam,
-        m_terrain, m_input, m_dj, rings, score, store_));
+        p, artist_, animsSonic, m_entityPool.legacy_rawPool(), m_entityPool, cam,
+        m_terrain, m_input, m_dj, rings, score, store_, v));
 
     // Create camera
     auto screenSize = Size(427, 240);
@@ -255,6 +263,21 @@ void Level::draw() {
 
     // Entities
     m_entityPool.draw();
+
+    auto& w = m_entityPool.getWorld();
+    for (size_t i = 0; i < w.archPosVis_.pos.size(); i++) {
+        auto& vis = w.archPosVis_.vis[i];
+
+        auto pos = art::Vector2D<float> { 
+            w.archPosVis_.pos[i].x - cam.getPos().x, 
+            w.archPosVis_.pos[i].y - cam.getPos().y 
+        };
+
+        artist_.drawSprite(vis.sprite, pos, {
+            .angle = vis.rotation.angle,
+            .flipHorizontal = vis.flip.x,
+        });
+    }
 
     drawHud();
 }

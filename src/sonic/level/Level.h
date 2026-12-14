@@ -5,7 +5,9 @@
 #include <vector>
 
 #include "engine/core/game_enviroment/artist/TextureLoader.h"
+#include "engine/core/game_enviroment/artist/sprite.hpp"
 #include "engine/core/game_enviroment/artist/texture.hpp"
+#include "sonic/SonicResources.h"
 #include "sonic/entities/Entity.h"
 #include "engine/entity/entity-creator.hpp"
 #include "engine/entity/entity-placement.hpp"
@@ -75,7 +77,7 @@ public:
         LevelMeta meta = {}
     ) 
         : m_terrain(terrain)
-        , m_entityPool(cam)
+        , m_entityPool(cam, store.get<art::Sprite>(store.map<SonicResources>().animations.sprites.greenHillZone.stone))
         , m_input(input)
         , m_dj(dj) 
         , m_gameType(gameType)

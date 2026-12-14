@@ -1,39 +1,41 @@
 #pragma once
 
-#include "engine/core/game_enviroment/ResourceStore.h"
-#include "engine/core/game_enviroment/dj/Dj.h"
-#include "sonic/SonicResources.h"
+#include "components/visuals.hpp"
+
 #include "engine/core/GameMath.h"
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/InputMgr.h"
+#include "engine/core/game_enviroment/ResourceStore.h"
+#include "engine/core/game_enviroment/dj/Dj.h"
+#include "sonic/SonicResources.h"
 
 #include "sonic/Camera.h"
 
 #include "Entity.h"
 
+#include "Entity.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
 #include "engine/core/game_enviroment/artist/animation.hpp"
-#include "Entity.h"
 #include "engine/entity/entity-pool.hpp"
 #include "sonic/entities/components/position.hpp"
 #include "sonic/entities/general/Enemy.h"
 #include "sonic/entities/general/LayerSwitcher.h"
 #include "sonic/entities/general/Spikes.h"
 #include "sonic/entities/general/Spring.h"
-#include "sonic/entities/sonic-1/ghz/ghz_stone.hpp"
 #include "sonic/entities/sonic-1/ghz/ghz_bridge.hpp"
-#include "sonic/entities/sonic-1/ghz/ghz_bridge_controller.hpp"
 #include "sonic/entities/sonic-1/ghz/ghz_bridge_column.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_bridge_controller.hpp"
 #include "sonic/entities/sonic-1/ghz/ghz_platform.hpp"
 #include "sonic/entities/sonic-1/ghz/ghz_slope_platform.hpp"
 #include "sonic/entities/sonic-1/ghz/ghz_slope_platform_part.hpp"
-#include "sonic/entities/sonic-1/ghz/ghz_wall.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_stone.hpp"
 #include "sonic/entities/sonic-1/ghz/ghz_stube.hpp"
+#include "sonic/entities/sonic-1/ghz/ghz_wall.hpp"
 #include "sonic/entities/sonic-1/ghz/sign_post.hpp"
-#include "sonic/terrain/new-terrain.hpp"
 #include "sonic/player/player-collider.hpp"
 #include "sonic/player/player-state-base.hpp"
 #include "sonic/player/player-state-normal.hpp"
+#include "sonic/terrain/new-terrain.hpp"
 #include "sonic/terrain/terrain-sensor.hpp"
 
 #include "sonic/entities/general/Monitor.h"
@@ -92,8 +94,6 @@ struct PlayerAnimations {
     art::Animation &spring;
     art::Animation &fall;
 
-    
-
     art::Animation &n10;
     art::Animation &n100;
     art::Animation &n200;
@@ -104,36 +104,50 @@ struct PlayerAnimations {
 
 class Player : public Entity {
 public:
-    Player(Position& _pos, art::Artist &artist, PlayerAnimations &anims, std::list<Entity *> &entities, EntityPool &entityPool,
-           Camera &cam, terrain::Terrain &_trn, IInputMgr &input, dj::Dj &dj,
-           int &rings, int &score, ResourceStore &store)
-        : Entity(_pos), anims_(anims), animator_(anims.die), m_entityPool(entityPool), input(input), dj_(dj),
-          rings(rings), score(score), m_collider(dv_pos, spd, gsp, _trn, artist),
-          m_stateMachine(m_props), cam(cam), entities(entities), store_(store), artist_(artist),
+    // clang-format off
+    Player(
+        Position& _pos, 
+        art::Artist &artist, 
+        PlayerAnimations &anims, 
+        std::list<Entity *> &entities, 
+        EntityPool &entityPool,
+        Camera &cam, 
+        terrain::Terrain &_trn, 
+        IInputMgr &input, 
+        dj::Dj &dj,
+        int &rings, 
+        int &score, 
+        ResourceStore &store,
+        Visuals& vis
+    )
+        : Entity(_pos)
+        , anims_(anims)
+        , animator_(anims.die)
+        , m_entityPool(entityPool)
+        , input(input)
+        , dj_(dj)
+        , rings(rings)
+        , score(score)
+        , m_collider(dv_pos, spd, gsp, _trn, artist)
+        , m_stateMachine(m_props)
+        , cam(cam)
+        , entities(entities)
+        , store_(store)
+        , artist_(artist)
+        , sndSpring_(store.get<dj::Sound>(store.map<SonicResources>().sounds.spring))
+        , sndDestroy_(store.get<dj::Sound>(store.map<SonicResources>().sounds.breaking))
+        , sndRing_(store.get<dj::Sound>(store.map<SonicResources>().sounds.ring))
+        , sndShield_(store.get<dj::Sound>(store.map<SonicResources>().sounds.player.shield))
+        , sndRoll_(store.get<dj::Sound>(store.map<SonicResources>().sounds.player.roll))
+        , sndSkid_(store.get<dj::Sound>(store.map<SonicResources>().sounds.player.skid))
+        , sndJump_(store.get<dj::Sound>(store.map<SonicResources>().sounds.player.jump))
+        , sndRingLoss_(store.get<dj::Sound>(store.map<SonicResources>().sounds.ringLoss))
+        , visuals_(vis)
+    {};
 
-          sndSpring_(store.get<dj::Sound>(
-              store.map<SonicResources>().sounds.spring)),
-          sndDestroy_(store.get<dj::Sound>(
-              store.map<SonicResources>().sounds.breaking)),
-          sndRing_(store.get<dj::Sound>(
-              store.map<SonicResources>().sounds.ring)),
-          sndShield_(store.get<dj::Sound>(
-              store.map<SonicResources>().sounds.player.shield)),
-          sndRoll_(store.get<dj::Sound>(
-              store.map<SonicResources>().sounds.player.roll)),
-          sndSkid_(store.get<dj::Sound>(
-              store.map<SonicResources>().sounds.player.skid)),
-          sndJump_(store.get<dj::Sound>(
-              store.map<SonicResources>().sounds.player.jump)),
+    // clang-format on
 
-          sndRingLoss_(store.get<dj::Sound>(
-              store.map<SonicResources>().sounds.ringLoss))
-
-              {};
-
-    std::optional<EntityHitBox> chitbox() override {
-        return m_hitbox;
-    }
+    std::optional<EntityHitBox> chitbox() override { return m_hitbox; }
 
     void onHitboxCollision(Entity &entity) override;
 
@@ -162,6 +176,8 @@ private:
     art::Animator animator_;
     ResourceStore &store_;
     EntityHitBox m_hitbox = EntityHitBox(dv_pos, v2i(8, 16));
+
+    Visuals &visuals_;
 
     void moveCam(Camera &cam);
     void terrainCollision(Camera &cam);
@@ -224,8 +240,8 @@ private:
     irect lSenRect, rSenRect;
     bool isDebugPressed = false;
 
-    PlayerStateProps m_props{dv_pos, spd,     gsp,        input,
-dj_, m_collider, m_stateMachine};
+    PlayerStateProps m_props{dv_pos, spd,        gsp,           input,
+                             dj_,    m_collider, m_stateMachine};
 
     // === functions === //
     void gameplay();

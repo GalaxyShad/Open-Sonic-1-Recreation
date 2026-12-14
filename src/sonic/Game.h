@@ -17,7 +17,6 @@
 
 #include "engine/core/game_enviroment/SceneDirector.h"
 
-#include "engine/core/DeprecatedGameEnv.h"
 #include "engine/core/game_enviroment/EntityPoolEventLoop.h"
 
 #include "scenes/GameScene.h"
@@ -26,7 +25,7 @@
 #include "SonicResources.h"
 
 using LoadResourcesFunction = std::function<std::unique_ptr<IStorableResource>(
-    ResourceStore &, GameEnvironment &, DeprecatedGameEnvironment &)>;
+    ResourceStore &, GameEnvironment &)>;
 
 class Game {
 public:
@@ -45,7 +44,6 @@ private:
 private:
     GameEnvironment &env_;
 
-    DeprecatedGameEnvironment deprEnv_;
 
     entity_v3::EntityPoolEventLoop entityPoolEventLoop_;
     SceneDirector sceneDirector_;

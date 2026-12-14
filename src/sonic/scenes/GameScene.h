@@ -1,7 +1,6 @@
 #ifndef OS1R_GAMESCENE_H
 #define OS1R_GAMESCENE_H
 
-#include "engine/core/DeprecatedGameEnv.h"
 #include "engine/core/game_enviroment/GameEnvironment.h"
 #include "engine/core/game_enviroment/Scene.h"
 
@@ -11,7 +10,6 @@
 class GameScene : public Scene {
 public:
     explicit GameScene(GameEnvironment &env,
-                       DeprecatedGameEnvironment &deprEnv,
                        ResourceStore &store,
                        art::Artist &artist,
                        resource_store::TextureLoader &loader);
@@ -50,7 +48,6 @@ private:
     Level *lv = nullptr;
 
     GameEnvironment &env_;
-    DeprecatedGameEnvironment &deprEnv_;
     LevelLoader levelLoader_;
     art::Artist &artist_;
     resource_store::TextureLoader &loader_;

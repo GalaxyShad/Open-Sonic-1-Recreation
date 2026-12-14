@@ -6,13 +6,12 @@
 #include "sonic/entities/TitleMenuEntity.h"
 #include "engine/sfml_game_environment/SfmlGameEnvironment.h"
 
-#include "engine/core/DeprecatedGameEnv.h"
 #include <memory>
 
 class TitleScreenScene : public Scene {
 public:
-    explicit TitleScreenScene(DeprecatedGameEnvironment &de, ResourceStore &store, art::Artist &artist, resource_store::TextureLoader &loader)
-        : titleScreenDeprecated_(artist, loader), deprEnv_(de), store_(store), artist_(artist), loader_(loader) {}
+    explicit TitleScreenScene(ResourceStore &store, art::Artist &artist, resource_store::TextureLoader &loader)
+        : titleScreenDeprecated_(artist, loader), store_(store), artist_(artist), loader_(loader) {}
 
     void onStart(const SceneStartContext &ctx) override {
         ctx.entityPool.instantiate(
@@ -33,7 +32,6 @@ public:
 
 private:
     TitleScreen titleScreenDeprecated_;
-    DeprecatedGameEnvironment &deprEnv_;
     unique_ptr<art::Texture> texTitleBg_;
     ResourceStore &store_;
     art::Artist &artist_;

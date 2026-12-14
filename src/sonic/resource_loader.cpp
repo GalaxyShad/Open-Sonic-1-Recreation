@@ -4,8 +4,7 @@
 #include "sonic/SonicResources.h"
 
 SonicResources::Textures loadTextures(ResourceStore &store,
-                                      GameEnvironment &env,
-                                      DeprecatedGameEnvironment &deprEnv) {
+                                      GameEnvironment &env) {
     auto &loader = env.textureLoader();
 
     auto load = [&](const std::string &path) {
@@ -26,8 +25,7 @@ SonicResources::Textures loadTextures(ResourceStore &store,
 }
 
 SonicResources::Fonts loadFonts(ResourceStore &store,
-                                ResourceID hudTextureResource,
-                                DeprecatedGameEnvironment &deprEnv) {
+                                ResourceID hudTextureResource) {
 
     auto &hudTexture = store.get<art::Texture>(hudTextureResource);
 
@@ -68,8 +66,7 @@ SonicResources::Fonts loadFonts(ResourceStore &store,
 }
 
 SonicResources::Sounds loadSounds(ResourceStore &store,
-                                  GameEnvironment &env,
-                                  DeprecatedGameEnvironment &deprEnv) {
+                                  GameEnvironment &env) {
 
     auto& loader = env.audioLoader();
 
@@ -101,8 +98,7 @@ SonicResources::Sounds loadSounds(ResourceStore &store,
 }
 
 SonicResources::Music loadMusic(ResourceStore &store,
-                                GameEnvironment &env,
-                                DeprecatedGameEnvironment &deprEnv) {
+                                GameEnvironment &env) {
     auto& loader = env.audioLoader();
 
     auto load = [&](const std::string &path) {
@@ -560,13 +556,13 @@ SonicResources::Animation makeSpritesAndAnimations(ResourceStore& store, SonicRe
     return anims;
 }
 
-std::unique_ptr<IStorableResource> loadResources(ResourceStore& store, GameEnvironment& env, DeprecatedGameEnvironment& deprEnv) {
+std::unique_ptr<IStorableResource> loadResources(ResourceStore& store, GameEnvironment& env) {
     auto res = new SonicResources;
 
-    res->textures = loadTextures(store, env, deprEnv);
-    res->fonts = loadFonts(store, res->textures.hud, deprEnv);
-    res->sounds = loadSounds(store, env, deprEnv);
-    res->music = loadMusic(store, env, deprEnv);
+    res->textures = loadTextures(store, env);
+    res->fonts = loadFonts(store, res->textures.hud);
+    res->sounds = loadSounds(store, env);
+    res->music = loadMusic(store, env);
     res->animations = makeSpritesAndAnimations(store, res->textures);
 
     return std::unique_ptr<IStorableResource>(res);

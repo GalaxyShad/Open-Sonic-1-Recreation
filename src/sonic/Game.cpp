@@ -38,12 +38,11 @@ Game::Game(GameEnvironment &env, SfmlArtist &sfmlArtist,
            const LoadResourcesFunction &loadResourcesFun)
     : sceneDirector_(entityPoolEventLoop_.pool(), sceneCtxs_),
       artist_(sfmlArtist),
-      deprEnv_(DeprecatedGameEnvironment{.dj_ = env.dj()}),
       env_(env), entityPoolEventLoop_(entCtxs_) {
     env.init();
 
-    store_.loadMapping(loadResourcesFun(store_, env, deprEnv_));
+    store_.loadMapping(loadResourcesFun(store_, env));
 
-    sceneDirector_.add(std::make_unique<TitleScreenScene>(deprEnv_,store_,artist_,env.textureLoader()));
-    sceneDirector_.add(std::make_unique<GameScene>(env, deprEnv_,store_,artist_,env.textureLoader()));
+    sceneDirector_.add(std::make_unique<TitleScreenScene>(store_,artist_,env.textureLoader()));
+    sceneDirector_.add(std::make_unique<GameScene>(env, store_,artist_,env.textureLoader()));
 }

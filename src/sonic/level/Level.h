@@ -80,7 +80,6 @@ public:
         , m_gameType(gameType)
         , m_playerStartPosition(playerStartPosition)
         , m_terrainDrawer(cam, m_terrain.getChunkStore(), m_terrain.getLayout(), 255, storeTile, std::move(texBlocks), artist, loader)
-        , bg(m_terrainDrawer)
         , store_(store)
         , artist_(artist)
         , meta_(meta)
@@ -117,7 +116,6 @@ private:
     v2f m_playerStartPosition;
 
     terrain::TerrainDrawer m_terrainDrawer;
-    Bg bg;
 
     Camera cam;
 

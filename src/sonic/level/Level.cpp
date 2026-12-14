@@ -7,6 +7,7 @@
 #include "engine/core/game_enviroment/artist/SpriteFont.h"
 #include "engine/entity/entity-creator.hpp"
 #include "engine/game-loop-ticker.h"
+#include "sonic/Bg.h"
 #include "sonic/SonicResources.h"
 #include <format>
 #include <cstdio>
@@ -101,6 +102,8 @@ auto fromMDColor(uint16_t mdcolor) {
 }
 
 void Level::createZoneSpecific() {
+    Bg bg(m_terrainDrawer);
+
     if (meta_.shortZoneName == "GHZ") {
         artist_.setBackgroundColor(fromMDColor(0x08E0));
 
@@ -158,6 +161,8 @@ void Level::createZoneSpecific() {
                         new GimGHZ_STube(v2f(x + 248 - 8, y + 112), 1));
             }
     }
+
+    m_entityPool.create(new Bg(bg));
 }
 
 void Level::update() {

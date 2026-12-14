@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "Camera.h"
+#include "sonic/entities/Entity.h"
 #include "terrain/terrain-drawer.hpp"
 
 struct BgLayer {
@@ -16,22 +17,26 @@ struct BgLayer {
         
 };
 
-class Bg {
-    public:
-        Bg(terrain::TerrainDrawer& terrainDrawer) : m_terrainDrawer(terrainDrawer) {}
+class Bg : public Entity {
+public:
+    Bg(terrain::TerrainDrawer& terrainDrawer) : m_terrainDrawer(terrainDrawer) {}
 
-        void create(uint8_t _from, uint8_t _len);
-        void draw(Camera& cam);
-        void addLayer(int start, int end, float scrollRatio, float spd = 0.0);
-    private:
-        terrain::TerrainDrawer& m_terrainDrawer;
+    void create(uint8_t _from, uint8_t _len);
+    void draw(Camera& cam) override;
+    void addLayer(int start, int end, float scrollRatio, float spd = 0.0);
 
-        uint8_t chunkFrom;
-        uint8_t chunkCur;
-        uint8_t chunkLen;
-        int tick = 0;
-        std::vector<BgLayer> layers;
+    uint8_t d_getType() override { return TYPE_UNKNOWN; }
+    
+    EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
-        void drawLayer(int layer, Camera& cam);
+private:
+    terrain::TerrainDrawer& m_terrainDrawer;
 
+    uint8_t chunkFrom;
+    uint8_t chunkCur;
+    uint8_t chunkLen;
+    int tick = 0;
+    std::vector<BgLayer> layers;
+
+    void drawLayer(int layer, Camera& cam);
 };

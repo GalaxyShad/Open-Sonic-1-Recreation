@@ -1,5 +1,4 @@
 #include "Camera.h"
-#include "engine/core/Screen.h"
 #include "engine/core/game_enviroment/artist/ArtistStructs.h"
 
 #include <string>

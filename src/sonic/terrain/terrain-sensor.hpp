@@ -3,7 +3,6 @@
 #include "engine/core/game_enviroment/artist/ArtistStructs.h"
 #include "new-terrain.hpp"
 
-#include "engine/core/Screen.h"
 #include "sonic/Camera.h"
 
 namespace terrain {

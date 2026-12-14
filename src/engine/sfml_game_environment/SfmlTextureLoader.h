@@ -2,7 +2,6 @@
 #define OS1R_SFMLTEXTURELOADER_H
 
 #include "SfmlArtist.h"
-#include "engine/core/Screen.h"
 #include "engine/core/game_enviroment/artist/TextureLoader.h"
 
 class SfmlTextureLoader : public resource_store::TextureLoader {

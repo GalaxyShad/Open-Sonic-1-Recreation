@@ -1,7 +1,6 @@
 #ifndef OS1R_ENTITYCONTEXT_H
 #define OS1R_ENTITYCONTEXT_H
 
-#include "engine/core/Screen.h"
 #include "InputMgr.h"
 #include "artist/Artist.h"
 #include "ISceneDirector.h"

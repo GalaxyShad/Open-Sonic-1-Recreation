@@ -1,7 +1,6 @@
 #ifndef OS1R_DEPRECATEDGAMEENV_H
 #define OS1R_DEPRECATEDGAMEENV_H
 
-#include "Screen.h"
 #include "Audio.h"
 
 struct DeprecatedGameEnvironment {

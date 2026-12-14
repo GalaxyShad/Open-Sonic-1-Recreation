@@ -61,7 +61,8 @@ private:
 #define DO_NOTHING_BY_DEFAULT
 class Entity {
 public:
-    Entity() = default;
+    Entity() = delete;
+    
     Entity(v2f _pos);
 
     // Basic methods

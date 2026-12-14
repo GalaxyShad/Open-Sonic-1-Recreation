@@ -19,7 +19,7 @@ struct BackgroundLayer {
 
 class Background : public Entity {
 public:
-    Background(terrain::TerrainDrawer& terrainDrawer) : m_terrainDrawer(terrainDrawer) {}
+    Background(terrain::TerrainDrawer& terrainDrawer) : Entity({0, 0}), m_terrainDrawer(terrainDrawer) {}
 
     void create(uint8_t _from, uint8_t _len);
     void draw(Camera& cam) override;

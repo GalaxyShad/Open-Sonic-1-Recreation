@@ -14,7 +14,13 @@ class TitleCardSonic1 : public Entity {
 public:
     TitleCardSonic1(const std::string &zonename, int act, float screenWidth,
                     EntityPool &entityPool, ResourceStore &store, art::Artist &artist)
-        : m_act(act), m_zonename(zonename), m_entityPool(entityPool), store_(store), artist_(artist) {
+        : Entity({0, 0})
+        , m_act(act)
+        , m_zonename(zonename)
+        , m_entityPool(entityPool)
+        , store_(store)
+        , artist_(artist) 
+    {
         m_textActX = screenWidth;
         m_shapeX = screenWidth;
         m_textTopX = 0;

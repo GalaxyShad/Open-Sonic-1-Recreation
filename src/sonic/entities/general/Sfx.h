@@ -6,7 +6,12 @@
 
 class SingleAnimationEffect : public Entity {
 public:
-    SingleAnimationEffect(v2f pos, art::Artist &artist, art::Animation &anim, EntityPool& pool) : m_pos(pos), animator_(anim), m_pool(pool), artist_(artist) {}
+    SingleAnimationEffect(v2f pos, art::Artist &artist, art::Animation &anim, EntityPool& pool) 
+        : Entity({0, 0})    
+        , m_pos(pos)
+        , animator_(anim)
+        , m_pool(pool)
+        , artist_(artist) {}
     void init(){
         animator_.setSpeed(0.01f);
     }

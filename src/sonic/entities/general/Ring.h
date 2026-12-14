@@ -21,7 +21,8 @@ struct RingAnimations {
 class Ring : public Entity {
 public:
     Ring(v2f pos, art::Artist &artist, RingAnimations &anims, EntityPool& entities, terrain::Terrain &trn, float xsp = 0, float ysp = 0)
-        : m_gndSensor(pos, terrain::SensorDirection::DOWN, trn, artist)
+        : Entity({0, 0})
+        , m_gndSensor(pos, terrain::SensorDirection::DOWN, trn, artist)
         , m_entities(entities)
         , m_spd(xsp, ysp)
         , m_pos(pos)

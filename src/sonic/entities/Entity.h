@@ -10,7 +10,6 @@
 #define TEX_GHZ_TILES 2
 
 #include "sonic/Camera.h"
-#include "entity-types.hpp"
 
 
 enum Types {
@@ -122,7 +121,6 @@ public:
     virtual void draw(Camera &cam) { DO_NOTHING_BY_DEFAULT }
 
     // Required
-    virtual EntityTypeID type() = 0;
     virtual const EntityTags &tags() { return EntityTags::Empty(); }
 
 

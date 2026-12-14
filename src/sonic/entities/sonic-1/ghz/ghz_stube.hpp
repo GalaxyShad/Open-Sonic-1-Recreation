@@ -17,7 +17,6 @@ class GimGHZ_STube : public Entity
         void draw(Camera &cam) override {
         }
         uint8_t getMode() {return mode; };
-        EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
         uint8_t d_getType() override { return TYPE_STUBE_CNTRL; }
     private:

@@ -10,7 +10,6 @@ class LayerSwitcher : public Entity
         void d_update() {}
         uint8_t getMode() { return mode; };
 
-        EntityTypeID type() override { return EntityTypeID::LAYER_SWITCH; }
 
         uint8_t d_getType() override { return TYPE_LAYER_SWITCH; }
     private:

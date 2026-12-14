@@ -23,7 +23,6 @@ class GimGHZ_Bridge : public Entity
         int number = 0;
         int count = 0;
 
-        EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
         uint8_t d_getType() override { return TYPE_BRIDGE; }
     private:
         art::Artist &artist_;

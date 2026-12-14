@@ -14,7 +14,6 @@ class GimGHZ_Stone : public Entity
             artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
                                                    .y = dv_pos.y - cam.getPos().y});
         }
-        EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
         uint8_t d_getType() override { return TYPE_UNKNOWN; }
     private:
         art::Artist &artist_;

@@ -45,7 +45,6 @@ class EnemyScore : public Entity {
             tick++;
         }
 
-        EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
     private:
         art::Artist &artist_;

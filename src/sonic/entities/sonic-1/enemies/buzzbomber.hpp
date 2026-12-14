@@ -24,7 +24,6 @@ public:
     void d_update();
     void draw(Camera &cam) override;
     void d_reactingToOthers(std::list<Entity *> &entities);
-    EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     uint8_t d_getType() override { return TYPE_ENEMY; }
 private:
     art::Artist &artist_;

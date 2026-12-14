@@ -53,11 +53,8 @@ void EntityPool::draw() {
 }
 
 bool EntityPool::isEntityInsideView(Entity &entity) {
-    if (entity.type() == EntityTypeID::DEPRECATED)
-        return entity.d_isInCamera(m_camera);
-
     if (!entity.chitbox().exists())
-        return true;
+        return entity.d_isInCamera(m_camera);
 
     const int DEACT_DELTA = 224;
 

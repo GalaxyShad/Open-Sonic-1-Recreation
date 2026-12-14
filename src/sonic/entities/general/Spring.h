@@ -23,7 +23,6 @@ class Spring : public Entity
 		void doAnim();
 		bool isRed() { return red; }
 		Rotation getRotation() { return rot; }
-		EntityTypeID type() override { return EntityTypeID::SPRING; }
 
 		uint8_t d_getType() override { return TYPE_SPRING; }
 	private:

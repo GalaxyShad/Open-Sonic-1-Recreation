@@ -23,7 +23,6 @@ class GimGHZ_SlpPlatformPart : public Entity {
         }
 
         uint8_t d_getType() override { return TYPE_PARTICLE; }
-        EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     private:
         art::Artist &artist_;
         art::Sprite spr_;

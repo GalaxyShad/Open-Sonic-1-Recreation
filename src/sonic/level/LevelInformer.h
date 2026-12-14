@@ -21,7 +21,6 @@ public:
         m_textBottomX = 0;
     };
 
-    EntityTypeID type() override { return EntityTypeID::LEVEL_INFORMER; }
 
     void draw(Camera &cam) override {
         if (m_tick < 200) {

@@ -29,7 +29,7 @@
 #include "sonic/player/player-state-normal.hpp"
 
 void Player::onHitboxCollision(Entity &entity) {
-    if (entity.type() == EntityTypeID::RING) {
+    if (entity.d_getType() == TYPE_RING) {
         rings++;
         dj_.playSound(sndRing_);
         m_entityPool.destroy(entity);

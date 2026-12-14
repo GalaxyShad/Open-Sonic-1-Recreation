@@ -27,7 +27,6 @@ public:
 
     uint8_t d_getType() override { return TYPE_UNKNOWN; }
     
-    EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
 private:
     terrain::TerrainDrawer& m_terrainDrawer;

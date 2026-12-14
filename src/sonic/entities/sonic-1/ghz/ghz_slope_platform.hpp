@@ -19,7 +19,6 @@ class GimGHZ_SlpPlatform : public Entity {
         }
         void d_destroy() { if (deathTimer < 0) deathTimer = 32; } 
         
-        EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
         uint8_t d_getType() override { return TYPE_GHZ_SLP_PLATFORM; }
 

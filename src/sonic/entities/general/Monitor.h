@@ -50,7 +50,6 @@ class Monitor : public Entity {
     art::Animation& getAnimationIcon() { return anims_.animIcon; }
     art::Animation& getAnimationBroken() { return anims_.animBroken; }
 
-    EntityTypeID type() override { return EntityTypeID::MONITOR; }
 
     uint8_t d_getType() override { return TYPE_MONITOR; }
 
@@ -74,7 +73,6 @@ class BrokenMonitor : public Entity {
         artist_.drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
                                  .y = dv_pos.y - cam.getPos().y});
     }
-    EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
   private:
     art::Artist &artist_;
     art::Animator animator_;
@@ -105,7 +103,6 @@ class MonitorIcon : public Entity {
         tick++;
     }
 
-    EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
   private:
     art::Artist &artist_;

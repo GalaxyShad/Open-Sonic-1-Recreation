@@ -14,7 +14,6 @@ public:
     void init();
     void d_update();
     void draw(Camera &cam) override;
-    EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     uint8_t d_getType() override { return TYPE_BULLET; }
 
 private:

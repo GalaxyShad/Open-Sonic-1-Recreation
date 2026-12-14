@@ -15,7 +15,6 @@ class GimGhz_BridgeColumn : public Entity {
             artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
                                                    .y = dv_pos.y - cam.getPos().y}, {.flipHorizontal=flip});
         }
-        EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
     private:
         art::Artist &artist_;
         art::Sprite spr_;

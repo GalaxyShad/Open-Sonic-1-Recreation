@@ -12,7 +12,6 @@ class GimGHZ_BridgeController : public Entity
     public: GimGHZ_BridgeController(v2f _pos, art::Artist &artist, art::Sprite &spr, uint8_t count, std::list<Entity*>& ent);
         void init();
         void d_update();
-        EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
         uint8_t d_getType() override { return TYPE_UNKNOWN; }
     private:
         art::Artist &artist_;

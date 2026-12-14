@@ -46,7 +46,6 @@ class SignPost : public Entity
             }
             animator_.tick();
         }
-        EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
         void setAnim(bool spin) { spin_=spin; }
 

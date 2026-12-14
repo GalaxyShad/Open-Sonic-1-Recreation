@@ -42,7 +42,7 @@ public:
     void d_update() override;
     void draw(Camera &cam) override;
 
-    EntityTypeID type() override { return EntityTypeID::RING; }
+    uint8_t d_getType() override { return TYPE_RING; }
 
     bool isBounce() { return m_bouncing; }
 

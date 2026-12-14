@@ -61,7 +61,7 @@ void Ring::draw(Camera &cam) {
 }
 
 void Ring::onHitboxCollision(Entity &entity) {
-    if (entity.type() != EntityTypeID::PLAYER)
+    if (entity.d_getType() != TYPE_PLAYER)
         return;
 
     auto& pl = entity.castTo<Player>();

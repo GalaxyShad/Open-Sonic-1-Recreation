@@ -19,7 +19,6 @@ class GimGHZ_Wall : public Entity
             artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
                                                     .y = dv_pos.y - cam.getPos().y});
         }
-        EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
     private:
         art::Artist &artist_;

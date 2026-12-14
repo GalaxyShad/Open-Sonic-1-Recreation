@@ -29,7 +29,6 @@ class GimGHZ_Platform : public Entity
         bool isFalling()  { return falling; }
         void setFalling(bool flag) { if (falling != flag) {falling = flag; fallTimer = 10;} }
 
-        EntityTypeID type() override { return EntityTypeID::DEPRECATED; }
 
         enum {DIR_RIGHT, DIR_LEFT, DIR_UP, DIR_DOWN};
 

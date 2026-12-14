@@ -132,8 +132,6 @@ public:
 
     ENTITY_EXPOSE_HITBOX(m_hitbox)
 
-    EntityTypeID type() override { return EntityTypeID::PLAYER; }
-
     void onHitboxCollision(Entity &entity) override;
 
     void tuduring() { printf("Tuduringl\n"); }

@@ -30,7 +30,6 @@ class Spikes : public Entity
             // living = false;
         }
 
-        EntityTypeID type() override { return EntityTypeID::SPIKES; }
 
         uint8_t d_getType() override { return TYPE_SPIKES; }
 

@@ -25,7 +25,6 @@ public:
                                  .y = m_pos.y - cam.getPos().y});
     }
 
-    EntityTypeID type() override { return EntityTypeID::PARTICLE; }
 
 private:
     art::Artist &artist_;

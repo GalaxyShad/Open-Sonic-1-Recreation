@@ -4,19 +4,28 @@
 
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
+#include "sonic/entities/components/visuals.hpp"
 #include "engine/core/game_enviroment/artist/sprite.hpp"
 
 class GimGHZ_Platform : public Entity 
 {
     public: 
-        GimGHZ_Platform(Position& _pos, art::Artist &artist, art::Sprite &spr, int _dir = 0, bool _mooving = false, bool _canFall = false) : Entity(_pos), spr_(spr), artist_(artist)
-            { dir = _dir; mooving = _mooving; canFall = _canFall; }
+        GimGHZ_Platform(
+            Position& _pos,
+            Visuals& vis, 
+            art::Artist &artist,
+            art::Sprite &spr,
+            int _dir = 0,
+            bool _mooving = false,
+            bool _canFall = false
+        )
+            : Entity(_pos)
+            , spr_(spr)
+            , artist_(artist)
+            , vis_(vis)
+        { dir = _dir; mooving = _mooving; canFall = _canFall; }
         void init();
         void d_update();
-        void draw(Camera &cam) override {
-            artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
-                                                   .y = dv_pos.y - cam.getPos().y});
-        }
         int getDir() {return dir;}
         float getSpd() { return xsp; }
 
@@ -38,6 +47,7 @@ class GimGHZ_Platform : public Entity
     private:
         art::Artist &artist_;
         art::Sprite spr_;
+        Visuals& vis_;
         int dir = 0; // 0 - right 1 - left 2 - up 3 - down
         float angle;
         float xsp = 0;

@@ -217,41 +217,49 @@ Entity* EntityCreatorSonic1::createOther(EntityPlacement eplc) {
             switch (eplc.additionalArgs & 0x0F) {
                 case 0x00:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, false, 0);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, false, 0);
                 }
                 case 0x01:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, GimGHZ_Platform::DIR_LEFT, true);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, GimGHZ_Platform::DIR_LEFT, true);
                 }
                 case 0x02:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, GimGHZ_Platform::DIR_UP, true);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, GimGHZ_Platform::DIR_UP, true);
                 }
                 case 0x03:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, false, 0, true);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, false, 0, true);
                 } // Falls when stood on
                 //case 0x04: break; // Falls immediately
                 case 0x05:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, GimGHZ_Platform::DIR_RIGHT, true);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, GimGHZ_Platform::DIR_RIGHT, true);
                 }
                 case 0x06:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, GimGHZ_Platform::DIR_DOWN, true);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, GimGHZ_Platform::DIR_DOWN, true);
                 }
                 //case 0x07: break; // x7: Rises when switch in high nybble is pressed
                 //case 0x08: break; // x8: Rises immediately
                 case 0x09:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, false, false);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, false, false);
                 } // x9: Doesn't move
                 //case 0x0A: break; // xA: Large - moves up and down
                 //case 0x0B: break; // xB: Moves up and down slowly
                 //case 0x0C: break; // xC: Moves up and down slowly
                 default:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, false, false);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, false, false);
                 }
             }
         }

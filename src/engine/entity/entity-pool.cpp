@@ -24,15 +24,15 @@ void EntityPool::update() {
 
         legacyUpdate(*it);
 
-        if (it->chitbox().exists()) {
-            auto &hb = it->chitbox().get();
+        if (it->chitbox().has_value()) {
+            auto hb = it->chitbox().value();
 
             for (auto &e : m_pool) {
                 if (!isEntityInsideView(*e))
                     continue;
 
-                if (e->chitbox().exists() &&
-                    hb.isOverlappingWith(e->chitbox().get())) {
+                if (e->chitbox().has_value() &&
+                    hb.isOverlappingWith(e->chitbox().value())) {
                     it->onHitboxCollision(*e);
                 }
             }
@@ -53,18 +53,18 @@ void EntityPool::draw() {
 }
 
 bool EntityPool::isEntityInsideView(Entity &entity) {
-    if (!entity.chitbox().exists())
+    if (!entity.chitbox().has_value())
         return entity.d_isInCamera(m_camera);
 
     const int DEACT_DELTA = 224;
 
-    auto &hitbox = entity.chitbox().get();
+    auto hitbox = entity.chitbox();
     auto viewPos = m_camera.getCenterPosition();
 
-    return (hitbox.left()   > viewPos.x - DEACT_DELTA) &&
-           (hitbox.right()  < viewPos.x + DEACT_DELTA) &&
-           (hitbox.top()    > viewPos.y - DEACT_DELTA) &&
-           (hitbox.bottom() < viewPos.y + DEACT_DELTA);
+    return (hitbox->left()   > viewPos.x - DEACT_DELTA) &&
+           (hitbox->right()  < viewPos.x + DEACT_DELTA) &&
+           (hitbox->top()    > viewPos.y - DEACT_DELTA) &&
+           (hitbox->bottom() < viewPos.y + DEACT_DELTA);
 }
 
 void EntityPool::legacyUpdate(Entity &entity) {

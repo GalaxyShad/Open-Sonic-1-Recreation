@@ -36,8 +36,8 @@ public:
                            v2f startPosition, art::Artist &artist, RingAnimations &anims, int count
                            , float direction = 0.f, float spaceBetween = 0.f);
 
-    EntityComponent<EntityHitBox> chitbox() override {
-        return {m_hitbox};
+    std::optional<EntityHitBox> chitbox() override {
+        return m_hitbox;
     }
 
     void init()   override;

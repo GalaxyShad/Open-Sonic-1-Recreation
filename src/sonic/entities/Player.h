@@ -130,8 +130,8 @@ public:
 
               {};
 
-    EntityComponent<EntityHitBox> chitbox() override {
-        return {m_hitbox};
+    std::optional<EntityHitBox> chitbox() override {
+        return m_hitbox;
     }
 
     void onHitboxCollision(Entity &entity) override;

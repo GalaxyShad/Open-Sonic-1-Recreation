@@ -3,6 +3,7 @@
 #include "engine/core/game_enviroment/artist/Artist.h"
 #include "engine/core/game_enviroment/artist/color.hpp"
 #include <list>
+#include <optional>
 #include <vector>
 
 #define TEX_OBJECTS 0
@@ -66,27 +67,6 @@ private:
     v2i m_radius;
 };
 
-template <typename T> class EntityComponent {
-public:
-    EntityComponent(T *component) : m_component(component) {}
-    EntityComponent(T &component) : m_component(&component) {}
-
-    bool exists() { return m_component != nullptr; }
-
-    T &get() {
-        if (m_component == nullptr)
-            printf("Component does not exists");
-
-        return *m_component;
-    }
-
-    static EntityComponent Empty() { return EntityComponent<T>(nullptr); }
-
-private:
-    T *m_component;
-};
-
-
 #define DO_NOTHING_BY_DEFAULT
 class Entity {
 public:
@@ -98,10 +78,10 @@ public:
     virtual void d_update() { }
     virtual void draw(Camera &cam) { DO_NOTHING_BY_DEFAULT }
 
-    virtual EntityComponent<EntityHitBox> chitbox() {
-        return EntityComponent<EntityHitBox>::Empty();
+    virtual std::optional<EntityHitBox> chitbox() {
+        return std::nullopt;
     }
-    
+
     // Events
     virtual void onDestroy() { DO_NOTHING_BY_DEFAULT }
     virtual void onOutOfView() { DO_NOTHING_BY_DEFAULT }

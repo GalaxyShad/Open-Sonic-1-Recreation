@@ -27,12 +27,15 @@ class Spring : public Entity
 		uint8_t d_getType() override { return TYPE_SPRING; }
 
 		bool d_isSolid() override { return true; }
+
+		bool d_isPlatform() override { return dv_platform; }
 	private:
 		art::Artist &artist_;
 		art::Animator animator_;
 		SpringAnimations anims_;
 		int animTimer = SPRING_ANIM_TIMER;
 		bool red = false;
+		bool dv_platform = false;
 		Rotation rot;
         
 };

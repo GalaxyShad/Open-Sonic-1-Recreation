@@ -4,7 +4,6 @@
 void GimGHZ_Bridge::init() 
 {
     dv_hitBoxSize = v2f(16.0, 16.0);
-    dv_platform = true;
     dv_platPushUp = false;
 }
 

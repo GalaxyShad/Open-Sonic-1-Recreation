@@ -24,6 +24,8 @@ class GimGHZ_Bridge : public Entity
         int count = 0;
 
         uint8_t d_getType() override { return TYPE_BRIDGE; }
+
+        bool d_isPlatform() override { return true; }
     private:
         art::Artist &artist_;
         art::Sprite spr_;

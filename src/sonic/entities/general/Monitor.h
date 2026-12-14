@@ -18,7 +18,6 @@ class Monitor : public Entity {
     Monitor(Position& _pos, art::Artist &artist, MonitorAnimations &anims, Item item) : Entity(_pos), animator_(anims.animMain), animatorScreen_(anims.animIcon),
                                                   anims_(anims), item(item), artist_(artist) {}
     void init() {
-        dv_platform = true;
         dv_hitBoxSize = v2f(32, 32);
         animator_.setSpeed(0.0f);
         animatorScreen_.setSpeed(0.1f);
@@ -50,6 +49,8 @@ class Monitor : public Entity {
     art::Animation& getAnimationBroken() { return anims_.animBroken; }
 
     bool d_isSolid() override { return true; }
+
+    bool d_isPlatform() override { return true; }
 
     uint8_t d_getType() override { return TYPE_MONITOR; }
 

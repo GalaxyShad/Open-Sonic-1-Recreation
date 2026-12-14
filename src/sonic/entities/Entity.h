@@ -93,7 +93,7 @@ public:
     virtual void d_destroy() { dv_living = false; }
     virtual uint8_t d_getType() { return TYPE_UNKNOWN; }
     virtual bool d_isSolid() { return false; }
-    bool d_isPlatform() { return dv_platform; }
+    virtual bool d_isPlatform() { return false; }
     bool d_isPlatPushUp() { return dv_platPushUp; }
     bool d_isLiving() { return dv_living; };
     bool d_isInCamera(Camera &cam);
@@ -106,7 +106,6 @@ public:
 
 protected:
     // Deprecated variables
-    bool dv_platform = false;
     bool dv_platPushUp = true;
     bool dv_living = true;
 

@@ -33,6 +33,8 @@ class GimGHZ_Platform : public Entity
         enum {DIR_RIGHT, DIR_LEFT, DIR_UP, DIR_DOWN};
 
         uint8_t d_getType() override { return TYPE_PLATFORM; }
+
+        bool d_isPlatform() override { return dv_platform; }
     private:
         art::Artist &artist_;
         art::Sprite spr_;
@@ -47,4 +49,6 @@ class GimGHZ_Platform : public Entity
         int fallTimer = -1;
 
         const float spd = 1;
+
+        bool dv_platform = false;
 };

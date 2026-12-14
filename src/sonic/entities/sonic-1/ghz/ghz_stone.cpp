@@ -3,5 +3,4 @@
 void GimGHZ_Stone::init() 
 {
     dv_hitBoxSize = v2f(32.0, 32.0);
-    dv_platform = true;
 }

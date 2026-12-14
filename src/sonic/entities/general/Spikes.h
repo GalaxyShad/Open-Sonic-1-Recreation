@@ -35,7 +35,6 @@ class Spikes : public Entity
         uint8_t d_getType() override { return TYPE_SPIKES; }
 
         void init() { 
-            dv_platform = true;
             dv_hitBoxSize = v2f(8, 32); 
             animator_.setSpeed(0.f);
         }
@@ -46,6 +45,8 @@ class Spikes : public Entity
         }
 
         bool d_isSolid() override { return true; }
+
+        bool d_isPlatform() override { return true; }
         //void loop() { return; }
     private:
         art::Artist &artist_;

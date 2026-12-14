@@ -17,6 +17,8 @@ class GimGHZ_Stone : public Entity
         uint8_t d_getType() override { return TYPE_UNKNOWN; }
 
         bool d_isSolid() override { return true; }
+
+        bool d_isPlatform() override { return true; }
     private:
         art::Artist &artist_;
         art::Sprite spr_;

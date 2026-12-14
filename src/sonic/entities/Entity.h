@@ -12,7 +12,6 @@
 
 #include "sonic/Camera.h"
 
-
 enum Types {
     TYPE_UNKNOWN,
     TYPE_PLAYER,
@@ -51,21 +50,12 @@ public:
                 top() < other.bottom() && bottom() > other.top());
     }
 
-    static void draw(EntityHitBox& hitbox, Camera &cam, art::Artist &artist) {
-        artist.drawRectangleRadius(
-            {.x = static_cast<float>(hitbox.m_radius.x),
-             .y = static_cast<float>(hitbox.m_radius.y)},
-            {.x = hitbox.m_position.x - cam.getPos().x,
-             .y = hitbox.m_position.y - cam.getPos().y},
-            {.borderColor = art::Color::fromARGB(0xAAFF00FF),
-             .borderThickness = 1.f,
-             .fillColor = art::Color::fromARGB(0)});
-    }
-
 private:
     v2f &m_position;
     v2i m_radius;
 };
+
+
 
 #define DO_NOTHING_BY_DEFAULT
 class Entity {
@@ -123,3 +113,15 @@ protected:
     v2f dv_hitBoxSize = v2f(16, 16);
 };
 #undef NOTHING
+
+
+static void drawHitBox(EntityHitBox& hitbox, Camera &cam, art::Artist &artist) {
+    artist.drawRectangleRadius(
+            {.x = static_cast<float>(hitbox.radius().x),
+             .y = static_cast<float>(hitbox.radius().y)},
+            {.x = hitbox.position().x - cam.getPos().x,
+             .y = hitbox.position().y - cam.getPos().y},
+            {.borderColor = art::Color::fromARGB(0xAAFF00FF),
+             .borderThickness = 1.f,
+             .fillColor = art::Color::fromARGB(0)});
+}

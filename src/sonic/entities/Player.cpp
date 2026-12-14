@@ -676,8 +676,9 @@ void Player::collisionEnemy(Enemy &enemy, std::list<Entity *> &entities,
 
             auto &animExplosion = store_.get<art::Animation>(
                 store_.map<SonicResources>().animations.sfx.explosion);
+            auto [pos, vis] = m_entityPool.getWorld().archPosVis_.next(enemy.d_getPos(), {.sprite = animExplosion.frames[0]});
             entities.push_back(new SingleAnimationEffect(
-                m_entityPool.nextPos(enemy.d_getPos()), artist_,
+                pos, vis, artist_,
                 animExplosion, m_entityPool));
 
             enemyCombo++;
@@ -754,8 +755,9 @@ void Player::collisionMonitor(Monitor &monitor, std::list<Entity *> &entities,
 
         auto &animExplosion = store_.get<art::Animation>(
             store_.map<SonicResources>().animations.sfx.explosion);
+        auto [pos, vis] = m_entityPool.getWorld().archPosVis_.next(monitor.d_getPos(), {.sprite = animExplosion.frames[0]});
         entities.push_back(new SingleAnimationEffect(
-            m_entityPool.nextPos(monitor.d_getPos()), artist_, animExplosion, m_entityPool));
+            pos, vis, artist_, animExplosion, m_entityPool));
 
         entities.push_back(new MonitorIcon(m_entityPool.nextPos(monitor.d_getPos()), artist_,
                                            monitor.getAnimationIcon(),

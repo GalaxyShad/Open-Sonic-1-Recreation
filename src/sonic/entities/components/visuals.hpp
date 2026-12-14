@@ -1,0 +1,12 @@
+#ifndef SONIC_ENTITIES_COMPONENTS_VISUALS_HPP_
+#define SONIC_ENTITIES_COMPONENTS_VISUALS_HPP_
+
+#include "engine/core/game_enviroment/artist/sprite.hpp"
+#include "engine/core/game_enviroment/artist/vector2d.hpp"
+
+struct Visuals {
+    art::Sprite& sprite;
+    art::Vector2D<bool> flip;
+};
+
+#endif // SONIC_ENTITIES_COMPONENTS_VISUALS_HPP_

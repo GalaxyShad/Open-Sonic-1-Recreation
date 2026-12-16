@@ -96,7 +96,7 @@ public:
     virtual bool d_isPlatform() { return false; }
     bool d_isPlatPushUp() { return dv_platPushUp; }
     bool d_isLiving() { return dv_living; };
-    bool d_isInCamera(Camera &cam);
+    virtual bool d_isInCamera(Camera &cam);
     bool d_collisionRight(Entity &ent, uint32_t shiftY = 0);
     bool d_collisionLeft(Entity &ent, uint32_t shiftY = 0);
     bool d_collisionTop(Entity &ent, uint32_t shiftY = 0);

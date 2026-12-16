@@ -12,7 +12,7 @@
 #include "sonic/entities/background.hpp"
 #include "sonic/entities/components/visuals.hpp"
 #include "sonic/entities/Player.h"
-#include "sonic/entities/general/level_special_eventor.h"
+#include "sonic/entities/general/level_special_eventor.hpp"
 #include <format>
 #include <cstdio>
 

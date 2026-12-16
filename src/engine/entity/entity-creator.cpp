@@ -129,14 +129,20 @@ Entity* EntityCreatorSonic1::createGeneral(EntityPlacement eplc) {
                 (flagHorizontal) 
                     ? (eplc.flipHorizontal) ? Spring::R_LEFT : Spring::R_RIGHT
                     : (eplc.flipVertical)   ? Spring::R_DOWN : Spring::R_UP;
+            
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(
+                position, 
+                {.sprite = animExpand.frames[0]}
+            );
 
-            return new Spring(m_entityList.nextPos(position), artist_, anims, !flagYellow, rotation);
+            return new Spring(pos, vis, artist_, anims, !flagYellow, rotation);
         }
 
         case (ObjectID_S1::S1_SPIKES): {
             // if ((eplc.additionalArgs & 0b00010000) == 0)
             auto& anim = store_.get<art::Animation>(store_.map<SonicResources>().animations.spikes);
-            return new Spikes(m_entityList.nextPos(position), artist_, anim, eplc.additionalArgs, m_entityList);
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = anim.frames[0]});
+            return new Spikes(pos, vis, artist_, anim, eplc.additionalArgs, m_entityList);
         }
 
         // case (ObjectID_S1::S1_EGG_PRISON):{
@@ -170,18 +176,21 @@ Entity* EntityCreatorSonic1::createEnemies(EntityPlacement eplc) {
     switch ((ObjectID_S1)eplc.objectId) {
         case (ObjectID_S1::S1_MOTOBUG_ENEMY): {
             auto& anim = store_.get<art::Animation>(store_.map<SonicResources>().animations.enemies.motobug);
-            return new EnMotobug(m_entityList.nextPos(position), artist_, anim, animExplosion, m_terrain);
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = anim.frames[0]});
+            return new EnMotobug(pos, vis, artist_, anim, animExplosion, m_terrain);
         }
 
         case (ObjectID_S1::S1_CHOPPER): {
             auto& anim = store_.get<art::Animation>(store_.map<SonicResources>().animations.enemies.chopper);
-            return new EnChopper(m_entityList.nextPos(position), artist_, anim, animExplosion);
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = anim.frames[0]});
+            return new EnChopper(pos, vis, artist_, anim, animExplosion);
         }
 
         case (ObjectID_S1::S1_CRABMEAT): {
             auto& anim = store_.get<art::Animation>(store_.map<SonicResources>().animations.enemies.crabmeat);
             auto& animBullet = store_.get<art::Animation>(store_.map<SonicResources>().animations.bulletRed);
-            return new EnCrab(m_entityList.nextPos(position), artist_, anim, animExplosion, animBullet, m_entityList, m_terrain);
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = anim.frames[0]});
+            return new EnCrab(pos, vis, artist_, anim, animExplosion, animBullet, m_entityList, m_terrain);
         }
         
         case (ObjectID_S1::S1_BUZZ_BOMBER):  {
@@ -211,41 +220,49 @@ Entity* EntityCreatorSonic1::createOther(EntityPlacement eplc) {
             switch (eplc.additionalArgs & 0x0F) {
                 case 0x00:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, false, 0);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, false, 0);
                 }
                 case 0x01:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, GimGHZ_Platform::DIR_LEFT, true);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, GimGHZ_Platform::DIR_LEFT, true);
                 }
                 case 0x02:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, GimGHZ_Platform::DIR_UP, true);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, GimGHZ_Platform::DIR_UP, true);
                 }
                 case 0x03:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, false, 0, true);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, false, 0, true);
                 } // Falls when stood on
                 //case 0x04: break; // Falls immediately
                 case 0x05:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, GimGHZ_Platform::DIR_RIGHT, true);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, GimGHZ_Platform::DIR_RIGHT, true);
                 }
                 case 0x06:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, GimGHZ_Platform::DIR_DOWN, true);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, GimGHZ_Platform::DIR_DOWN, true);
                 }
                 //case 0x07: break; // x7: Rises when switch in high nybble is pressed
                 //case 0x08: break; // x8: Rises immediately
                 case 0x09:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, false, false);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, false, false);
                 } // x9: Doesn't move
                 //case 0x0A: break; // xA: Large - moves up and down
                 //case 0x0B: break; // xB: Moves up and down slowly
                 //case 0x0C: break; // xC: Moves up and down slowly
                 default:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.platform);
-                    return new GimGHZ_Platform(m_entityList.nextPos(position), artist_, spr, false, false);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Platform(pos, vis, artist_, spr, false, false);
                 }
             }
         }
@@ -258,12 +275,14 @@ Entity* EntityCreatorSonic1::createOther(EntityPlacement eplc) {
 
         case (ObjectID_S1::S1_ZONE_SCENERY_OBJECT):{
             auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.bridgeColumn);
-            return new GimGhz_BridgeColumn(m_entityList.nextPos(position), artist_, spr, (bool)eplc.flipHorizontal);
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+            return new GimGhz_BridgeColumn(pos, vis, artist_, spr, (bool)eplc.flipHorizontal);
         }
 
         case (ObjectID_S1::S1_GHZ_PURPLE_ROCK):{
             auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.stone);
-            return new GimGHZ_Stone(m_entityList.nextPos(position),artist_,spr);
+            auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+            return new GimGHZ_Stone(pos, vis, artist_, spr);
         }
 
         case (ObjectID_S1::S1_WALL_BARRIER_FROM_GHZ):{
@@ -271,15 +290,18 @@ Entity* EntityCreatorSonic1::createOther(EntityPlacement eplc) {
             switch (eplc.additionalArgs & 0x0F) {
                 case 0x0:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.wallLeftWithShadow);
-                    return new GimGHZ_Wall(m_entityList.nextPos(position), artist_, spr, eplc.additionalArgs & 0xF0);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Wall(pos, vis, artist_, spr, eplc.additionalArgs & 0xF0);
                 }
                 case 0x1:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.wallLeft);
-                    return new GimGHZ_Wall(m_entityList.nextPos(position), artist_, spr, eplc.additionalArgs & 0xF0);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Wall(pos, vis, artist_, spr, eplc.additionalArgs & 0xF0);
                 }
                 case 0x2:{
                     auto& spr = store_.get<art::Sprite>(store_.map<SonicResources>().animations.sprites.greenHillZone.wallRight);
-                    return new GimGHZ_Wall(m_entityList.nextPos(position), artist_, spr, eplc.additionalArgs & 0xF0);
+                    auto [pos, vis] = m_entityList.getWorld().archPosVis_.next(position, {.sprite = spr});
+                    return new GimGHZ_Wall(pos, vis, artist_, spr, eplc.additionalArgs & 0xF0);
                 }
             }
         }

@@ -22,14 +22,11 @@ void Bullet::d_update() {
         ysp += grv;
 
     animator_.tick();
-}
-
-void Bullet::draw(Camera &cam) {
+    
     bool flip = false;
     if (dir == 1)
         flip = true;
 
-    auto &spr = animator_.getCurrentFrame();
-    artist_.drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
-                             .y = dv_pos.y - cam.getPos().y}, {.flipHorizontal=flip});
+    vis_.sprite = animator_.getCurrentFrame();
+    vis_.flip.x = flip;
 }

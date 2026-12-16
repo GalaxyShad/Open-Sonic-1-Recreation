@@ -21,19 +21,16 @@ void Spring::d_update()
 	if (animTimer==0) animator_.changeTo(anims_.anim);
 	if (animTimer==15) animator_.changeTo(anims_.animExpand);
 	animTimer--;
-
-}
-
-void Spring::draw(Camera& cam) {
-	auto &spr = animator_.getCurrentFrame();
+	
 	float angle = 0;
 	switch (rot) {
-		case R_UP: angle = 0; break;
+		case R_UP: angle = 0; ;break;
 		case R_RIGHT: angle = 90; break;
 		case R_DOWN: angle = 180; break;
 		case R_LEFT: angle = 270; break;
 	}
-	artist_.drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
-							 .y = dv_pos.y - cam.getPos().y}, {.angle = angle});
+	
+	vis_.sprite = animator_.getCurrentFrame();
+	vis_.rotation.fromDegrees(angle);
 }
 

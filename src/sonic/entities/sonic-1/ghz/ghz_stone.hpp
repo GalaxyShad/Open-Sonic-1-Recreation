@@ -5,14 +5,24 @@
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
 #include "engine/core/game_enviroment/artist/sprite.hpp"
+#include "sonic/entities/components/visuals.hpp"
 
 class GimGHZ_Stone : public Entity
 {
-    public: GimGHZ_Stone(Position& _pos, art::Artist &artist, art::Sprite &spr) : Entity(_pos), spr_(spr), artist_(artist) {}
+    public: GimGHZ_Stone(
+        Position& _pos,
+        Visuals& vis, 
+        art::Artist &artist,
+        art::Sprite &spr
+    )
+        : Entity(_pos)
+        , spr_(spr)
+        , artist_(artist)
+        , vis_(vis)
+    {}
         void init();
-        void draw(Camera &cam) override {
-            artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
-                                                   .y = dv_pos.y - cam.getPos().y});
+        void d_update() {
+            vis_.sprite = spr_;
         }
         uint8_t d_getType() override { return TYPE_UNKNOWN; }
 
@@ -22,4 +32,5 @@ class GimGHZ_Stone : public Entity
     private:
         art::Artist &artist_;
         art::Sprite spr_;
+        Visuals& vis_;
 };

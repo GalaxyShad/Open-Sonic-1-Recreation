@@ -22,10 +22,12 @@ void EnCrab::d_update() {
         } else {
             animator_.setSpeed(0.0f);
             if (!bulFlag) {
+                auto [posL, visL] = m_pool.getWorld().archPosVis_.next(v2f(dv_pos.x - 18, dv_pos.y - 8), {.sprite = animationBullet_.frames[0]});
                 m_pool.legacy_rawPool().push_back(
-                    new Bullet(m_pool.nextPos(v2f(dv_pos.x - 18, dv_pos.y - 8)), artist_, animationBullet_, 1, -1));
+                    new Bullet(posL, visL, artist_, animationBullet_, 1, -1));
+                auto [posR, visR] = m_pool.getWorld().archPosVis_.next(v2f(dv_pos.x + 18, dv_pos.y - 8), {.sprite = animationBullet_.frames[0]});
                 m_pool.legacy_rawPool().push_back(
-                    new Bullet(m_pool.nextPos(v2f(dv_pos.x + 18, dv_pos.y - 8)), artist_, animationBullet_, 1, 1));
+                    new Bullet(posR, visR, artist_, animationBullet_, 1, 1));
                 bulFlag = true;
             }
         }
@@ -48,6 +50,8 @@ void EnCrab::d_update() {
     m_tick++;
 
     trnCollision();
+
+    vis_.sprite = animator_.getCurrentFrame();
 }
 
 void EnCrab::trnCollision() {

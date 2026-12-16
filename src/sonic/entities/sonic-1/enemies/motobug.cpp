@@ -11,15 +11,15 @@ void EnMotobug::d_update() {
     dv_pos.x += MOTOBUG_SPD * dir;
     animator_.tick();
     trnCollision();
-}
-
-void EnMotobug::draw(Camera &cam) {
+    
     bool flip = false;
     if (dir == 1)
         flip = true;
-    auto &spr = animator_.getCurrentFrame();
-    artist_.drawSprite(spr, {.x = dv_pos.x - cam.getPos().x,
-                             .y = dv_pos.y - cam.getPos().y}, {.flipHorizontal=flip});///
+    vis_.sprite = animator_.getCurrentFrame();
+    vis_.flip.x = flip;
+}
+
+void EnMotobug::draw(Camera &cam) {
     m_sensor.draw(cam);
 }
 

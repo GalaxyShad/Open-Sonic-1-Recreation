@@ -676,36 +676,45 @@ void Player::collisionEnemy(Enemy &enemy, std::list<Entity *> &entities,
 
             auto &animExplosion = store_.get<art::Animation>(
                 store_.map<SonicResources>().animations.sfx.explosion);
+            auto [pos, vis] = m_entityPool.getWorld().archPosVis_.next(enemy.d_getPos(), {.sprite = animExplosion.frames[0]});
             entities.push_back(new SingleAnimationEffect(
-                m_entityPool.nextPos(enemy.d_getPos()), artist_,
+                pos, vis, artist_,
                 animExplosion, m_entityPool));
 
             enemyCombo++;
             switch (enemyCombo) {
-            case 1:
+            case 1: {
                 score += 100;
+                auto [pos, vis] = m_entityPool.getWorld().archPosVis_.next(enemy.d_getPos(), {.sprite = anims_.n100.frames[0]});
                 entities.push_back(
-                    new EnemyScore(m_entityPool.nextPos(enemy.d_getPos()), artist_, anims_.n100,
+                    new EnemyScore(pos, vis, artist_, anims_.n100,
                                    (EnemyScore::Points)(enemyCombo - 1)));
                 break;
-            case 2:
+            }
+            case 2: {
                 score += 200;
+                auto [pos, vis] = m_entityPool.getWorld().archPosVis_.next(enemy.d_getPos(), {.sprite = anims_.n200.frames[0]});
                 entities.push_back(
-                    new EnemyScore(m_entityPool.nextPos(enemy.d_getPos()), artist_, anims_.n200,
+                    new EnemyScore(pos, vis, artist_, anims_.n200,
                                    (EnemyScore::Points)(enemyCombo - 1)));
                 break;
-            case 3:
+            }
+            case 3: {
                 score += 500;
+                auto [pos, vis] = m_entityPool.getWorld().archPosVis_.next(enemy.d_getPos(), {.sprite = anims_.n500.frames[0]});
                 entities.push_back(
-                    new EnemyScore(m_entityPool.nextPos(enemy.d_getPos()), artist_, anims_.n500,
+                    new EnemyScore(pos, vis, artist_, anims_.n500,
                                    (EnemyScore::Points)(enemyCombo - 1)));
                 break;
-            default:
+            }
+            default: {
                 score += 1000;
+                auto [pos, vis] = m_entityPool.getWorld().archPosVis_.next(enemy.d_getPos(), {.sprite = anims_.n1_000.frames[0]});
                 entities.push_back(
-                    new EnemyScore(m_entityPool.nextPos(enemy.d_getPos()), artist_, anims_.n1_000,
+                    new EnemyScore(pos, vis, artist_, anims_.n1_000,
                                    (EnemyScore::Points)(enemyCombo - 1)));
                 break;
+            }
             }
 
             dj_.playSound(sndDestroy_);
@@ -746,8 +755,9 @@ void Player::collisionMonitor(Monitor &monitor, std::list<Entity *> &entities,
 
         auto &animExplosion = store_.get<art::Animation>(
             store_.map<SonicResources>().animations.sfx.explosion);
+        auto [pos, vis] = m_entityPool.getWorld().archPosVis_.next(monitor.d_getPos(), {.sprite = animExplosion.frames[0]});
         entities.push_back(new SingleAnimationEffect(
-            m_entityPool.nextPos(monitor.d_getPos()), artist_, animExplosion, m_entityPool));
+            pos, vis, artist_, animExplosion, m_entityPool));
 
         entities.push_back(new MonitorIcon(m_entityPool.nextPos(monitor.d_getPos()), artist_,
                                            monitor.getAnimationIcon(),

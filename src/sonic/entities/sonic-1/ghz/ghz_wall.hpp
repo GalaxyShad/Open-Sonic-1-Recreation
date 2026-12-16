@@ -9,15 +9,25 @@
 class GimGHZ_Wall : public Entity
 {
     public: 
-        GimGHZ_Wall(Position& _pos, art::Artist &artist, art::Sprite &spr, bool _ghost=false) : Entity(_pos), spr_(spr), artist_(artist) { dv_solid = !_ghost; }
+        GimGHZ_Wall(
+            Position& _pos,
+            Visuals& vis, 
+            art::Artist &artist,
+            art::Sprite &spr,
+            bool _ghost=false
+        )
+            : Entity(_pos)
+            , spr_(spr)
+            , artist_(artist)
+            , vis_(vis)
+        { dv_solid = !_ghost; }
         void init() {
             dv_hitBoxSize = v2f(16, 64);  
             // solid = true;
 
         };
-        void draw(Camera &cam) override {
-            artist_.drawSprite(spr_, {.x = dv_pos.x - cam.getPos().x,
-                                                    .y = dv_pos.y - cam.getPos().y});
+        void d_update() {
+            vis_.sprite = spr_;
         }
 
         bool d_isSolid() override { return dv_solid; }
@@ -25,5 +35,6 @@ class GimGHZ_Wall : public Entity
     private:
         art::Artist &artist_;
         art::Sprite spr_;
+        Visuals& vis_;
         bool dv_solid;
 };

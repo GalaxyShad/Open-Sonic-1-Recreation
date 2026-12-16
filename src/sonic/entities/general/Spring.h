@@ -2,6 +2,7 @@
 #include "sonic/entities/Entity.h"
 #include "engine/core/game_enviroment/artist/Animator.h"
 #include "engine/core/game_enviroment/artist/animation.hpp"
+#include "sonic/entities/components/visuals.hpp"
 
 #define SPRING_ANIM_TIMER 15
 
@@ -15,11 +16,23 @@ class Spring : public Entity
 {
     public:
 		enum Rotation {R_UP, R_RIGHT, R_DOWN, R_LEFT};
-		Spring(Position& _pos, art::Artist &artist, SpringAnimations anims, bool _red = false, Rotation rotation = R_UP) : 
-			Entity(_pos), animator_(anims.anim), anims_(anims), red(_red), rot(rotation), artist_(artist) {};
+		Spring(Position& _pos,
+			Visuals& vis,
+			art::Artist &artist,
+			SpringAnimations anims,
+			bool _red = false,
+			Rotation rotation = R_UP
+		)
+			: Entity(_pos)
+			, animator_(anims.anim)
+			, anims_(anims)
+			, red(_red)
+			, rot(rotation)
+			, artist_(artist)
+			, vis_(vis)
+		{};
         void init();
 		void d_update();
-		void draw(Camera& cam) override;
 		void doAnim();
 		bool isRed() { return red; }
 		Rotation getRotation() { return rot; }
@@ -37,5 +50,5 @@ class Spring : public Entity
 		bool red = false;
 		bool dv_platform = false;
 		Rotation rot;
-        
+    	Visuals& vis_;
 };

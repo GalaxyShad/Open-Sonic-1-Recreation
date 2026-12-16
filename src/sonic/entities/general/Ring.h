@@ -60,7 +60,8 @@ public:
     bool isBounce() { return m_bouncing; }
 
     void onDestroy() override {
-        m_entities.create(new SingleAnimationEffect(m_entities.nextPos(dv_pos), artist_, anims_.animStars, m_entities));
+        auto [pos, vis] = m_entities.getWorld().archPosVis_.next({dv_pos}, {.sprite = anims_.animStars.frames[0]});
+        m_entities.create(new SingleAnimationEffect(pos, vis, artist_, anims_.animStars, m_entities));
     }
 
     void onOutOfView() override {

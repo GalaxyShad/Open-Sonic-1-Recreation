@@ -15,4 +15,6 @@ void EnChopper::d_update() {
     ysp += 0.09375;
 
     animator_.tick();
+
+    vis_.sprite = animator_.getCurrentFrame();
 }

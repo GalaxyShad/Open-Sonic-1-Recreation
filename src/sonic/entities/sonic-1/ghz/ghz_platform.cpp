@@ -42,4 +42,6 @@ void GimGHZ_Platform::d_update()
     angle += 1;
     if (angle >= 360)
         angle = 0;
+        
+    vis_.sprite = spr_;
 }

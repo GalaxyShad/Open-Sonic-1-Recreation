@@ -136,9 +136,6 @@ private:
 
 private:
     void drawHud();
-    void createZoneSpecific();
-    void updateLevelSpecific();
     
-    void createSonic1LayeringObjects();
 
 };

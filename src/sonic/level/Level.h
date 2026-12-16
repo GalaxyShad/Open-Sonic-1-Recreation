@@ -105,9 +105,4 @@ private:
     bool end;
 
     uint8_t fade;
-
-private:
-    void drawHud();
-    
-
 };

@@ -12,6 +12,7 @@
 #include "sonic/entities/background.hpp"
 #include "sonic/entities/components/visuals.hpp"
 #include "sonic/entities/Player.h"
+#include "sonic/entities/general/hud.hpp"
 #include "sonic/entities/general/level_special_eventor.hpp"
 #include <format>
 #include <cstdio>
@@ -21,6 +22,7 @@ void Level::create() {
         meta_.zoneName, meta_.actNumber, 427, m_entityPool, store_, artist_));
 
     m_entityPool.create(new LevelSpecialEventor(m_entityPool, artist_, m_terrainDrawer, cam, m_dj, m_terrain, store_, meta_.shortZoneName, meta_.actNumber));
+    m_entityPool.create(new Hud(rings, time, score, artist_, store_));
 
     // Create player
     PlayerAnimations animsSonic = {
@@ -139,8 +141,6 @@ void Level::update() {
 void Level::draw() {
     cam.update();
 
-    // bg.draw(cam, trn);
-
     // Terrain
     m_terrainDrawer.draw();
 
@@ -161,46 +161,6 @@ void Level::draw() {
             .flipHorizontal = vis.flip.x,
         });
     }
-
-    drawHud();
-}
-
-void Level::drawHud() {
-    auto &hudTex =
-        store_.get<art::Texture>(store_.map<SonicResources>().textures.hud);
-    auto &artist = artist_;
-
-    artist.drawSprite(
-        art::Sprite{
-            .texture = hudTex,
-            .rect = {.x = 1, .y = 60, .width = 40, .height = 16},
-        },
-        {.x = 16, .y = 8});
-    artist.drawSprite(
-        art::Sprite{
-            .texture = hudTex,
-            .rect = {.x = 42, .y = 60, .width = 32, .height = 16},
-        },
-        {.x = 16, .y = 24});
-    artist.drawSprite(
-        art::Sprite{
-            .texture = hudTex,
-            .rect = {.x = 75, .y = 60, .width = 40, .height = 16},
-        },
-        {.x = 16, .y = 40});
-
-    auto minutes = time / 60;
-    auto seconds = time % 60;
-
-    auto &font = store_.get<art::SpriteFont>(
-        store_.map<SonicResources>().fonts.s1HudDigits);
-
-    artist_.drawText(std::format("{:6d}", score), {.x = 64, .y = 8},
-                               font);
-    artist_.drawText(std::format("{:d}:{:02d}", minutes, seconds),
-                               {.x = 56, .y = 24}, font);
-    artist_.drawText(std::format("{:3d}", rings), {.x = 64, .y = 40},
-                               font);
 }
 
 void Level::free() {}

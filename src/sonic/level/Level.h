@@ -13,6 +13,7 @@
 #include "engine/entity/entity-placement.hpp"
 #include "engine/entity/entity-pool.hpp"
 #include "engine/game-loop-ticker.h"
+#include "sonic/gametype.hpp"
 #include "sonic/terrain/terrain-loader.hpp"
 
 #include "sonic/entities/sonic-1/ghz/ghz_stone.hpp"
@@ -43,13 +44,6 @@
 
 #define TILE_HEIGHTS_BUFF_SIZE 4096
 #define TILE_ANGLES_BUFF_SIZE  256
-
-enum class GameType {
-    SONIC_1,
-    SONIC_CD,
-    SONIC_2,
-    SONIC_3K,
-};
 
 struct LevelMeta {
     std::string zoneName;

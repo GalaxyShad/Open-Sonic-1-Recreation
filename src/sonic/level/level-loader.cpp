@@ -3,6 +3,8 @@
 #include "sonic/level/Level.h"
 #include "sonic/terrain/terrain-loader.hpp"
 #include "engine/entity/entity-creator.hpp"
+#include <algorithm>
+#include <iostream>
 
 #define LEVEL_TEXTURE_ID 255
 

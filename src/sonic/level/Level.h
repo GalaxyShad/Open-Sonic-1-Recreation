@@ -1,49 +1,23 @@
 #pragma once
 
-#include <list>
 #include <memory>
 #include <vector>
 
 #include "engine/core/game_enviroment/artist/TextureLoader.h"
 #include "engine/core/game_enviroment/artist/sprite.hpp"
 #include "engine/core/game_enviroment/artist/texture.hpp"
+#include "engine/core/game_enviroment/dj/Dj.h"
 #include "sonic/SonicResources.h"
-#include "sonic/entities/Entity.h"
 #include "engine/entity/entity-creator.hpp"
 #include "engine/entity/entity-placement.hpp"
 #include "engine/entity/entity-pool.hpp"
-#include "engine/game-loop-ticker.h"
 #include "sonic/gametype.hpp"
-#include "sonic/terrain/terrain-loader.hpp"
 
-#include "sonic/entities/sonic-1/ghz/ghz_stone.hpp"
-#include "sonic/entities/sonic-1/ghz/ghz_bridge.hpp"
-#include "sonic/entities/sonic-1/ghz/ghz_bridge_controller.hpp"
-#include "sonic/entities/sonic-1/ghz/ghz_bridge_column.hpp"
-#include "sonic/entities/sonic-1/ghz/ghz_platform.hpp"
-#include "sonic/entities/sonic-1/ghz/ghz_slope_platform.hpp"
-#include "sonic/entities/sonic-1/ghz/ghz_slope_platform_part.hpp"
-#include "sonic/entities/sonic-1/ghz/ghz_wall.hpp"
-#include "sonic/entities/sonic-1/ghz/ghz_stube.hpp"
-#include "sonic/entities/sonic-1/ghz/sign_post.hpp"
-#include "sonic/entities/sonic-1/object-ids-s1.hpp"
-#include "sonic/entities/general/Enemy.h"
-#include "sonic/entities/general/LayerSwitcher.h"
-#include "sonic/entities/general/Monitor.h"
-#include "sonic/entities/general/Ring.h"
-#include "sonic/entities/general/Sfx.h"
-#include "sonic/entities/general/Spikes.h"
-#include "sonic/entities/general/Spring.h"
-#include "sonic/entities/Player.h"
 
 #include "sonic/Camera.h"
 #include "sonic/terrain/terrain-drawer.hpp"
-#include "LevelInformer.h"
 
-#include "sonic/player/player-sensor.hpp"
 
-#define TILE_HEIGHTS_BUFF_SIZE 4096
-#define TILE_ANGLES_BUFF_SIZE  256
 
 struct LevelMeta {
     std::string zoneName;
@@ -115,8 +89,6 @@ private:
     terrain::TerrainDrawer m_terrainDrawer;
 
     Camera cam;
-
-    std::list<Entity*>::iterator it;
 
     int rings = 0;
     int score = 0;

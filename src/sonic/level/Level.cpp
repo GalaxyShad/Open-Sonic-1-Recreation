@@ -11,6 +11,7 @@
 #include "sonic/SonicResources.h"
 #include "sonic/entities/background.hpp"
 #include "sonic/entities/components/visuals.hpp"
+#include "sonic/entities/Player.h"
 #include "sonic/entities/general/level_special_eventor.h"
 #include <format>
 #include <cstdio>

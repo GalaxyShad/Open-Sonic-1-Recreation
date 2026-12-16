@@ -2,6 +2,7 @@
 
 #include "engine/core/Geometry.h"
 #include "engine/core/game_enviroment/InputMgr.h"
+#include "engine/core/game_enviroment/dj/Dj.h"
 #include "player-collider.hpp"
 #include "player-state-base.hpp"
 #include "sonic/entities/components/position.hpp"

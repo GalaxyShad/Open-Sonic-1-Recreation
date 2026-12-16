@@ -18,11 +18,11 @@
 #include <cstdio>
 
 void Level::create() {
-    m_entityPool.create(new TitleCardSonic1(
-        meta_.zoneName, meta_.actNumber, 427, m_entityPool, store_, artist_));
+    entPool_.create(new TitleCardSonic1(
+        meta_.zoneName, meta_.actNumber, 427, entPool_, store_, artist_));
 
-    m_entityPool.create(new LevelSpecialEventor(m_entityPool, artist_, m_terrainDrawer, cam, m_dj, m_terrain, store_, meta_.shortZoneName, meta_.actNumber));
-    m_entityPool.create(new Hud(rings, time, score, artist_, store_));
+    entPool_.create(new LevelSpecialEventor(entPool_, artist_, trnDrawer_, cam_, dj_, trn_, store_, meta_.shortZoneName, meta_.actNumber));
+    entPool_.create(new Hud(rings_, time_, score_, artist_, store_));
 
     // Create player
     PlayerAnimations animsSonic = {
@@ -61,42 +61,42 @@ void Level::create() {
 
     // auto &animStore = st.map<SonicResources>().animations.sonic;
 
-    auto [p, v] = m_entityPool
+    auto [p, v] = entPool_
         .getWorld()
         .archPosVis_
-        .next(m_playerStartPosition, Visuals { animsSonic.bored.frames[0] });
+        .next(plrStartPosition_, Visuals { animsSonic.bored.frames[0] });
 
-    m_entityPool.create(new Player(
-        p, artist_, animsSonic, m_entityPool.legacy_rawPool(), m_entityPool, cam,
-        m_terrain, m_input, m_dj, rings, score, store_, v));
+    entPool_.create(new Player(
+        p, artist_, animsSonic, entPool_.legacy_rawPool(), entPool_, cam_,
+        trn_, input_, dj_, rings_, score_, store_, v));
 
     // Create camera
     auto screenSize = Size(427, 240);
     auto cameraPos =
-        v2f(m_playerStartPosition.x - (float)screenSize.width / 2,
-            m_playerStartPosition.y - (float)screenSize.height / 2);
-    auto levelSize = m_terrain.getLayout().getSizeInPixels();
+        v2f(plrStartPosition_.x - (float)screenSize.width / 2,
+            plrStartPosition_.y - (float)screenSize.height / 2);
+    auto levelSize = trn_.getLayout().getSizeInPixels();
 
-    cam.create(cameraPos, Size(levelSize.x, levelSize.y),
-               (m_gameType == GameType::SONIC_3K));
+    cam_.create(cameraPos, Size(levelSize.x, levelSize.y),
+               (gameType_ == GameType::SONIC_3K));
 
-    m_entityPool.init();
+    entPool_.init();
 
     // Level Variables
-    ringFrame = 80.0; // Using for same animation to all rings
+    ringsFrame_ = 80.0; // Using for same animation to all rings
 
-    tick = 0;
-    rings = 0;
+    tick_ = 0;
+    rings_ = 0;
 
-    end = false;
-    isTimeStopped = false;
-    isFadeOut = false;
-    isFadeDeath = false;
-    fade = 0;
+    isEnd_ = false;
+    isTimeStopped_ = false;
+    isFadeOut_ = false;
+    isFadeDeath_ = false;
+    fade_ = 0;
 
     GameLoopTicker::instance().reset();
 
-    m_terrainDrawer.allowDrawingCollisions(true);
+    trnDrawer_.allowDrawingCollisions(true);
 }
 
 
@@ -104,56 +104,56 @@ void Level::create() {
 
 void Level::update() {
 
-    if (!isFadeDeath) {
-        if (!isFadeOut) {
-            if (fade < 0xFF)
-                fade++;
+    if (!isFadeDeath_) {
+        if (!isFadeOut_) {
+            if (fade_ < 0xFF)
+                fade_++;
         } else {
-            if (fade > 0)
-                fade--;
+            if (fade_ > 0)
+                fade_--;
             else
-                end = true;
+                isEnd_ = true;
         }
     }
 
-    if (isFadeDeath) {
-        if (fade > 0)
-            fade--;
+    if (isFadeDeath_) {
+        if (fade_ > 0)
+            fade_--;
         else {
-            score = 0;
-            playerDied = true;
+            score_ = 0;
+            isPlrDied_ = true;
             return;
         }
     }
 
-    m_entityPool.update();
+    entPool_.update();
 
     // Time count
-    tick++;
+    tick_++;
 
-    if (!isTimeStopped)
-        time = tick / 60;
+    if (!isTimeStopped_)
+        time_ = tick_ / 60;
 
     GameLoopTicker::instance().tick();
 }
 
 
 void Level::draw() {
-    cam.update();
+    cam_.update();
 
     // Terrain
-    m_terrainDrawer.draw();
+    trnDrawer_.draw();
 
     // Entities
-    m_entityPool.draw();
+    entPool_.draw();
 
-    auto& w = m_entityPool.getWorld();
+    auto& w = entPool_.getWorld();
     for (size_t i = 0; i < w.archPosVis_.pos.size(); i++) {
         auto& vis = w.archPosVis_.vis[i];
 
         auto pos = art::Vector2D<float> { 
-            w.archPosVis_.pos[i].x - cam.getPos().x, 
-            w.archPosVis_.pos[i].y - cam.getPos().y 
+            w.archPosVis_.pos[i].x - cam_.getPos().x, 
+            w.archPosVis_.pos[i].y - cam_.getPos().y 
         };
 
         artist_.drawSprite(vis.sprite, pos, {

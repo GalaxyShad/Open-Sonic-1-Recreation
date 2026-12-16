@@ -44,65 +44,65 @@ public:
         resource_store::TextureLoader &loader,
         LevelMeta meta = {}
     ) 
-        : m_terrain(terrain)
-        , m_entityPool(cam, store.get<art::Sprite>(store.map<SonicResources>().animations.sprites.greenHillZone.stone))
-        , m_input(input)
-        , m_dj(dj) 
-        , m_gameType(gameType)
-        , m_playerStartPosition(playerStartPosition)
-        , m_terrainDrawer(cam, m_terrain.getChunkStore(), m_terrain.getLayout(), 255, storeTile, std::move(texBlocks), artist, loader)
+        : trn_(terrain)
+        , entPool_(cam_, store.get<art::Sprite>(store.map<SonicResources>().animations.sprites.greenHillZone.stone))
+        , input_(input)
+        , dj_(dj) 
+        , gameType_(gameType)
+        , plrStartPosition_(playerStartPosition)
+        , trnDrawer_(cam_, trn_.getChunkStore(), trn_.getLayout(), 255, storeTile, std::move(texBlocks), artist, loader)
         , store_(store)
         , artist_(artist)
         , meta_(meta)
     {
-        EntityCreatorSonic1 ec(m_entityPool, m_terrain, store, artist);
+        EntityCreatorSonic1 ec(entPool_, trn_, store, artist);
         
         for (auto& plc : entities) {
-            m_entityPool.create(ec.create(plc));
+            entPool_.create(ec.create(plc));
         }
     }
     void create();
     void free();
 
-    bool isPlayerDied() { return playerDied; }
-    bool isEnded() { return end; }
+    bool isPlayerDied() { return isPlrDied_; }
+    bool isEnded() { return isEnd_; }
 
     void update();
 
     void draw();
 
-    terrain::TerrainDrawer& getTerrainDrawer() { return m_terrainDrawer; } 
+    terrain::TerrainDrawer& getTerrainDrawer() { return trnDrawer_; } 
 
 private:
     art::Artist &artist_;
     ResourceStore &store_;
-    terrain::Terrain &m_terrain;
+    terrain::Terrain &trn_;
 
-    EntityPool  m_entityPool;
-    GameType    m_gameType;
+    EntityPool  entPool_;
+    GameType    gameType_;
 
-    IInputMgr&  m_input;
-    dj::Dj&     m_dj;
+    IInputMgr&  input_;
+    dj::Dj&     dj_;
 
-    v2f m_playerStartPosition;
+    v2f plrStartPosition_;
 
-    terrain::TerrainDrawer m_terrainDrawer;
+    terrain::TerrainDrawer trnDrawer_;
 
-    Camera cam;
+    Camera cam_;
 
-    int rings = 0;
-    int score = 0;
-    int time = 0;
-    int tick = 0;
-    bool isTimeStopped = false;
-    bool isFadeOut = false;
-    bool isFadeDeath = false;
+    int rings_ = 0;
+    int score_ = 0;
+    int time_ = 0;
+    int tick_ = 0;
+    bool isTimeStopped_ = false;
+    bool isFadeOut_ = false;
+    bool isFadeDeath_ = false;
 
-    bool playerDied = false;
+    bool isPlrDied_ = false;
 
-    float ringFrame;
+    float ringsFrame_;
 
-    bool end;
+    bool isEnd_;
 
-    uint8_t fade;
+    uint8_t fade_;
 };
